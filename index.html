@@ -125,7 +125,7 @@ const LAYERS = { Esri: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/
 LAYERS.Bing.getTileUrl = (c) => `https://ecn.t${(c.x + c.y) % 4}.tiles.virtualearth.net/tiles/a${quad(c.x, c.y, c.z)}.jpeg?g=1`;
 const mbx = load("iwm_mapbox_token", ""); if (mbx) LAYERS.Mapbox = L.tileLayer(`https://api.mapbox.com/v4/mapbox.satellite/{z}/{x}/{y}@2x.jpg90?access_token=${encodeURIComponent(mbx)}`, { maxZoom: 22, maxNativeZoom: 19, attribution: "© Mapbox © Maxar" });
 const IMAGERY = { Esri: "Esri World Imagery", Bing: "Bing Maps Aerial", Mapbox: "Mapbox Satellite" }; let curLayer = "";
-function setLayer(n) { if (!LAYERS[n]) n = "Esri"; if (curLayer) LAYERS[curLayer].remove(); curLayer = n; LAYERS[n].addTo(map); store("ssm_layer", n); $("layer").innerHTML = ""; for (const k of Object.keys(LAYERS)) { const e = document.createElement("button"); e.className = "b" + (k === n ? " on" : ""); e.textContent = k; e.onclick = () => setLayer(k); $("layer").append(e); } }
+function setLayer(n) { if (!LAYERS[n]) n = "Bing"; if (curLayer) LAYERS[curLayer].remove(); curLayer = n; LAYERS[n].addTo(map); store("ssm_layer2", n); $("layer").innerHTML = ""; for (const k of Object.keys(LAYERS)) { const e = document.createElement("button"); e.className = "b" + (k === n ? " on" : ""); e.textContent = k; e.onclick = () => setLayer(k); $("layer").append(e); } }
 const ways = L.layerGroup().addTo(map), pins = L.layerGroup().addTo(map), dots = L.layerGroup().addTo(map);
 $("mv").onclick = () => { moveAll = !moveAll; $("mv").classList.toggle("on", moveAll); toast(moveAll ? "Drag any pin: the whole block moves with it" : "Pins move one at a time"); };
 function drawMap(fit) {
@@ -240,7 +240,7 @@ async function send(ok, comment) { uploading = true; count(); toast("Uploading�
 
 // ---------- start ----------
 (async () => {
-  setLayer(load("ssm_layer", mbx ? "Mapbox" : "Esri")); who().catch(() => {});
+  setLayer(load("ssm_layer2", mbx ? "Mapbox" : "Bing")); who().catch(() => {});
   try { G = await (await fetch("data.json", { cache: "no-cache" })).json(); } catch (e) { return toast("Couldn't load the shop list. Reload the page.", 9000); }
   KEY = "ssm2_" + G.key; D = load(KEY, {}); types = G.types; shops = [...G.shops, ...load(KEY + "_own", [])].sort((a, b) => a.x - b.x);
   for (const w of G.ways) L.polyline(w.p, { color: "#ffe14d", weight: 2, opacity: .8, dashArray: "6 5", interactive: false }).addTo(ways);
