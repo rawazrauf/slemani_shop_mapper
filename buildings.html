@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slemani Shop Mapper: buildings</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--bg:#17191e;--panel:#1f2229;--line:#363b46;--fg:#f1f2f4;--mut:#a3a9b5;--acc:#3f86f5;--ok:#1f9d55;--warn:#f0b429;--sel:#ffe14d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+#app{display:grid;height:100dvh;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 360px;grid-template-areas:"head head" "strip strip" "map card"}
+header{grid-area:head;display:flex;gap:8px;align-items:center;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}.sp{flex:1}
+.b,select{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 13px;white-space:nowrap}a.b{color:inherit;text-decoration:none}
+.b.pri{background:var(--acc);border-color:var(--acc);font-weight:600}.b.ok{background:var(--ok);border-color:var(--ok);font-weight:600}.b.on{border-color:var(--sel);color:var(--sel)}.b:disabled{opacity:.45}
+#strip{grid-area:strip;overflow-x:auto;overflow-y:hidden;height:min(30dvh,300px);background:#0d0e11;-webkit-overflow-scrolling:touch}#roll{position:relative;height:100%}#roll img{position:absolute;top:0;height:100%;user-select:none;-webkit-user-drag:none}
+.w{position:absolute;top:0;height:100%;border-left:2px solid #fff;filter:drop-shadow(0 0 1px #000);pointer-events:none}.w.sel{border-left:3px solid var(--sel)}
+.hs{position:absolute;bottom:34px;width:44px;height:44px;margin-left:-22px;touch-action:none;display:grid;place-items:center;border:0;background:none;padding:0}.hs::after{content:"";width:22px;height:22px;border-radius:50%;background:var(--sel);border:3px solid #1b1400}
+.n{position:absolute;bottom:0;height:30px;display:flex;align-items:center;justify-content:center;gap:5px;border:0;border-radius:0;background:#5a6272e6;color:#fff;font-size:14px;font-weight:600;overflow:hidden;white-space:nowrap;padding:0 4px;border-left:1px solid #fff;border-right:1px solid #fff}
+.n.look{background:var(--warn);color:#1b1400}.n.new{background:#3f86f5e6}.n.q{background:var(--ok)}.n.no{background:#3a3f4b;color:#b9bec9;text-decoration:line-through}.n.sel{box-shadow:inset 0 0 0 3px var(--sel)}
+#mapBox{grid-area:map;position:relative}#map{position:absolute;inset:0;background:#0d0e11}#map .leaflet-control-attribution{font-size:10px}
+#view{position:absolute;left:8px;top:8px;z-index:900;display:flex}#view .b{background:#17191ee6;padding:8px 12px;font-size:14px;border-radius:0}#view .b:first-child{border-radius:9px 0 0 9px}#view .b:last-child{border-radius:0 9px 9px 0;border-left:0}
+#undo{position:absolute;left:8px;bottom:26px;z-index:900;background:#17191ee6;padding:8px 12px;font-size:14px}
+.h{width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center}.h::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--sel);border:3px solid #1b1400;box-shadow:0 0 0 1px #fff}
+.lab{background:#000b;color:#fff;border:0;box-shadow:none;font-size:13px;font-weight:600;padding:0 5px;border-radius:5px}.lab::before{display:none}.lab.sel{background:var(--sel);color:#1b1400}.lab.osm{background:#0b4b57d9;font-weight:400;font-size:12px}
+#card{grid-area:card;border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:auto;padding:12px;gap:9px}
+#card h1{font-size:19px;margin:0;line-height:1.25}#card p{margin:0}.mut{color:var(--mut);font-size:14px}.note{padding:7px 10px;border-left:3px solid var(--warn);background:var(--panel);font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>.b{flex:1 1 auto;min-width:max-content;padding-left:8px;padding-right:8px}.f{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;align-items:center}.f>span{color:var(--mut);font-size:14px}
+#fl{display:flex;gap:4px}#fl button{flex:1;padding:8px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px}#fl .on{background:var(--acc);border-color:var(--acc)}#card select{font-size:16px}
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#000d;border:1px solid var(--line);padding:10px 14px;border-radius:10px;display:none;z-index:3000;max-width:min(560px,92vw);width:max-content}
+dialog{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:16px;width:min(560px,94vw);max-height:88dvh;overflow:auto}dialog::backdrop{background:#000a}dialog h2{margin:0 0 8px;font-size:20px;outline:none}dialog p,dialog ol{margin:0 0 12px}dialog ol{padding-left:22px}dialog li{margin-bottom:6px}
+dialog input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:16px;margin-top:4px}#sum{list-style:none;padding:0}#sum li{border-top:1px solid var(--line);padding:6px 0;margin:0}#sum small{display:block;color:var(--mut)}
+@media(max-width:760px){#app{grid-template:auto 22dvh minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"head" "strip" "map" "card"}#strip{height:22dvh}header{flex-wrap:wrap;gap:6px;padding-bottom:6px}header #sideSel{order:-2}header #blk{order:-1;flex:1 1 calc(100% - 160px)}header .b,header select{padding:8px 10px}header .b{flex-shrink:0}header .sp{display:none}header #bUp,header #login,header a{flex:1 0 auto;text-align:center}#card{border-left:0;border-top:1px solid var(--line);max-height:42dvh;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));gap:7px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><select id="sideSel" aria-label="Side of the road"><option value="">North side</option><option value="south">South side</option></select><button class="b" id="prev" aria-label="Previous block">‹</button><select id="blk" aria-label="Block"></select><button class="b" id="next" aria-label="Next block">›</button><span class="sp"></span><a class="b" href="./">Shops</a><button class="b" id="login">Log in to OSM</button><button class="b pri" id="bUp" disabled>Upload</button></header>
+  <div id="strip"><div id="roll"></div></div>
+  <div id="mapBox"><div id="map"></div><div id="view" role="group" aria-label="Where to draw the outlines"><button class="b" id="vR">On the roofs</button><button class="b" id="vG">On the ground</button></div><button class="b" id="undo" disabled>Undo</button></div>
+  <section id="card"></section>
+</div>
+<div id="toast" role="status"></div><dialog id="dlg"></dialog>
+<script>
+"use strict";
+// Building outlines for one side of the road. Uses the Shop Mapper's own OSM app and token (same address); nothing is shared with other projects.
+const CONFIG = { OSM_URL: "https://www.openstreetmap.org", API_URL: "https://api.openstreetmap.org", OSM_CLIENT_ID: "bfCqNr48E8APgZhYCj-9O3NfYHIovJUkEqurj-LnWso", REDIRECT_URI: "https://rawazrauf.github.io/slemani_shop_mapper/", TOKEN_KEY: "ssm_osm_token" };
+const $ = (id) => document.getElementById(id), esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast("This browser isn't saving your work. Upload before closing the page.", 7000); } };
+function toast(m, ms = 3000) { const t = $("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => (t.style.display = "none"), ms); }
+const KINDS = [["commercial", "Shops, clinics or offices mixed"], ["retail", "One shop, or only shops"], ["house", "House"], ["apartments", "Apartments"], ["construction", "Under construction"], ["yes", "Building, type unknown"]];
+const SIDE = load("ssm_side", "") === "south" ? "south" : "", KX0 = Math.PI / 180;
+let G, D, W = 1, KEY = "", bi = 0, sel = null, roofs = load("ssm_bview", "roof") !== "ground", token = null, uploading = false, scale = 1, osm = [], undo = [];
+
+// ---------- geometry: every block has one straight axis; u runs along the road (east), v away from it ----------
+const MLAT = 110950, mlon = 111320 * Math.cos(35.56 * KX0), r1 = (x) => Math.round(x * 10) / 10;
+const toLL = (k, u, v) => { const R = D.runs[k], [ex, ey] = R.e, s = D.side, x = ex * u - ey * v * s, y = ey * u + ex * v * s; return [R.o[0] + y / MLAT, R.o[1] + x / mlon]; };
+const toUV = (k, ll) => { const R = D.runs[k], [ex, ey] = R.e, x = (ll.lng - R.o[1]) * mlon, y = (ll.lat - R.o[0]) * MLAT; return [x * ex + y * ey, (-x * ey + y * ex) * D.side]; };
+const xy = (ll) => [ll[1] * mlon, ll[0] * MLAT];
+const off = (b, r = roofs) => (r ? [D.lean * b.r, -D.side * b.r] : [0, 0]);   // how far the roof shows from the ground outline in Bing
+const rect = (b, r) => { const w = D.runs[b.k].w, [du, dv] = off(b, r); return [[w[b.w[0]] + du, b.v + dv], [w[b.w[1]] + du, b.v + dv], [w[b.w[1]] + du, b.v + b.d + dv], [w[b.w[0]] + du, b.v + b.d + dv]]; };
+const ring = (b, r) => rect(b, r).map(([u, v]) => toLL(b.k, u, v));
+const wide = (b) => D.runs[b.k].w[b.w[1]] - D.runs[b.k].w[b.w[0]];
+const wx = (k, i) => D.runs[k].x[i];                      // place of a wall on the street picture
+function setWall(k, i, u) { const R = D.runs[k], lo = [], hi = []; for (const b of D.b) if (b.k === k) { if (b.w[1] === i) lo.push(R.w[b.w[0]] + 2); if (b.w[0] === i) hi.push(R.w[b.w[1]] - 2); }
+  for (let j = 0; j < R.w.length; j++) if (j !== i && D.b.some((b) => b.k === k && b.w.includes(j))) { if (R.w[j] < R.w[i]) lo.push(R.w[j]); if (R.w[j] > R.w[i]) hi.push(R.w[j]); }
+  const n = Math.max(Math.max(-1e9, ...lo), Math.min(Math.min(1e9, ...hi), Math.round(u * 20) / 20)); R.x[i] = Math.round(R.x[i] + D.side * G.px * (n - R.w[i])); R.w[i] = n; }
+
+// ---------- state ----------
+const inBlock = () => { const B = G.blocks[bi]; return D.b.filter((b) => { const m = (wx(b.k, b.w[0]) + wx(b.k, b.w[1])) / 2; return m >= B.a && m < B.b; }).sort((p, q) => D.side * (D.runs[p.k].w[p.w[0]] - D.runs[q.k].w[q.w[0]])); };
+const blockHas = (i) => D.b.some((b) => { const m = (wx(b.k, b.w[0]) + wx(b.k, b.w[1])) / 2; return m >= G.blocks[i].a && m < G.blocks[i].b; });
+const cls = (b) => (b.st === "up" || b.osm ? "up" : b.st === "q" ? "q" : b.st === "no" ? "no" : b.note || b.why ? "look" : "new");
+const open = (b) => !b.osm && !b.st, fixed = (b) => b.st === "up" || !!b.osm;
+const COL = { up: "#a3a9b5", q: "#2fd07a", no: "#6b7180", look: "#f0b429", new: "#5b9bff" };
+const save = () => store(KEY, { v: D.v, runs: D.runs.map((r) => ({ id: r.id, w: r.w, x: r.x })), b: D.b });
+const snap = () => { undo.push(JSON.stringify({ r: D.runs.map((r) => [r.w, r.x]), b: D.b, s: sel && sel.id })); if (undo.length > 40) undo.shift(); $("undo").disabled = false; };
+$("undo").onclick = () => { if (uploading) return; const o = undo.pop(); if (!o) return; const p = JSON.parse(o), up = new Map(D.b.filter((b) => b.st === "up").map((b) => [b.id, b])); p.r.forEach(([w, x], i) => { D.runs[i].w = w; D.runs[i].x = x; }); D.b = p.b.map((b) => up.get(b.id) || b); sel = D.b.find((b) => b.id === p.s) || null; $("undo").disabled = !undo.length; save(); draw(true); };
+const shopsIn = (b) => { const a = wx(b.k, b.w[0]), z = wx(b.k, b.w[1]); return G.shops.filter((s) => s.x >= Math.min(a, z) && s.x < Math.max(a, z)); };
+const title = (b) => { const n = [...new Set(shopsIn(b).map((s) => s.name || "Kurdish sign"))]; return n.length ? n.slice(0, 3).join(", ") + (n.length > 3 ? ` and ${n.length - 3} more` : "") : "No shop signs"; };
+const tagsOf = (b) => { const t = { building: b.t }; if (b.t === "construction") t.construction = "commercial"; if (b.lv) t["building:levels"] = String(b.lv); return t; };
+
+// ---------- street picture ----------
+function drawStrip(keep) {
+  const B = G.blocks[bi], R = $("roll"), box = $("strip"), left = box.scrollLeft; scale = box.clientHeight / G.h; R.style.width = (B.x1 - B.x0) * scale + "px"; R.innerHTML = "";
+  for (let t = Math.floor(B.x0 / G.tile); t * G.tile < B.x1; t++) { const i = new Image(); i.src = `${G.dir || ""}strip/${t}.webp`; i.alt = ""; i.draggable = false; i.style.left = Math.floor((t * G.tile - B.x0) * scale) + "px"; i.style.width = Math.ceil(Math.min(G.tile, G.w - t * G.tile) * scale) + 1 + "px"; R.append(i); }
+  const px = (x) => (x - B.x0) * scale;
+  inBlock().forEach((b, i) => { const [a, z] = [wx(b.k, b.w[0]), wx(b.k, b.w[1])].sort((p, q) => p - q), n = document.createElement("button"); n.className = `n ${cls(b)}${b === sel ? " sel" : ""}`; n.style.left = px(a) + "px"; n.style.width = (z - a) * scale + "px"; n.textContent = `${i + 1} · ${r1(wide(b))} m`; n.setAttribute("aria-label", `Building ${i + 1}`); n.onclick = () => select(b); R.append(n);
+    for (const x of [a, z]) { const w = document.createElement("div"); w.className = "w" + (b === sel ? " sel" : ""); w.style.left = px(x) - 1 + "px"; R.append(w); }
+    if (b === sel && !fixed(b)) for (const j of [0, 1]) { const h = document.createElement("button"); h.className = "hs"; h.style.left = px(wx(b.k, b.w[j])) + "px"; h.setAttribute("aria-label", "Move this wall"); R.append(h); h.onpointerdown = (e) => stripDrag(e, h, b, b.w[j]); } });
+  if (keep) box.scrollLeft = left;
+}
+const locked = (k, i) => D.b.some((b) => b.k === k && b.w.includes(i) && fixed(b));
+function stripDrag(e, h, b, i) { e.preventDefault(); if (locked(b.k, i)) return toast("This wall belongs to a building that's already uploaded"); snap(); touched(b, i); h.setPointerCapture(e.pointerId); const x0 = e.clientX, u0 = D.runs[b.k].w[i];
+  h.onpointermove = (m) => { setWall(b.k, i, u0 + (D.side * (m.clientX - x0)) / scale / G.px); h.style.left = (wx(b.k, i) - G.blocks[bi].x0) * scale + "px"; drawShapes(); size(); }; h.onpointerup = h.onpointercancel = () => { h.onpointermove = null; save(); draw(true); }; }
+function touched(b, i) { for (const o of D.b) if (o === b || (i != null && o.k === b.k && o.w.includes(i))) if (o.st === "q") o.st = ""; }   // a moved wall needs a fresh look
+
+// ---------- map ----------
+const quad = (x, y, z) => { let q = ""; for (let i = z; i > 0; i--) q += ((x >> (i - 1)) & 1) + 2 * ((y >> (i - 1)) & 1); return q; };
+const map = L.map("map", { zoomControl: false, maxZoom: 23, zoomSnap: .25 }).setView([35.5706, 45.3948], 19); map.attributionControl.setPrefix(false); L.control.zoom({ position: "topright" }).addTo(map);
+const bing = L.tileLayer("", { maxZoom: 23, maxNativeZoom: 19, attribution: "Bing Maps Aerial, © OpenStreetMap contributors" }); bing.getTileUrl = (c) => `https://ecn.t${(c.x + c.y) % 4}.tiles.virtualearth.net/tiles/a${quad(c.x, c.y, c.z)}.jpeg?g=1`; bing.addTo(map);
+const streets = L.layerGroup().addTo(map), old = L.layerGroup().addTo(map), shapes = L.layerGroup().addTo(map), grips = L.layerGroup().addTo(map);
+function drawShapes() { shapes.clearLayers(); inBlock().forEach((b, i) => { const c = COL[cls(b)], p = L.polygon(ring(b), { color: b === sel ? "#ffe14d" : c, weight: b === sel ? 3 : 2, fillColor: c, fillOpacity: b === sel ? .05 : cls(b) === "q" ? .25 : .08, dashArray: b.osm || b.st === "no" ? "5 5" : null }).addTo(shapes); p.on("click", () => select(b)); p.bindTooltip(String(i + 1), { permanent: true, direction: "center", className: "lab" + (b === sel ? " sel" : "") }); }); }
+function drawGrips() { grips.clearLayers(); const b = sel; if (!b || fixed(b)) return;
+  const spot = () => { const p = rect(b), m = (a, c) => [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2]; return { w0: m(p[0], p[3]), w1: m(p[1], p[2]), front: m(p[0], p[1]), back: m(p[2], p[3]) }; }, M = {};
+  const place = (skip) => { const s = spot(); for (const n in M) if (n !== skip) M[n].setLatLng(toLL(b.k, ...s[n])); };
+  for (const [n, at] of Object.entries(spot())) { const m = (M[n] = L.marker(toLL(b.k, ...at), { draggable: true, autoPan: false, zIndexOffset: 900, icon: L.divIcon({ className: "", html: '<div class="h"></div>', iconSize: [0, 0] }) }).addTo(grips));
+    m.on("dragstart", () => { snap(); if (n[0] === "w" && locked(b.k, b.w[+n[1]])) { toast("This wall belongs to a building that's already uploaded"); m.lock = true; } else touched(b, n[0] === "w" ? b.w[+n[1]] : null); });
+    m.on("drag", () => { if (!m.lock) { const [u, v] = toUV(b.k, m.getLatLng()), [du, dv] = off(b), s = D.side, q = (x) => Math.round(x * 10) / 10;
+      if (n[0] === "w") setWall(b.k, b.w[+n[1]], u - du); else if (n === "back") b.d = Math.max(3, q(v - b.v - dv));
+      else { const back = b.v + b.d + dv; if (roofs) { b.r = Math.max(0, Math.min(14, q((b.v - v) / s))); b.d = Math.max(3, q(back - (b.v - s * b.r))); } else { const end = b.v + b.d; b.v = Math.min(end - 3, q(v)); b.d = q(end - b.v); } } }   // on the roofs the front edge says how far the roof leans; the wall itself stays on the building line
+      drawShapes(); place(n); size(); });
+    m.on("dragend", () => { m.lock = false; save(); draw(true); }); } }
+function drawOld() { old.clearLayers(); for (const o of osm) L.polygon(o.ll, { color: "#37d0e6", weight: 1.5, fillOpacity: .06, dashArray: "4 4" }).bindTooltip("In OSM" + (o.tags.name ? ": " + esc(o.tags.name) : ""), { permanent: map.getZoom() >= 20 && !D.b.some((b) => b.way === o.id && b.st === "up"), direction: "bottom", className: "lab osm" }).addTo(old); }
+function view(r) { roofs = r; store("ssm_bview", r ? "roof" : "ground"); $("vR").classList.toggle("on", r); $("vG").classList.toggle("on", !r); $("vR").setAttribute("aria-pressed", r); $("vG").setAttribute("aria-pressed", !r); drawShapes(); drawGrips(); }
+$("vR").onclick = () => view(true); $("vG").onclick = () => { view(false); toast("The satellite looked at the street from an angle, so roofs show up to 8 m south of their walls. This is where the outlines go in OSM.", 6000); };
+
+// ---------- card ----------
+function size() { const e = $("sz"); if (e && sel) e.textContent = `${r1(wide(sel))} m wide, ${r1(sel.d)} m deep`; }
+function card() {
+  const c = $("card"), L_ = inBlock(), b = sel; if (!b) { const good = L_.filter((x) => open(x) && cls(x) === "new"), look = L_.filter((x) => open(x) && cls(x) === "look");
+    c.innerHTML = `<h1>${L_.filter(open).length ? `${L_.filter(open).length} building${L_.filter(open).length > 1 ? "s" : ""} to check in this block` : "This block is checked"}</h1><p class="mut">Tap a building on the map or the street picture. Blue ones look good, yellow ones need a closer look.</p><div class="row">${good.length ? `<button class="b ok" id="all">All ${good.length} blue ones are right</button>` : ""}${look.length ? `<button class="b" id="nxt">Next: ${look.length} to look at</button>` : good.length ? "" : `<button class="b" id="nxt">Next block</button>`}<button class="b" id="help">How it works</button></div>`;
+    if ($("all")) $("all").onclick = () => { snap(); good.forEach((x) => (x.st = "q")); save(); draw(true); toast(`${good.length} ready to upload${look.length ? `, ${look.length} still to look at` : ""}`); }; if ($("nxt")) $("nxt").onclick = next; $("help").onclick = help; return; }
+  const i = L_.indexOf(b), f = fixed(b), near = (x) => x && x.k === b.k && x.w.some((w) => b.w.includes(w)) && !fixed(x), nb = [L_[i + 1], L_[i - 1]].find(near), joined = !!nb;   // the next one on the picture, or else the one before
+  c.innerHTML = `<h1>${i + 1}. ${esc(title(b))}</h1><p class="mut" id="sz"></p>${b.st === "up" ? `<p class="note">In OSM. <a href="${CONFIG.OSM_URL}/way/${b.way}" target="_blank" rel="noopener" style="color:inherit">Way ${b.way}</a></p>` : b.osm ? `<p class="note">OSM already has one outline over this building and its neighbour (<a href="${CONFIG.OSM_URL}/way/${b.osm}" target="_blank" rel="noopener" style="color:inherit">way ${b.osm}</a>), so it isn't uploaded again.</p>` : ""}${b.why ? `<p class="note">${esc(b.why)}</p>` : ""}${b.note && !f ? `<p class="note">${esc(b.note)}</p>` : ""}${b.way && !f ? `<p class="note">OSM has this building about 15 m away, tagged ${esc(moveName(b))}. The upload moves that outline here and keeps its tags.</p>` : ""}
+    ${f ? "" : `<label class="f"><span>Type</span><select id="kd">${KINDS.map(([v, l]) => `<option value="${v}"${v === b.t ? " selected" : ""}>${l}</option>`).join("")}</select></label><div class="f"><span>Floors</span><div id="fl">${["?", 1, 2, 3, 4, 5, 6].map((n) => `<button data-n="${n}" class="${String(b.lv || "?") === String(n) ? "on" : ""}">${n}</button>`).join("")}</div></div>
+    <div class="row"><button class="b ok" id="yes">${b.st === "q" ? "Ready ✓" : "Looks right"}</button><button class="b" id="no">${b.st === "no" ? "Put it back" : "Leave out"}</button></div><div class="row"><button class="b" id="cut">Split in two</button><button class="b" id="join" ${joined ? "" : "disabled"}>Join with ${nb ? L_.indexOf(nb) + 1 : "next"}</button></div>`}`;
+  size(); if (f) return;
+  $("kd").onchange = (e) => { snap(); b.t = e.target.value; save(); draw(true); }; $("fl").onclick = (e) => { const n = e.target.dataset.n; if (!n) return; snap(); b.lv = n === "?" ? "" : +n; save(); card(); };
+  $("yes").onclick = () => { snap(); b.st = "q"; b.why = ""; save(); next(); }; $("no").onclick = () => { snap(); b.st = b.st === "no" ? "" : "no"; save(); b.st ? next() : draw(true); };
+  $("cut").onclick = () => { if (wide(b) < 4.2) return toast("Too narrow to split"); snap(); const R = D.runs[b.k], m = (R.w[b.w[0]] + R.w[b.w[1]]) / 2, id = "M" + Date.now(); R.w.push(m); R.x.push(Math.round((R.x[b.w[0]] + R.x[b.w[1]]) / 2)); const j = R.w.length - 1, east = [j, b.w[1]], west = [b.w[0], j], n = { ...b, id, w: D.side > 0 ? east : west, st: "", way: 0 }; b.w = D.side > 0 ? west : east; b.st = ""; D.b.push(n); save(); draw(true); toast("Now drag the wall between them to the right place"); };
+  $("join").onclick = () => { if (!joined) return; snap(); const w = D.runs[b.k].w, a = [...b.w, ...nb.w]; b.w = [a.reduce((p, q) => (w[q] < w[p] ? q : p)), a.reduce((p, q) => (w[q] > w[p] ? q : p))]; const front = Math.min(b.v, nb.v), end = Math.max(b.v + b.d, nb.v + nb.d); b.v = front; b.d = r1(end - front); b.st = ""; if (!b.way && nb.way) b.way = nb.way; D.b = D.b.filter((x) => x !== nb); save(); draw(true); };
+}
+const moveName = (b) => { const o = osm.find((x) => x.id === b.way); return o && o.tags.name ? `“${o.tags.name}”` : "building"; };
+function next() { const L_ = inBlock(), i = sel ? L_.indexOf(sel) : -1, n = [...L_.slice(i + 1), ...L_.slice(0, i + 1)].filter(open), t = n.find((b) => cls(b) === "look") && !sel ? n.find((b) => cls(b) === "look") : n[0]; if (t) return select(t); const q = G.blocks.findIndex((B, k) => k !== bi && D.b.some((b) => { const m = (wx(b.k, b.w[0]) + wx(b.k, b.w[1])) / 2; return open(b) && m >= B.a && m < B.b; }));
+  sel = null; draw(true); if (i >= 0) toast("This block is checked. Upload it, or go on to the next one."); else q >= 0 ? go(q) : toast("Every building on this side is checked"); }
+function select(b) { sel = b; draw(true); const B = G.blocks[bi], m = (wx(b.k, b.w[0]) + wx(b.k, b.w[1])) / 2; $("strip").scrollTo({ left: (m - B.x0) * scale - $("strip").clientWidth / 2, behavior: "smooth" }); const c = L.latLngBounds(ring(b)); map.fitBounds(c.pad(.55), { animate: true, maxZoom: 21.5 }); $("card").scrollTop = 0; }
+map.on("click", () => { if (sel) { sel = null; draw(true); } }); map.on("zoomend", () => D && drawOld());
+function draw(keep) { drawStrip(keep); drawShapes(); drawGrips(); card(); count(); map.invalidateSize({ animate: false, pan: false }); }
+function count() { const q = D.b.filter((b) => b.st === "q").length; $("bUp").textContent = q ? `Upload ${q}` : "Upload"; $("bUp").disabled = !q || uploading; [...$("blk").options].forEach((o, i) => { const B = G.blocks[i], m = D.b.filter((b) => { const x = (wx(b.k, b.w[0]) + wx(b.k, b.w[1])) / 2; return x >= B.a && x < B.b; }), left = m.filter(open).length; o.textContent = `Block ${i + 1}: ${!m.length ? "no buildings here" : left ? left + " to check" : "checked"}`; o.disabled = !m.length; }); }
+function go(i, d = 1) { while (i >= 0 && i < G.blocks.length && !blockHas(i)) i += d; if (i < 0 || i >= G.blocks.length) return; bi = i; sel = null; $("blk").value = i; store(KEY + "_blk", i); draw(); fit(); const f = inBlock()[0]; $("strip").scrollLeft = (Math.min(...f.w.map((w) => wx(f.k, w))) - G.blocks[i].x0) * scale - 24; }
+const fit = () => map.fitBounds(L.latLngBounds(inBlock().flatMap((b) => ring(b))).pad(.06), { animate: false, maxZoom: 20.5 });
+$("prev").onclick = () => go(bi - 1, -1); $("next").onclick = () => go(bi + 1); $("blk").onchange = (e) => go(+e.target.value);
+$("sideSel").value = SIDE; $("sideSel").onchange = (e) => { if (uploading) { e.target.value = SIDE; return toast("Wait for the upload to finish"); } store("ssm_side", e.target.value); location.reload(); };
+function dialog(html, ok) { const d = $("dlg"); d.innerHTML = html; const h = d.querySelector("h2"); h.tabIndex = -1; h.autofocus = true; d.showModal(); d.scrollTop = 0; d.querySelectorAll("[data-x]").forEach((b) => (b.onclick = () => d.close())); const o = d.querySelector("[data-ok]"); if (o) o.onclick = () => { d.close(); ok(); }; }
+function help() { store("ssm_bhelp", 1); dialog(`<h2>Checking the buildings</h2><ol><li>The widths come from the street picture and the depths from the roofs. Check that each outline fits both.</li><li>To fix one, tap it and drag a yellow dot. A wall between two buildings moves both.</li><li>Tap “Looks right”, then upload when the block is done.</li></ol><p>The satellite looked at the street from an angle, so roofs show up to 8 m south of where the walls stand. The outlines are drawn on the roofs so you can compare them, but they upload at the ground position. “On the ground” shows that position.</p><div class="row"><button class="b pri" data-x>Start</button></div>`); }
+
+// ---------- login and upload ----------
+async function who() { token = load(CONFIG.TOKEN_KEY, null); if (token) { const r = await fetch(`${CONFIG.API_URL}/api/0.6/permissions.json`, { headers: { Authorization: `Bearer ${token}` } }); if (r.ok ? !((await r.json()).permissions || []).includes("allow_write_api") : r.status === 401) token = null; } $("login").textContent = token ? "Logged in ✓" : "Log in to OSM"; }
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+async function login() { const verifier = b64(crypto.getRandomValues(new Uint8Array(32))), state = b64(crypto.getRandomValues(new Uint8Array(12))), challenge = b64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
+  sessionStorage.setItem("ssm_pkce", JSON.stringify({ verifier, state })); sessionStorage.setItem("ssm_back", "buildings.html");   // OSM sends the login to the main page, which finishes it and comes back here
+  location.href = `${CONFIG.OSM_URL}/oauth2/authorize?${new URLSearchParams({ client_id: CONFIG.OSM_CLIENT_ID, redirect_uri: CONFIG.REDIRECT_URI, response_type: "code", scope: "write_api", code_challenge: challenge, code_challenge_method: "S256", state })}`; }
+$("login").onclick = async () => { await who().catch(() => {}); token ? toast("You're logged in to OSM") : login(); };
+document.addEventListener("visibilitychange", () => !document.hidden && who().catch(() => {}));
+async function api(method, path, body) { const r = await fetch(`${CONFIG.API_URL}/api/0.6/${path}`, { method, headers: { Authorization: `Bearer ${token}`, "Content-Type": "text/xml" }, body }); if (!r.ok) throw new Error(`${r.status} ${(await r.text()).slice(0, 200)}`); return r.text(); }
+async function readOsm(list) { const p = list.flatMap((b) => ring(b, false)), la = p.map((q) => q[0]), lo = p.map((q) => q[1]), m = .0003, r = await fetch(`${CONFIG.API_URL}/api/0.6/map.json?bbox=${Math.min(...lo) - m},${Math.min(...la) - m},${Math.max(...lo) + m},${Math.max(...la) + m}`, { cache: "no-store" }); if (!r.ok) throw new Error("OSM answered " + r.status);
+  const E = (await r.json()).elements, N = new Map(E.filter((e) => e.type === "node").map((e) => [e.id, e])), ways = E.filter((e) => e.type === "way"); return ways.filter((w) => w.tags && w.tags.building && w.nodes.every((n) => N.has(n))).map((w) => ({ id: w.id, version: w.version, tags: w.tags, nodes: w.nodes.map((n) => N.get(n)), ll: w.nodes.map((n) => [N.get(n).lat, N.get(n).lon]) })); }
+const area = (p) => Math.abs(p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2;
+function shared(sub, box) { let out = sub; const sg = Math.sign(box.reduce((s, a, i) => { const b = box[(i + 1) % 4]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)); for (let i = 0; i < 4 && out.length; i++) { const a = box[i], b = box[(i + 1) % 4], side = (p) => sg * ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])), inp = out; out = []; inp.forEach((p, j) => { const q = inp[(j + 1) % inp.length], x = side(p), y = side(q); if (x >= 0) out.push(p); if ((x >= 0) !== (y >= 0)) { const t = x / (x - y); out.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]); } }); } return out.length > 2 ? area(out) : 0; }
+function check(list, now) { // hold back whatever OSM already has
+  const ok = []; for (const b of list) { const box = ring(b, false).map(xy), hit = now.filter((o) => o.id !== b.way && !list.some((x) => x.way === o.id)).map((o) => [o, shared(o.ll.slice(0, -1).map(xy), box) / Math.min(area(box), area(o.ll.slice(0, -1).map(xy)))]).filter((h) => h[1] > .08).sort((p, q) => q[1] - p[1])[0];
+    const mover = hit && D.b.find((x) => x.way === hit[0].id && !fixed(x)); if (mover) { b.st = ""; b.why = `Upload this together with “${title(mover)}”: that moves the outline OSM has here now.`; continue; }
+    if (hit) { b.st = ""; b.why = `OSM already has a building here${hit[0].tags.name ? ` (“${hit[0].tags.name}”)` : ""}, way ${hit[0].id}. Fix that one in iD, or leave this one out.`; continue; }
+    if (b.way && !now.some((o) => o.id === b.way)) b.way = 0; ok.push(b); }
+  save(); return ok; }
+function change(ok, now, cs) { // shared walls share their nodes; a corner that meets a neighbour's wall becomes a node of that wall
+  const nodes = new Map(), old_ = now.flatMap((o) => o.nodes), tg = (t) => Object.entries(t).map(([k, v]) => `<tag k="${esc(k)}" v="${esc(v)}"/>`).join(""); let nid = 0, add = "", mod = "", del = ""; const used = new Set(), refs = new Map();
+  const node = (k, u, v) => { for (const n of nodes.values()) if (n.k === k && Math.abs(n.u - u) < .02 && Math.abs(n.v - v) < .25) return n.id; const ll = toLL(k, u, v), p = xy(ll), near = old_.map((o) => [o, Math.hypot(...[xy([o.lat, o.lon])].map((q) => [q[0] - p[0], q[1] - p[1]])[0])]).sort((a, b) => a[1] - b[1])[0]; let id;
+    if (near && near[1] < .3) id = near[0].id; else { id = -++nid; add += `<node id="${id}" changeset="${cs}" lat="${ll[0].toFixed(7)}" lon="${ll[1].toFixed(7)}"/>`; } nodes.set(`${k}|${u}|${v}`, { k, u, v, id }); used.add(id); return id; };
+  const ends = (b) => [b.v, b.v + b.d]; ok.forEach((b) => { const w = D.runs[b.k].w; for (const i of b.w) ends(b).forEach((v) => node(b.k, w[i], v)); });
+  for (const b of ok) { const w = D.runs[b.k].w, [f, e] = ends(b), side = (i, up) => { const m = ok.filter((o) => o !== b && o.k === b.k && o.w.includes(i)).flatMap(ends).filter((v) => v > f + .25 && v < e - .25).sort((p, q) => (up ? p - q : q - p)); return m.map((v) => node(b.k, w[i], v)); };
+    const r = [node(b.k, w[b.w[0]], f), node(b.k, w[b.w[1]], f), ...side(b.w[1], true), node(b.k, w[b.w[1]], e), node(b.k, w[b.w[0]], e), ...side(b.w[0], false)].filter((n, i, a) => n !== a[i - 1]); r.push(r[0]); refs.set(b, r); }
+  ok.forEach((b, i) => { const nd = refs.get(b).map((n) => `<nd ref="${n}"/>`).join(""), o = b.way && now.find((x) => x.id === b.way); if (!o) { add += `<way id="${-(i + 1)}" changeset="${cs}">${nd}${tg(tagsOf(b))}</way>`; return; }
+    const t = { ...o.tags, ...tagsOf(b) }; mod += `<way id="${o.id}" version="${o.version}" changeset="${cs}">${nd}${tg(t)}</way>`; for (const n of new Set(o.nodes)) if (!used.has(n.id) && !(n.tags && Object.keys(n.tags).length)) del += `<node id="${n.id}" version="${n.version}" changeset="${cs}" lat="${n.lat}" lon="${n.lon}"/>`; });
+  return `<osmChange version="0.6" generator="Slemani Shop Mapper">${add ? `<create>${add}</create>` : ""}${mod ? `<modify>${mod}</modify>` : ""}${del ? `<delete if-unused="true">${del}</delete>` : ""}</osmChange>`; }
+$("bUp").onclick = async () => { await who().catch(() => {}); if (!token) return login(); if (uploading) return; const list = D.b.filter((b) => b.st === "q"); if (!list.length) return; toast("Checking OSM for changes…", 15000); let now, ok;
+  try { now = osm = await readOsm(list); ok = check(list, now); } catch (e) { return toast("Couldn't check OSM, so nothing was uploaded: " + e.message, 7000); } $("toast").style.display = "none"; drawOld(); draw(true); const held = list.length - ok.length; if (!ok.length) return toast("Nothing uploaded: OSM already has buildings there", 6000);
+  const mv = ok.filter((b) => b.way).length, na = ok.length - mv, what = [na && `Add ${na} building${na > 1 ? "s" : ""}`, mv && `${na ? "move" : "Move"} ${mv}`].filter(Boolean).join(" and ");
+  dialog(`<h2>${what} in OSM?</h2><p>One changeset under your OSM account.${held ? ` ${held} held back because OSM already has a building there.` : ""}</p><ul id="sum">${ok.map((b) => `<li>${esc(title(b))}<small>${r1(wide(b))} × ${r1(b.d)} m, ${esc(Object.entries(tagsOf(b)).map(([k, v]) => k + "=" + v).join(", "))}${b.way ? ", moves the outline that's in OSM" : ""}</small></li>`).join("")}</ul><label>Changeset comment<input id="fCom" value="${esc(`${what} on Jamal Erfan street (39), Slemani: widths from street-level photos, depths from aerial imagery`)}"></label><p></p><div class="row"><button class="b" data-x>Cancel</button><button class="b ok" data-ok>Upload to OSM</button></div>`, () => send(ok, now, $("fCom").value.trim() || what)); };
+async function send(ok, now, comment) { uploading = true; count(); toast("Uploading…", 30000); let cs = "", sent = false, sending = false;
+  try { const t = { created_by: "Slemani Shop Mapper", comment, source: "Mapillary;Bing Maps Aerial", imagery_used: "Bing Maps Aerial;Mapillary Images", hashtags: "#SlemaniShopMapper" }; cs = (await api("PUT", "changeset/create", `<osm><changeset>${Object.entries(t).map(([k, v]) => `<tag k="${k}" v="${esc(v)}"/>`).join("")}</changeset></osm>`)).trim(); sending = true;
+    const res = new DOMParser().parseFromString(await api("POST", `changeset/${cs}/upload`, change(ok, now, cs)), "text/xml"); sent = true;
+    ok.forEach((b, i) => { const n = res.querySelector(`way[old_id="${b.way || -(i + 1)}"]`); b.st = "up"; b.cs = cs; b.why = ""; b.way = n ? +n.getAttribute("new_id") : b.way; }); undo = []; $("undo").disabled = true; save(); toast(`Uploaded ${ok.length}. Changeset ${cs}.`, 9000);
+  } catch (e) { toast(sent ? `Uploaded in changeset ${cs}, but the page couldn't record it: ${e.message}` : sending && !/^\d/.test(e.message) ? `The connection dropped during changeset ${cs}. Look at your OSM history before uploading again.` : "Upload failed, nothing was changed in OSM: " + e.message, 12000); }
+  finally { if (cs) api("PUT", `changeset/${cs}/close`, "").catch(() => {}); uploading = false; sel = null; draw(true); readOsm(D.b).then((o) => { osm = o; drawOld(); }).catch(() => {}); } }
+
+// ---------- start ----------
+(async () => {
+  who().catch(() => {}); const d = SIDE ? SIDE + "/" : "", get = async (p) => (await fetch(d + p, { cache: "no-cache" })).json(); try { [G, D] = await Promise.all([get("data.json"), get("buildings.json")]); } catch (e) { return toast("Couldn't load the buildings. Reload the page.", 9000); }
+  KEY = "ssm_bld_" + G.key; const s = load(KEY, null); D.b.forEach((b) => (b.st = "")); if (s) { // blocks he worked on keep his version, the rest take the newest drafts
+    const mine = new Set(s.runs.filter((r) => s.b.some((b) => s.runs[b.k].id === r.id && b.st) || s.v === D.v).map((r) => r.id)); for (const r of s.runs) { const k = D.runs.findIndex((x) => x.id === r.id); if (k < 0 || !mine.has(r.id)) continue; D.runs[k].w = r.w; D.runs[k].x = r.x; const ok = s.runs.indexOf(r); D.b = [...D.b.filter((b) => b.k !== k), ...s.b.filter((b) => b.k === ok).map((b) => ({ ...b, k }))]; } }
+  for (const w of G.ways) L.polyline(w.p, { color: "#ffe14d", weight: 2, opacity: .7, dashArray: "6 5", interactive: false }).addTo(streets);
+  $("blk").innerHTML = G.blocks.map((b, i) => `<option value="${i}"></option>`).join(""); view(roofs); const last = load(KEY + "_blk", -1); go(last >= 0 ? last : 0); if (!load("ssm_bhelp", 0)) help();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { drawStrip(true); map.invalidateSize(); }, 150); });
+  try { osm = await readOsm(D.b); drawOld(); card(); } catch (e) { toast("Couldn't load what's already in OSM. Uploading will check again.", 5000); }
+})();
+</script>
+</body>
+</html>

@@ -59,7 +59,7 @@ input:not([type=checkbox]),.f select,textarea{width:100%;background:var(--panel)
 </head>
 <body>
 <div id="app">
-  <header><select id="sideSel" aria-label="Side of the road"><option value="">North side</option><option value="south">South side</option></select><button class="b" id="prev" aria-label="Previous block">‹</button><select id="blk" aria-label="Block"></select><button class="b" id="next" aria-label="Next block">›</button><span id="prog"></span><span class="sp"></span><button class="b" id="bFix" style="display:none">Corrections</button><button class="b" id="login">Log in to OSM</button><button class="b pri" id="bUp" disabled>Upload</button></header>
+  <header><select id="sideSel" aria-label="Side of the road"><option value="">North side</option><option value="south">South side</option></select><button class="b" id="prev" aria-label="Previous block">‹</button><select id="blk" aria-label="Block"></select><button class="b" id="next" aria-label="Next block">›</button><span id="prog"></span><span class="sp"></span><a class="b" href="buildings.html" style="color:inherit;text-decoration:none">Buildings</a><button class="b" id="bFix" style="display:none">Corrections</button><button class="b" id="login">Log in to OSM</button><button class="b pri" id="bUp" disabled>Upload</button></header>
   <div id="strip"><div id="roll"></div></div><button class="b" id="bPlay">▶ Drive past</button><section id="play" aria-label="Playback of the drives"></section>
   <div id="mapBox"><div id="map"></div><button class="b" id="mv">Move whole block</button><div class="over" id="layer"></div></div>
   <div id="side"><ul id="list"></ul><div id="foot"><button class="b" id="bAdd">+ Missed shop</button><button class="b ok" id="bOk">Block is right</button></div></div>
@@ -144,7 +144,7 @@ const LAYERS = { Esri: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/
 LAYERS.Bing.getTileUrl = (c) => `https://ecn.t${(c.x + c.y) % 4}.tiles.virtualearth.net/tiles/a${quad(c.x, c.y, c.z)}.jpeg?g=1`;
 const IMAGERY = { Esri: "Esri World Imagery", Bing: "Bing Maps Aerial", Mapbox: "Mapbox Satellite" }; let curLayer = "";
 function setLayer(n) { if (!LAYERS[n]) n = "Bing"; if (curLayer) LAYERS[curLayer].remove(); curLayer = n; LAYERS[n].addTo(map); store("ssm_layer2", n); $("layer").innerHTML = ""; for (const k of Object.keys(LAYERS)) { const e = document.createElement("button"); e.className = "b" + (k === n ? " on" : ""); e.textContent = k; e.onclick = () => setLayer(k); $("layer").append(e); } }
-const ways = L.layerGroup().addTo(map), pins = L.layerGroup().addTo(map), dots = L.layerGroup().addTo(map);
+const ways = L.layerGroup().addTo(map), houses = L.layerGroup().addTo(map), pins = L.layerGroup().addTo(map), dots = L.layerGroup().addTo(map);
 $("mv").onclick = () => { moveAll = !moveAll; $("mv").classList.toggle("on", moveAll); toast(moveAll ? "Drag any pin: the whole block moves with it" : "Pins move one at a time"); };
 function drawMap(fit) {
   pins.clearLayers(); const list = inBlock();
@@ -156,7 +156,7 @@ function drawMap(fit) {
 }
 function drawPois() { dots.clearLayers(); for (const e of pois) L.circleMarker([e.lat, e.lon], { radius: 6, color: "#fff", weight: 2, fillColor: "#3f86f5", fillOpacity: 1 }).bindTooltip(esc(e.tags.name || mainOf(e.tags)), { permanent: map.getZoom() >= 20, direction: "right", offset: [6, 0], className: "lab" }).on("click", () => link(e)).addTo(dots); }
 map.on("zoomend", () => pois.length && drawPois());
-function link(e) { if (!sel || sel.done || st(sel).v === "up") return toast(e.tags.name || mainOf(e.tags)); const s = sel;
+function link(e) { if (e.way) return toast(`“${e.tags.name || mainOf(e.tags)}” is tagged on the building itself (way ${e.way}). Change it in iD, or take the shop tags off there before adding a point.`, 8000); if (!sel || sel.done || st(sel).v === "up") return toast(e.tags.name || mainOf(e.tags)); const s = sel;
   dialog(`<h2>Is “${esc(e.tags.name || mainOf(e.tags))}” the same shop as “${esc(label(s))}”?</h2><p>Then the upload updates that OSM point: it moves to pin ${inBlock().indexOf(s) + 1} and keeps its other tags. No second point is added.</p><pre>${esc(Object.entries(e.tags).map(([k, v]) => k + "=" + v).join("\n"))}</pre><p class="row"><button class="b" data-x>Different shop</button><button class="b ok" data-ok>Same shop, update it</button></p>`, () => { st(s).node = e.id; st(s).seen = true; save(); draw(true); }); }
 const dist = (e, ll) => map.distance([e.lat, e.lon], ll);
 
@@ -173,7 +173,10 @@ const like = (d, t) => Math.max(0, ...[d.name, d.ku].filter(Boolean).flatMap((n)
 async function fetchPois() {
   const p = .0006, la = shops.map((s) => st(s).ll[0]), lo = shops.map((s) => st(s).ll[1]);
   const r = await fetch(`${CONFIG.API_URL}/api/0.6/map.json?bbox=${Math.min(...lo) - p},${Math.min(...la) - p},${Math.max(...lo) + p},${Math.max(...la) + p}`, { cache: "no-store" }); if (!r.ok) throw new Error("OSM answered " + r.status);
-  return (await r.json()).elements.filter((e) => e.type === "node" && e.tags && mainOf(e.tags));
+  const E = (await r.json()).elements, N = new Map(E.filter((e) => e.type === "node").map((e) => [e.id, e])), box = (w) => w.nodes.map((n) => N.get(n)).filter(Boolean); houses.clearLayers();
+  for (const w of E) if (w.type === "way" && w.tags && w.tags.building) L.polygon(box(w).map((n) => [n.lat, n.lon]), { color: "#37d0e6", weight: 1.5, fillOpacity: .05, interactive: false }).addTo(houses);
+  const onWay = E.filter((e) => e.type === "way" && e.tags && e.tags.building && mainOf(e.tags)).map((w) => { const b = box(w); return { id: "w" + w.id, way: w.id, tags: w.tags, lat: b.reduce((s, n) => s + n.lat, 0) / b.length, lon: b.reduce((s, n) => s + n.lon, 0) / b.length }; });   // shops tagged on a building outline
+  return [...E.filter((e) => e.type === "node" && e.tags && mainOf(e.tags)), ...onWay];
 }
 
 // ---------- list ----------
@@ -299,15 +302,16 @@ const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/
 async function login() { // OAuth 2 with PKCE: no client secret, only the "modify the map" permission
   if (!CONFIG.OSM_CLIENT_ID) return toast("This page doesn't have its own OSM app yet, so logging in and uploading are off. Your ticks are saved.", 7000);
   const verifier = b64(crypto.getRandomValues(new Uint8Array(32))), state = b64(crypto.getRandomValues(new Uint8Array(12))), challenge = b64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
-  sessionStorage.setItem("ssm_pkce", JSON.stringify({ verifier, state }));
+  sessionStorage.setItem("ssm_pkce", JSON.stringify({ verifier, state })); sessionStorage.removeItem("ssm_back");
   location.href = `${CONFIG.OSM_URL}/oauth2/authorize?${new URLSearchParams({ client_id: CONFIG.OSM_CLIENT_ID, redirect_uri: CONFIG.REDIRECT_URI, response_type: "code", scope: "write_api", code_challenge: challenge, code_challenge_method: "S256", state })}`;
 }
 async function finishLogin() {
   const q = new URLSearchParams(location.search); if (!q.get("code") && !q.get("error")) return;
   let pk = null; try { pk = JSON.parse(sessionStorage.getItem("ssm_pkce")); } catch (e) {} sessionStorage.removeItem("ssm_pkce"); history.replaceState({}, "", location.pathname);
-  if (q.get("error")) return toast("OSM login was cancelled", 4000); if (!pk || pk.state !== q.get("state")) return toast("OSM login didn't match this page. Try again.", 5000);
+  const back = sessionStorage.getItem("ssm_back"); sessionStorage.removeItem("ssm_back"); const home = () => { if (back === "buildings.html") location.replace("buildings.html"); };   // the buildings page logs in through this one
+  if (q.get("error")) { home(); return toast("OSM login was cancelled", 4000); } if (!pk || pk.state !== q.get("state")) return toast("OSM login didn't match this page. Try again.", 5000);
   const r = await fetch(`${CONFIG.OSM_URL}/oauth2/token`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ grant_type: "authorization_code", code: q.get("code"), redirect_uri: CONFIG.REDIRECT_URI, client_id: CONFIG.OSM_CLIENT_ID, code_verifier: pk.verifier }) }), j = await r.json().catch(() => ({}));
-  if (!j.access_token) return toast("OSM login failed: " + (j.error_description || r.status), 6000); store(CONFIG.TOKEN_KEY, j.access_token); toast("Logged in to OSM");
+  if (!j.access_token) return toast("OSM login failed: " + (j.error_description || r.status), 6000); store(CONFIG.TOKEN_KEY, j.access_token); toast("Logged in to OSM"); home();
 }
 $("login").onclick = async () => { await who().catch(() => {}); token ? toast("You're logged in to OSM") : login(); };
 document.addEventListener("visibilitychange", () => !document.hidden && who().catch(() => {}));
@@ -318,7 +322,7 @@ async function check(list) { // read OSM again right before uploading; hold back
   for (const s of list) { const d = st(s), hold = (w) => { d.v = ""; d.why = w; };
     if (d.node) { const e = ids.get(d.node); if (!e || e.visible === false) { d.node = null; hold("Its OSM point was deleted. Tick it again to add a new one."); }
       else { const m = away([e.lat, e.lon], d.ll), stay = !d.moved && m < 8; if (stay) d.ll = [e.lat, e.lon]; ok.push({ s, d, was: e, by: stay ? 0 : m }); } continue; }   // someone put that point there: it only moves if it was dragged, or is clearly in the wrong place
-    const hit = pois.find((e) => dist(e, d.ll) < 60 && like(d, e.tags) >= .72); if (hit && !d.distinct && !s.two) { d.distinct = true; hold(`OSM already has “${hit.tags.name}” ${Math.round(dist(hit, d.ll))} m away. Tap its blue dot to update it, or tick again if it's a different shop.`); continue; }
+    const hit = pois.find((e) => dist(e, d.ll) < 60 && like(d, e.tags) >= .72); if (hit && !d.distinct && !s.two) { d.distinct = true; hold(`OSM already has “${hit.tags.name}” ${Math.round(dist(hit, d.ll))} m away. ${hit.way ? `It's tagged on the building itself (way ${hit.way}). Leave this one out, or take the shop tags off the building in iD first` : "Tap its blue dot to update it"}, or tick again if it's a different shop.`); continue; }
     ok.push({ s, d }); }
   save(); return ok;
 }
