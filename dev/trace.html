@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tracing view</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>html,body,#m{margin:0;height:100%;background:#000}.leaflet-control-attribution{font-size:10px}</style></head><body><div id="m"></div><script>
+// a plain map at #zoom/lat/lon/imagery/layers for checking outlines against the aerial picture
+const q=(x,y,z)=>{let s="";for(let i=z;i>0;i--)s+=((x>>(i-1))&1)+2*((y>>(i-1))&1);return s};
+const [z,la,lo,im,ly]=(location.hash.slice(1)||"20/35.5706/45.3948/Bing/").split("/"); const m=L.map("m",{zoomControl:false,zoomSnap:0,maxZoom:22,fadeAnimation:false}).setView([+la,+lo],+z);
+const B=L.tileLayer("",{maxZoom:22,maxNativeZoom:19,attribution:"Bing Maps Aerial"});B.getTileUrl=(c)=>`https://ecn.t${(c.x+c.y)%4}.tiles.virtualearth.net/tiles/a${q(c.x,c.y,c.z)}.jpeg?g=1`;
+(im==="Esri"?L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?blankTile=false",{maxZoom:22,maxNativeZoom:19,attribution:"Esri World Imagery"}):B).addTo(m);
+for(const f of (ly||"").split("+").filter(Boolean))fetch(f+".geojson").then(r=>r.json()).then(j=>L.geoJSON(j,{style:(o)=>({color:o.properties.c||"#ffe14d",weight:1.6,fill:false})}).addTo(m)).catch(()=>{});
+addEventListener("hashchange",()=>location.reload());
+</script></body></html>
