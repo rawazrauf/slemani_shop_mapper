@@ -36,14 +36,17 @@ header select{max-width:300px}.sp{flex:1}#prog{color:var(--mut);font-size:14px}
 #foot{display:flex;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);flex-wrap:wrap}#foot .ok{flex:1}
 #toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#000d;border:1px solid var(--line);padding:10px 14px;border-radius:10px;display:none;z-index:3000;max-width:min(90vw,560px)}
 dialog{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:14px;width:min(860px,96vw);max-height:92dvh;padding:14px}dialog::backdrop{background:#000a}
-dialog h2{margin:0 0 8px;font-size:19px}#pic{height:min(40dvh,380px);background:#0d0e11;border-radius:10px;overflow:auto;position:relative}#pic img{display:block;width:170%}
+dialog h2{margin:0 0 8px;font-size:19px}#pic{outline:none;height:min(46dvh,520px);background:#0d0e11;border-radius:10px;overflow:hidden;position:relative}#pv,#pic iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0d0e11}#pic.full{position:fixed;inset:0;height:auto;border-radius:0;z-index:20}
+.pn{position:absolute;z-index:1000;background:#17191ed9;border:1px solid var(--line);color:var(--fg);border-radius:10px;font-size:26px;line-height:1}.pn.s{top:50%;transform:translateY(-50%);width:48px;height:72px}.pn.s:disabled{opacity:.25}#pL{left:8px}#pR{right:8px}#pF{right:8px;top:8px;font-size:15px;padding:12px 14px}#pic.full #pF{top:max(8px,env(safe-area-inset-top))}#pCap{position:absolute;z-index:1000;left:50%;bottom:8px;transform:translateX(-50%);background:#17191ed9;border-radius:8px;padding:4px 10px;font-size:14px;white-space:nowrap;pointer-events:none}
+#ed>.row:last-child{position:sticky;bottom:-14px;background:var(--bg);margin:0;padding:8px 0 12px;z-index:5}
+.mk{width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #ffe14d;border-radius:50%;box-shadow:0 0 0 1px #000a,inset 0 0 0 1px #000a;pointer-events:none}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row .ok{flex:1}
 .f{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:7px}.f>span{color:var(--mut);font-size:14px}
 input:not([type=checkbox]),.f select,textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px}
 #two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}#lv{display:flex;gap:5px}#lv button{flex:1;padding:8px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px}#lv .on{background:var(--acc);border-color:var(--acc)}
 .note{padding:7px 10px;border-left:3px solid var(--warn);background:var(--panel);margin:8px 0}pre{font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mut);margin:0}
 #sum{padding:0;list-style:none}#sum li{border-top:1px solid var(--line);padding:7px 0}#sum small{display:block;color:var(--mut);overflow-wrap:anywhere}
-@media(max-width:760px){#strip{height:40dvh}#app{height:auto;min-height:100dvh;grid-template:auto 40dvh 38dvh auto/minmax(0,1fr);grid-template-areas:"head" "strip" "map" "list"}header{flex-wrap:wrap}header select{flex:1 1 60%;order:-1;max-width:none}#prog{display:none}#side{border:0}#two{grid-template-columns:minmax(0,1fr)}#foot{position:sticky;bottom:0;background:var(--bg)}#pic img{width:240%}}
+@media(max-width:760px){#strip{height:40dvh}#app{height:auto;min-height:100dvh;grid-template:auto 40dvh 38dvh auto/minmax(0,1fr);grid-template-areas:"head" "strip" "map" "list"}header{flex-wrap:wrap}header select{flex:1 1 60%;order:-1;max-width:none}#prog{display:none}#side{border:0}#two{grid-template-columns:minmax(0,1fr)}#foot{position:sticky;bottom:0;background:var(--bg)}#pic{height:34dvh}}
 </style>
 </head>
 <body>
@@ -116,7 +119,7 @@ function drawStrip(keep) {
   if (keep) box.scrollLeft = left;
 }
 $("strip").onclick = (e) => { if (!adding) return; adding = false; $("bAdd").classList.remove("on"); const r = $("roll").getBoundingClientRect(), x = Math.round((e.clientX - r.left) / scale + G.blocks[bi].x0), y = Math.round((e.clientY - r.top) / scale);
-  const near = [...shops].filter((s) => s.photos.length).sort((p, q) => Math.abs(p.x - x) - Math.abs(q.x - x))[0], s = { id: "N" + Date.now(), name: "", tags: {}, level: "0", x, y, ll: atX(x), photos: near && Math.abs(near.x - x) < 600 ? near.photos : [], ck: 0, new: 0, ku: 0, phone: "", node: null, done: 0, note: "", v: G.v };
+  const al = x / G.px + G.k, np = G.drives[0].p.reduce((m, q) => (Math.abs(q[1] - al) < Math.abs(m[1] - al) ? q : m)), s = { id: "N" + Date.now(), name: "", tags: {}, level: "0", x, y, ll: atX(x), photos: Math.abs(np[1] - al) < 12 ? [{ id: np[0] }] : [], ck: 0, new: 0, ku: 0, phone: "", node: null, done: 0, note: "", v: G.v };
   shops.push(s); shops.sort((p, q) => p.x - q.x); store(KEY + "_own", shops.filter((q) => q.id[0] === "N")); draw(true); edit(s); };
 $("bAdd").onclick = () => { adding = !adding; $("bAdd").classList.toggle("on", adding); if (adding) toast("Tap the shop on the street picture"); };
 
@@ -184,21 +187,35 @@ $("bOk").onclick = () => { const m = inBlock().filter((s) => !s.done && !st(s).v
 
 // ---------- editor ----------
 function edit(s) {
-  select(s); const d = st(s), up = d.v === "up"; let c = JSON.parse(JSON.stringify(d)), pi = Math.max(0, s.photos.findIndex((p) => p.id === c.photo));
+  select(s); const d = st(s), up = d.v === "up"; let c = JSON.parse(JSON.stringify(d));
   const g = {}; types.forEach((t, i) => (g[t.g] = g[t.g] || []).push([i, t])); const ti = types.findIndex((t) => same(t.t, c.tags)), has = Object.keys(c.tags).length;
-  $("ed").innerHTML = `<div id="pic"></div><div class="row" id="ptabs"></div>${[s.note, d.why].filter(Boolean).map((n) => `<div class="note">${esc(n)}</div>`).join("")}
+  $("ed").innerHTML = `<div id="pic" tabindex="-1" autofocus></div><div class="row" id="ptabs"></div>${[s.note, d.why].filter(Boolean).map((n) => `<div class="note">${esc(n)}</div>`).join("")}
    <div id="two"><div><label class="f"><span>Name</span><input id="fName" autocomplete="off" spellcheck="false" placeholder="Latin name, as on the sign"></label><label class="f"><span>Kurdish</span><input id="fKu" dir="auto" lang="ckb" autocomplete="off" spellcheck="false" placeholder="${s.ku ? "It's on the sign: type it here" : "only if it's on the sign"}"></label>
    <label class="f" id="mRow"><span>name=</span><select id="fMain"><option value="ku">Kurdish name</option><option value="en">Latin name</option></select></label><label class="f"><span>Type</span><select id="fType"><option value="">Choose a type…</option>${Object.entries(g).map(([k, v]) => `<optgroup label="${esc(k)}">${v.map(([i, t]) => `<option value="${i}">${esc(t.l)}</option>`).join("")}</optgroup>`).join("")}<option value="x">Other tag…</option></select></label><label class="f" id="oRow"><span></span><input id="fOther" autocapitalize="off" spellcheck="false" placeholder="key=value"></label></div>
    <div><div class="f"><span>Floor</span><div id="lv"></div></div><label class="f"><span>Phone</span><input id="fPhone" type="tel" placeholder="+964 …"></label><label class="f"><span>More tags</span><textarea id="fMore" rows="1" autocapitalize="off" spellcheck="false" placeholder="one key=value per line"></textarea></label><pre id="pre"></pre></div></div>
    <div class="row"><button class="b" id="eX">Close</button><button class="b" id="eNo">${d.v === "no" ? "Put back" : "Leave out"}</button><button class="b ok" id="eOk">${up ? "Uploaded" : "Save and tick"}</button></div>`;
   const pre = () => { $("mRow").style.display = c.ku.trim() ? "" : "none"; $("pre").textContent = (c.node ? `updates OSM point ${c.node}, keeping its other tags\n` : "") + Object.entries(tagsOf(c)).map(([k, v]) => k + "=" + v).join("\n"); };
   const lv = () => { $("lv").innerHTML = ""; for (const v of ["", "-1", "0", "1", "2", "3"]) { const b = document.createElement("button"); b.textContent = v === "" ? "?" : v; b.className = c.level === v ? "on" : ""; b.onclick = () => { c.level = v; lv(); pre(); }; $("lv").append(b); } };
-  const pic = () => { const p = s.photos[pi]; $("ptabs").innerHTML = ""; $("pic").innerHTML = ""; $("pic").style.display = p ? "" : "none"; if (!p) return; const im = new Image(); im.src = `photos/${p.id}.jpg`; im.alt = `${p.kind} photo, ${p.date}`; im.onload = () => { $("pic").scrollLeft = (im.clientWidth - $("pic").clientWidth) / 2; $("pic").scrollTop = p.kind === "iPhone" ? im.clientHeight * .1 : 0; }; $("pic").append(im);
-    s.photos.forEach((q, j) => { const b = document.createElement("button"); b.className = "b" + (j === pi ? " on" : ""); b.textContent = `${q.kind}, ${q.date}${q.id === c.photo ? " ✓" : ""}`; b.onclick = () => { pi = j; pic(); }; $("ptabs").append(b); });
-    if (p.id !== c.photo) { const b = document.createElement("button"); b.className = "b"; b.textContent = "Link this photo"; b.onclick = () => { c.photo = p.id; pic(); pre(); }; $("ptabs").append(b); }
-    const a = document.createElement("a"); a.className = "b"; a.href = `https://www.mapillary.com/app/?pKey=${p.id}`; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Mapillary"; a.style.cssText = "text-decoration:none;color:inherit"; $("ptabs").append(a); };
+  // photo viewer: Leaflet for dragging and zooming, arrows step along the street within a drive, tabs change the date
+  const A = s.a ?? s.x / G.px + G.k, best = (d) => d.p.reduce((m, q, j) => (Math.abs(q[1] - A - d.off) < Math.abs(d.p[m][1] - A - d.off) ? j : m), 0), near = (d) => Math.abs(d.p[best(d)][1] - A - d.off) < 14, find = (id) => { for (const [i, d] of G.drives.entries()) { const j = d.p.findIndex((q) => q[0] === id); if (j >= 0) return [i, j]; } };
+  const tabsD = G.drives.map((d, i) => i).filter((i) => near(G.drives[i])); let [di, ii] = find(c.photo) || [tabsD[0] ?? 0, best(G.drives[tabsD[0] ?? 0])], vm = null, ov = null, ring = null, look = false;
+  if (!tabsD.includes(di)) tabsD.push(di);
+  const fit = () => { if (!vm || !ov) return; vm.invalidateSize({ animate: false }); vm.stop(); vm.setMaxBounds(null); vm.options.minZoom = -8; const bd = ov.getBounds(), z = vm.getBoundsZoom(bd); vm.setMaxZoom(z + 4.5); vm.setView(bd.getCenter(), z, { animate: false }); vm.setMaxBounds(bd.pad(.3)); vm.options.minZoom = z - .05; };
+  const pic = () => { const dr = G.drives[di], [id, al, w, h] = dr.p[ii], P = $("pic"), m = Math.round(al - A), mk = s.mk && s.mk[id];
+    if (!vm) { P.innerHTML = `<div id="pv"></div><button class="pn s" id="pL" aria-label="Step left along the street">‹</button><button class="pn s" id="pR" aria-label="Step right along the street">›</button><button class="pn" id="pF">Full screen</button><div id="pCap"></div>`;
+      vm = L.map("pv", { crs: L.CRS.Simple, zoomSnap: 0, zoomDelta: .7, attributionControl: false, wheelPxPerZoomLevel: 90, maxBoundsViscosity: .8, zoomAnimation: true }); vm.zoomControl.setPosition("topleft");
+      $("pL").onclick = () => { ii = Math.max(0, ii - 1); pic(); }; $("pR").onclick = () => { ii = Math.min(G.drives[di].p.length - 1, ii + 1); pic(); }; $("pF").onclick = () => { $("pF").textContent = P.classList.toggle("full") ? "Done" : "Full screen"; fit(); }; }
+    const fr = P.querySelector("iframe"); if (fr) fr.remove(); if (look) { const f = document.createElement("iframe"); f.src = `https://www.mapillary.com/embed?image_key=${id}&style=photo`; f.allow = "fullscreen"; f.title = "Mapillary viewer"; f.style.zIndex = 999; P.append(f); } for (const x of ["pL", "pR", "pCap"]) $(x).style.display = look ? "none" : "";
+    if (ov) ov.remove(); if (ring) ring.remove(); ring = null; ov = L.imageOverlay(`photos/${id}.webp`, [[0, 0], [h, w]], { alt: `Street photo, ${dr.n}` }).addTo(vm); if (mk) ring = L.marker([h * (1 - mk[1]), w * mk[0]], { interactive: false, icon: L.divIcon({ className: "", html: '<div class="mk"></div>', iconSize: [0, 0] }) }).addTo(vm); fit();
+    for (const j of [ii - 1, ii + 1]) if (dr.p[j]) new Image().src = `photos/${dr.p[j][0]}.webp`;
+    $("pL").disabled = !ii; $("pR").disabled = ii === dr.p.length - 1; $("pCap").textContent = `${dr.n}${Math.abs(m) < 2 ? "" : `, taken ${Math.abs(m)} m to the ${m < 0 ? "left" : "right"}`}${id === c.photo ? " · linked ✓" : ""}`;
+    const T = $("ptabs"); T.innerHTML = ""; const add = (txt, on, f) => { const b = document.createElement("button"); b.className = "b" + (on ? " on" : ""); b.textContent = txt; b.onclick = f; T.append(b); return b; };
+    for (const i of tabsD) add(G.drives[i].n, i === di, () => { di = i; ii = best(G.drives[i]); pic(); });
+    if (id !== c.photo) add("Link this photo", false, () => { c.photo = id; pic(); pre(); }); add(look ? "Back to photos" : "Look around", look, () => { look = !look; pic(); });
+    const a = document.createElement("a"); a.className = "b"; a.href = `https://www.mapillary.com/app/?pKey=${id}&focus=photo`; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Mapillary ↗"; a.style.cssText = "text-decoration:none;color:inherit"; T.append(a); };
+  $("ed").onclose = () => { if (vm) { vm.remove(); vm = null; ov = null; } };
   $("fName").value = c.name; $("fKu").value = c.ku; $("fMain").value = c.main; $("fPhone").value = c.phone; $("fMore").value = c.more; $("fType").value = ti >= 0 ? ti : has ? "x" : ""; $("fOther").value = ti < 0 && has ? Object.entries(c.tags).map(([k, v]) => k + "=" + v).join("; ") : "";
-  const oth = () => ($("oRow").style.display = $("fType").value === "x" ? "" : "none"); oth(); lv(); pic(); pre();
+  const oth = () => ($("oRow").style.display = $("fType").value === "x" ? "" : "none"); oth(); lv(); pre();
   $("fName").oninput = (e) => { c.name = e.target.value; pre(); }; $("fKu").oninput = (e) => { c.ku = e.target.value; pre(); }; $("fMain").onchange = (e) => { c.main = e.target.value; pre(); }; $("fPhone").oninput = (e) => { c.phone = e.target.value; c.phoned = true; pre(); }; $("fMore").oninput = (e) => { c.more = e.target.value; pre(); };
   $("fType").onchange = (e) => { const v = e.target.value; c.typed = true; c.tags = v === "" || v === "x" ? {} : { ...types[v].t }; oth(); pre(); }; $("fOther").oninput = (e) => { c.typed = true; c.tags = parse(e.target.value.replace(/;/g, "\n")).o; pre(); };
   $("eX").onclick = () => $("ed").close(); $("eOk").disabled = up; $("eNo").disabled = up;
@@ -206,7 +223,7 @@ function edit(s) {
   $("eOk").onclick = () => { const { bad } = parse(c.more); if (bad.length) return toast(`“${bad[0]}” isn't key=value`); if (!mainOf(c.tags)) return toast("Choose a type first");
     if (c.phone.trim() && !c.phone.split(";").every((p) => /^\+\d[\d ]{7,}$/.test(p.trim()))) return toast("Phone needs the country code, like +964 770 123 4567"); if (s.ku && !c.name.trim() && !c.ku.trim()) return toast("Type the Kurdish name, or leave the shop out");
     delete c.why; D[s.id] = { ...c, ll: d.ll, v: "q", seen: true }; save(); $("ed").close(); draw(true); };
-  $("ed").showModal();
+  $("ed").showModal(); $("ed").scrollTop = 0; pic();
 }
 function dialog(html, ok) { const d = $("dlg"); d.innerHTML = html; const h = d.querySelector("h2"); h.tabIndex = -1; h.autofocus = true; h.style.outline = "none"; d.showModal(); d.scrollTop = 0; d.querySelectorAll("[data-x]").forEach((b) => (b.onclick = () => d.close())); const o = d.querySelector("[data-ok]"); if (o) o.onclick = () => { d.close(); ok(); }; }
 
