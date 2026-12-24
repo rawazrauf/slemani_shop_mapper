@@ -7,4 +7,4 @@ One long street picture per side of a road, made from a side-facing drive and pi
 - `index.html`: the page (Leaflet, no build step, hosted on GitHub Pages).
 - `data.json`: shops, blocks, side streets and shop types. `strip/`: the street picture. `photos/`: single photos. Both are made from Mapillary photos by rawaz85, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the single photos named by Mapillary ID.
 
-Before uploading, the page reads OSM again. A shop that already seems to be mapped is held back. Updating an existing point keeps its other tags, its Kurdish name and its type. Work in progress is kept in the browser on the device you use. The OSM login is shared with Iraq Wellsite Mapper, which is on the same address.
+Before uploading, the page reads OSM again. A shop that already seems to be mapped is held back. Updating an existing point keeps its other tags, its Kurdish name and its type. Work in progress is kept in the browser on the device you use. The page has its own OSM app (OAuth 2 with PKCE, only the "modify the map" permission) and its own login; nothing is shared with other projects.

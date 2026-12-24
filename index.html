@@ -59,8 +59,8 @@ input:not([type=checkbox]),.f select,textarea{width:100%;background:var(--panel)
 "use strict";
 const CONFIG = {
   OSM_URL: "https://www.openstreetmap.org", API_URL: "https://api.openstreetmap.org", BATCH_MAX: 60,
-  // Uses the OSM login of Iraq Wellsite Mapper: same address, same person, same single permission ("modify the map").
-  LOGIN_PAGE: "https://rawazrauf.github.io/iraq_wellsite_mapper/", TOKEN_KEY: "iwm_token",
+  // This page's own OSM app and its own token. Nothing is shared with other projects on this address.
+  OSM_CLIENT_ID: "", REDIRECT_URI: "https://rawazrauf.github.io/slemani_shop_mapper/", TOKEN_KEY: "ssm_osm_token",
 };
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
@@ -125,7 +125,6 @@ const quad = (x, y, z) => { let q = ""; for (let i = z; i > 0; i--) q += ((x >> 
 const map = L.map("map", { zoomControl: false, maxZoom: 22, zoomSnap: .25 }).setView([35.5706, 45.3948], 19); map.attributionControl.setPrefix(false); L.control.zoom({ position: "topright" }).addTo(map);
 const LAYERS = { Esri: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?blankTile=false", { maxZoom: 22, maxNativeZoom: 19, attribution: "Esri World Imagery" }), Bing: L.tileLayer("", { maxZoom: 22, maxNativeZoom: 19, attribution: "Bing Maps Aerial" }) };
 LAYERS.Bing.getTileUrl = (c) => `https://ecn.t${(c.x + c.y) % 4}.tiles.virtualearth.net/tiles/a${quad(c.x, c.y, c.z)}.jpeg?g=1`;
-const mbx = load("iwm_mapbox_token", ""); if (mbx) LAYERS.Mapbox = L.tileLayer(`https://api.mapbox.com/v4/mapbox.satellite/{z}/{x}/{y}@2x.jpg90?access_token=${encodeURIComponent(mbx)}`, { maxZoom: 22, maxNativeZoom: 19, attribution: "© Mapbox © Maxar" });
 const IMAGERY = { Esri: "Esri World Imagery", Bing: "Bing Maps Aerial", Mapbox: "Mapbox Satellite" }; let curLayer = "";
 function setLayer(n) { if (!LAYERS[n]) n = "Bing"; if (curLayer) LAYERS[curLayer].remove(); curLayer = n; LAYERS[n].addTo(map); store("ssm_layer2", n); $("layer").innerHTML = ""; for (const k of Object.keys(LAYERS)) { const e = document.createElement("button"); e.className = "b" + (k === n ? " on" : ""); e.textContent = k; e.onclick = () => setLayer(k); $("layer").append(e); } }
 const ways = L.layerGroup().addTo(map), pins = L.layerGroup().addTo(map), dots = L.layerGroup().addTo(map);
@@ -213,7 +212,21 @@ function dialog(html, ok) { const d = $("dlg"); d.innerHTML = html; const h = d.
 
 // ---------- login and upload ----------
 async function who() { readToken(); if (token) { const r = await fetch(`${CONFIG.API_URL}/api/0.6/permissions.json`, { headers: { Authorization: `Bearer ${token}` } }); if (r.ok ? !((await r.json()).permissions || []).includes("allow_write_api") : r.status === 401) token = null; } $("login").textContent = token ? "Logged in ✓" : "Log in to OSM"; }
-$("login").onclick = async () => { await who().catch(() => {}); if (token) return toast("You're logged in to OSM"); dialog(`<h2>Log in to OSM</h2><p>This page shares its login with your Iraq Wellsite Mapper. Open it, tap “Log in to OSM” there, then come back here.</p><p class="row"><button class="b" data-x>Cancel</button><a class="b pri" style="text-decoration:none" href="${CONFIG.LOGIN_PAGE}" target="_blank" rel="noopener">Open Iraq Wellsite Mapper</a></p>`); };
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+async function login() { // OAuth 2 with PKCE: no client secret, only the "modify the map" permission
+  if (!CONFIG.OSM_CLIENT_ID) return toast("This page doesn't have its own OSM app yet, so logging in and uploading are off. Your ticks are saved.", 7000);
+  const verifier = b64(crypto.getRandomValues(new Uint8Array(32))), state = b64(crypto.getRandomValues(new Uint8Array(12))), challenge = b64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
+  sessionStorage.setItem("ssm_pkce", JSON.stringify({ verifier, state }));
+  location.href = `${CONFIG.OSM_URL}/oauth2/authorize?${new URLSearchParams({ client_id: CONFIG.OSM_CLIENT_ID, redirect_uri: CONFIG.REDIRECT_URI, response_type: "code", scope: "write_api", code_challenge: challenge, code_challenge_method: "S256", state })}`;
+}
+async function finishLogin() {
+  const q = new URLSearchParams(location.search); if (!q.get("code") && !q.get("error")) return;
+  let pk = null; try { pk = JSON.parse(sessionStorage.getItem("ssm_pkce")); } catch (e) {} sessionStorage.removeItem("ssm_pkce"); history.replaceState({}, "", location.pathname);
+  if (q.get("error")) return toast("OSM login was cancelled", 4000); if (!pk || pk.state !== q.get("state")) return toast("OSM login didn't match this page. Try again.", 5000);
+  const r = await fetch(`${CONFIG.OSM_URL}/oauth2/token`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ grant_type: "authorization_code", code: q.get("code"), redirect_uri: CONFIG.REDIRECT_URI, client_id: CONFIG.OSM_CLIENT_ID, code_verifier: pk.verifier }) }), j = await r.json().catch(() => ({}));
+  if (!j.access_token) return toast("OSM login failed: " + (j.error_description || r.status), 6000); store(CONFIG.TOKEN_KEY, j.access_token); toast("Logged in to OSM");
+}
+$("login").onclick = async () => { await who().catch(() => {}); token ? toast("You're logged in to OSM") : login(); };
 document.addEventListener("visibilitychange", () => !document.hidden && who().catch(() => {}));
 async function api(method, path, body) { const r = await fetch(`${CONFIG.API_URL}/api/0.6/${path}`, { method, headers: { Authorization: `Bearer ${token}`, "Content-Type": "text/xml" }, body }); if (!r.ok) throw new Error(`${r.status} ${(await r.text()).slice(0, 200)}`); return r.text(); }
 async function check(list) { // read OSM again right before uploading; hold back anything that now looks mapped
@@ -242,7 +255,7 @@ async function send(ok, comment) { uploading = true; count(); toast("Uploading�
 
 // ---------- start ----------
 (async () => {
-  setLayer(load("ssm_layer2", mbx ? "Mapbox" : "Bing")); who().catch(() => {});
+  setLayer(LAYERS[load("ssm_layer2", "Bing")] ? load("ssm_layer2", "Bing") : "Bing"); finishLogin().catch(() => toast("OSM login failed. Try again.", 5000)).then(who).catch(() => {});
   try { G = await (await fetch("data.json", { cache: "no-cache" })).json(); } catch (e) { return toast("Couldn't load the shop list. Reload the page.", 9000); }
   KEY = "ssm2_" + G.key; D = load(KEY, {}); types = G.types; const own = load(KEY + "_own", []);
   for (const s of own) if (s.v !== G.v) { let k = 0, d = 1e9; G.geo.forEach((g, i) => { const e = (g[0] - s.ll[0]) ** 2 + ((g[1] - s.ll[1]) * .81) ** 2; if (e < d) { d = e; k = i; } }); s.x = k * 100; s.y = Math.min(G.h - 40, Math.round(s.y * 1.4)); s.v = G.v; }   // the street picture was remade: find their place on it again
