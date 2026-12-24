@@ -11,6 +11,7 @@ on:
         required: true
       box: {description: "end of a drive: west south east north", default: ""}
       sequences: {description: "end of a drive: sequence ids, separated by spaces", default: ""}
+      save: {description: "Save the result (untick for a test run)", type: boolean, default: true}
 permissions:
   contents: write
 concurrency: fetch-data
@@ -58,7 +59,10 @@ jobs:
             "playback photos") have playback; python3 playback_frames.py ;;
             "whole city") pip install -q mapbox-vector-tile numpy scipy && python3 city_scan.py && python3 plan_roads.py | tee data/roads_ranked.txt && python3 side_gaps.py ;;
           esac
+      - name: What came out
+        run: git add -A -n . | head -20; git diff --stat | tail -8; du -sh photos playback 2>/dev/null || true
       - name: Save
+        if: ${{ inputs.save }}
         run: |
           for b in photos playback; do
             if [ -d $b ]; then cd $b; git init -q -b $b; git add .; git commit -qm "Photos (Mapillary, CC BY-SA)"; git push -qf "$REPO" $b; exit 0; fi
