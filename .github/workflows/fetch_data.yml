@@ -1,0 +1,58 @@
+name: Fetch data
+# Everything that needs the Mapillary token or the open web. Runs the tools on the "tools" branch and saves the results there,
+# so the live pages on "main" are never touched. Photos go to their own branches.
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: What to fetch
+        type: choice
+        options: [store signs, dashcam photos list, iphone photos list, osm shops and streets, building footprints, end of a drive, photos, playback photos, whole city]
+        required: true
+      box: {description: "end of a drive: west south east north", default: ""}
+      sequences: {description: "end of a drive: sequence ids, separated by spaces", default: ""}
+permissions:
+  contents: write
+concurrency: fetch-data
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    env:
+      TASK: ${{ inputs.task }}
+      REPO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: tools}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Names for the commit
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898283+github-actions[bot]@users.noreply.github.com"
+      - name: Fetch
+        env:
+          MLY_TOKEN: ${{ secrets.MLY_TOKEN }}
+          BOX: ${{ inputs.box }}
+          SEQ: ${{ inputs.sequences }}
+        run: |
+          R="--way data/pilot_road_39.geojson --creator rawaz85"
+          have() { git clone -q --depth 1 -b "$1" "$REPO" "$1" 2>/dev/null && rm -rf "$1/.git" || mkdir -p "$1"; }
+          case "$TASK" in
+            "store signs") python3 mly_signs.py features && python3 mly_signs.py detections && python3 mly_signs.py detections south ;;
+            "dashcam photos list") python3 mly_inventory.py $R --dashcam ;;
+            "iphone photos list") python3 mly_inventory.py $R --make Apple --buffer 30 --max-angle 60 --out data/pilot_images_iphone.geojson ;;
+            "osm shops and streets") python3 fetch_osm.py ;;
+            "building footprints") pip install -q overturemaps && python3 footprints.py ;;
+            "end of a drive") python3 seq_tail.py $BOX $SEQ ;;
+            "photos") have photos; python3 fetch_photos.py ;;
+            "playback photos") have playback; python3 playback_frames.py ;;
+            "whole city") pip install -q mapbox-vector-tile numpy scipy && python3 city_scan.py && python3 plan_roads.py | tee data/roads_ranked.txt && python3 side_gaps.py ;;
+          esac
+      - name: Save
+        run: |
+          for b in photos playback; do
+            if [ -d $b ]; then cd $b; git init -q -b $b; git add .; git commit -qm "Photos (Mapillary, CC BY-SA)"; git push -qf "$REPO" $b; exit 0; fi
+          done
+          git add data
+          git diff --cached --quiet && { echo "Nothing new"; exit 0; }
+          git commit -qm "Fetched: $TASK"; git pull -q --rebase; git push -q origin HEAD:tools
