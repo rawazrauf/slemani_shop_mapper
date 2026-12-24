@@ -7,7 +7,7 @@ on:
       task:
         description: What to fetch
         type: choice
-        options: [check the token, store signs, dashcam photos list, iphone photos list, osm shops and streets, building footprints, end of a drive, look up photos, photos, playback photos, whole city]
+        options: [check the token, store signs, dashcam photos list, iphone photos list, osm shops and streets, building footprints, end of a drive, look up photos, photos, playback photos, whole city, city buildings]
         required: true
       box: {description: "end of a drive: west south east north", default: ""}
       sequences: {description: "end of a drive: sequence ids; look up photos: photo ids (separated by spaces)", default: ""}
@@ -34,7 +34,7 @@ jobs:
         env:
           MLY_TOKEN: ${{ secrets.MLY_TOKEN }}
         run: |
-          case "$TASK" in "osm shops and streets"|"building footprints") exit 0 ;; esac
+          case "$TASK" in "osm shops and streets"|"building footprints"|"city buildings") exit 0 ;; esac
           if [ -z "$MLY_TOKEN" ]; then M="TOKEN: missing"; else
             C=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: OAuth $MLY_TOKEN" "https://graph.mapillary.com/2879132482451204?fields=id"); [ "$C" = 200 ] && M="TOKEN: works" || M="TOKEN: refused ($C)"; fi
           echo "$M" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -58,6 +58,7 @@ jobs:
             "look up photos") python3 look_up.py $SEQ ;;
             "photos") have photos; python3 fetch_photos.py ;;
             "playback photos") have playback; python3 playback_frames.py ;;
+            "city buildings") pip install -q overturemaps && python3 city_buildings.py ;;
             "whole city") pip install -q mapbox-vector-tile numpy scipy && python3 city_scan.py && python3 plan_roads.py | tee data/roads_ranked.txt && python3 side_gaps.py ;;
           esac
       - name: What came out
