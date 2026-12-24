@@ -301,7 +301,7 @@ $("sideSel").value = SIDE; $("sideSel").onchange = (e) => { if (uploading) { e.t
   setLayer(LAYERS[load("ssm_layer2", "Bing")] ? load("ssm_layer2", "Bing") : "Bing"); finishLogin().catch(() => toast("OSM login failed. Try again.", 5000)).then(who).catch(() => {});
   try { G = await (await fetch((SIDE ? SIDE + "/" : "") + "data.json", { cache: "no-cache" })).json(); } catch (e) { return toast("Couldn't load the shop list. Reload the page.", 9000); }
   KEY = "ssm2_" + G.key; D = load(KEY, {}); types = G.types; const own = load(KEY + "_own", []);
-  for (const s of own) if (s.v !== G.v) { let k = 0, d = 1e9; G.geo.forEach((g, i) => { const e = (g[0] - s.ll[0]) ** 2 + ((g[1] - s.ll[1]) * .81) ** 2; if (e < d) { d = e; k = i; } }); s.x = k * 100; s.y = Math.min(G.h - 40, Math.round(s.y * 1.4)); s.v = G.v; }   // the street picture was remade: find their place on it again
+  for (const s of own) if (s.v !== G.v) { let k = 0, d = 1e9; G.geo.forEach((g, i) => { const e = (g[0] - s.ll[0]) ** 2 + ((g[1] - s.ll[1]) * .81) ** 2; if (e < d) { d = e; k = i; } }); s.x = k * 100; s.y = Math.min(G.h - 40, Math.round(s.y * (s.v ? 1 : 1.4))); s.v = G.v; }   // the street picture was remade: find their place on it again
   for (const s of G.shops) { const d = D[s.id]; if (!d) continue; if (s.done ? d.v !== "q" : !d.v && !d.seen && !d.moved && !d.why) delete D[s.id]; else if (!s.done && !d.moved && (d.v === "" || d.v === "q")) d.ll = s.ll; }
   shops = [...G.shops, ...own].sort((a, b) => a.x - b.x);
   for (const w of G.ways) L.polyline(w.p, { color: "#ffe14d", weight: 2, opacity: .8, dashArray: "6 5", interactive: false }).addTo(ways);
