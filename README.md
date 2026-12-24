@@ -2,7 +2,7 @@
 
 Page: https://rawazrauf.github.io/slemani_shop_mapper/
 
-One long street picture per side of a road, stitched from a side-facing drive and pinned to the map with the side streets. Every shop is labelled on it. Check a block, fix what is wrong, tick it, and upload the ticked shops to OpenStreetMap in one changeset under your own account.
+One long street picture per side of a road, made from a side-facing drive and pinned to the map with the side streets. COLMAP solves where each photo was taken, the photos are projected onto the building fronts, and max-flow seams (after Agarwala et al. 2006, "Photographing long scenes with multi-viewpoint panoramas") and OpenCV's multi-band blending join them, keeping signs whole. Every shop is labelled on it. Check a block, fix what is wrong, tick it, and upload the ticked shops to OpenStreetMap in one changeset under your own account.
 
 - `index.html`: the page (Leaflet, no build step, hosted on GitHub Pages).
 - `data.json`: shops, blocks, side streets and shop types. `strip/`: the street picture. `photos/`: single photos. Both are made from Mapillary photos by rawaz85, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the single photos named by Mapillary ID.
