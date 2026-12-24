@@ -7,10 +7,10 @@ on:
       task:
         description: What to fetch
         type: choice
-        options: [check the token, store signs, dashcam photos list, iphone photos list, osm shops and streets, building footprints, end of a drive, photos, playback photos, whole city]
+        options: [check the token, store signs, dashcam photos list, iphone photos list, osm shops and streets, building footprints, end of a drive, look up photos, photos, playback photos, whole city]
         required: true
       box: {description: "end of a drive: west south east north", default: ""}
-      sequences: {description: "end of a drive: sequence ids, separated by spaces", default: ""}
+      sequences: {description: "end of a drive: sequence ids; look up photos: photo ids (separated by spaces)", default: ""}
       save: {description: "Save the result (untick for a test run)", type: boolean, default: true}
 permissions:
   contents: write
@@ -55,6 +55,7 @@ jobs:
             "osm shops and streets") python3 fetch_osm.py ;;
             "building footprints") pip install -q overturemaps && python3 footprints.py ;;
             "end of a drive") python3 seq_tail.py $BOX $SEQ ;;
+            "look up photos") python3 look_up.py $SEQ ;;
             "photos") have photos; python3 fetch_photos.py ;;
             "playback photos") have playback; python3 playback_frames.py ;;
             "whole city") pip install -q mapbox-vector-tile numpy scipy && python3 city_scan.py && python3 plan_roads.py | tee data/roads_ranked.txt && python3 side_gaps.py ;;
@@ -64,7 +65,7 @@ jobs:
       - name: Save
         if: ${{ inputs.save }}
         run: |
-          for b in photos playback; do
+          for b in photos playback previews; do
             if [ -d $b ]; then cd $b; git init -q -b $b; git add .; git commit -qm "Photos (Mapillary, CC BY-SA)"; git push -qf "$REPO" $b; exit 0; fi
           done
           git add data
