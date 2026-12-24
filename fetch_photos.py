@@ -21,21 +21,22 @@ print(f"{len(ids)} wanted, {len(todo)} to download")
 
 
 def get(i):
-    for n in range(4):
+    for n in range(7):
         try:
             q = urllib.parse.urlencode({"fields": "thumb_2048_url", "access_token": TOKEN})
-            url = json.load(urllib.request.urlopen(f"https://graph.mapillary.com/{i}?{q}", timeout=30))["thumb_2048_url"]
+            url = json.load(urllib.request.urlopen(f"https://graph.mapillary.com/{i}?{q}", timeout=30)).get("thumb_2048_url")
+            if not url: return f"{i} Mapillary has no picture for it"
             data = urllib.request.urlopen(url, timeout=60).read()
             open(f"photos/{i}.jpg", "wb").write(data)
             return None
         except Exception as e:
-            err = type(e).__name__  # never print the URL: it holds the token
+            err = f"{type(e).__name__} {getattr(e, 'code', '')}"  # never print the URL: it holds the token
             time.sleep(2 ** n)
     return f"{i} {err}"
 
 
 with cf.ThreadPoolExecutor(8) as ex:
     bad = [r for r in ex.map(get, todo) if r]
-print(f"failed: {len(bad)}", *bad[:10], sep="\n")
+print(f"failed: {len(bad)}", *bad, sep="\n")
 have = glob.glob("photos/*.jpg")
 print(f"{len(have)} photos, {sum(map(os.path.getsize, have)) / 1e6:.0f} MB")
