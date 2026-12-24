@@ -47,7 +47,7 @@ input:not([type=checkbox]),.f select,textarea{width:100%;background:var(--panel)
 #two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}#lv{display:flex;gap:5px}#lv button{flex:1;padding:8px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px}#lv .on{background:var(--acc);border-color:var(--acc)}
 .note{padding:7px 10px;border-left:3px solid var(--warn);background:var(--panel);margin:8px 0}pre{font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mut);margin:0}
 #sum{padding:0;list-style:none}#sum li{border-top:1px solid var(--line);padding:7px 0}#sum small{display:block;color:var(--mut);overflow-wrap:anywhere}
-@media(max-width:760px){#strip{height:40dvh}#app{height:auto;min-height:100dvh;grid-template:auto 40dvh 38dvh auto/minmax(0,1fr);grid-template-areas:"head" "strip" "map" "list"}header{flex-wrap:wrap}header #blk{flex:1 1 40%;order:-1;max-width:none}header #sideSel{order:-2}#prog{display:none}#side{border:0}#two{grid-template-columns:minmax(0,1fr)}#foot{position:sticky;bottom:0;background:var(--bg)}#pic{height:34dvh}}
+@media(max-width:760px){#strip{height:40dvh}#app{height:auto;min-height:100dvh;grid-template:auto 40dvh 38dvh auto/minmax(0,1fr);grid-template-areas:"head" "strip" "map" "list"}header{flex-wrap:wrap}header #blk{flex:1 1 55%;order:-1;max-width:none}header #sideSel{order:-2}#prog{display:none}#side{border:0}#two{grid-template-columns:minmax(0,1fr)}#foot{position:sticky;bottom:0;background:var(--bg)}#pic{height:34dvh}}
 </style>
 </head>
 <body>
@@ -112,7 +112,7 @@ const atX = (x) => { const i = Math.max(0, Math.min(G.geo.length - 2, Math.floor
 function drawStrip(keep) {
   const b = G.blocks[bi], R = $("roll"), box = $("strip"), left = box.scrollLeft; scale = box.clientHeight / G.h; R.style.width = (b.x1 - b.x0) * scale + "px"; R.innerHTML = "";
   for (let t = Math.floor(b.x0 / G.tile); t * G.tile < b.x1; t++) { const i = new Image(); i.src = `${G.dir || ""}strip/${t}.webp`; i.alt = ""; i.draggable = false; i.style.left = Math.floor((t * G.tile - b.x0) * scale) + "px"; i.style.width = Math.ceil(Math.min(G.tile, G.w - t * G.tile) * scale) + 1 + "px"; R.append(i); }
-  for (const [x, n, on] of [[b.a, b.left, b.a > 0], [b.b, b.right, b.b < G.w]]) if (on) { const e = document.createElement("div"); e.className = "road"; e.style.left = (x - b.x0) * scale + "px"; const l = document.createElement("b"); l.textContent = n ? "Street " + n.replace("Road ", "") : "Side street"; e.append(l); R.append(e); }
+  for (const [x, n, on] of [[b.a, b.left, bi > 0], [b.b, b.right, b.b < G.w]]) if (on) { const e = document.createElement("div"); e.className = "road"; e.style.left = (x - b.x0) * scale + "px"; const l = document.createElement("b"); l.textContent = n ? (/^[A-Z]/.test(n) && !n.startsWith("Road ") ? n + " street" : "Street " + n.replace("Road ", "")) : "Side street"; e.append(l); R.append(e); }
   for (const [p, q] of G.gaps || []) if (q > b.x0 && p < b.x1) { const e = document.createElement("div"); e.className = "gap"; e.style.left = (p - b.x0) * scale + "px"; e.style.width = (q - p) * scale + "px"; e.textContent = "No photo here"; R.append(e); }
   // labels sit along the pavement with a line up to the sign, so they never cover the name being checked
   const lanes = [-1e9, -1e9, -1e9], h = box.clientHeight; inBlock().map((s, i) => [s, i]).sort((p, q) => p[0].x - q[0].x).forEach(([s, i]) => {
@@ -258,7 +258,7 @@ async function check(list) { // read OSM again right before uploading; hold back
   for (const s of list) { const d = st(s), hold = (w) => { d.v = ""; d.why = w; };
     if (d.node) { const e = ids.get(d.node); if (!e || e.visible === false) { d.node = null; hold("Its OSM point was deleted. Tick it again to add a new one."); }
       else { const m = away([e.lat, e.lon], d.ll), stay = !d.moved && m < 8; if (stay) d.ll = [e.lat, e.lon]; ok.push({ s, d, was: e, by: stay ? 0 : m }); } continue; }   // someone put that point there: it only moves if it was dragged, or is clearly in the wrong place
-    const hit = pois.find((e) => dist(e, d.ll) < 60 && like(d, e.tags) >= .72); if (hit && !d.distinct) { d.distinct = true; hold(`OSM already has “${hit.tags.name}” ${Math.round(dist(hit, d.ll))} m away. Tap its blue dot to update it, or tick again if it's a different shop.`); continue; }
+    const hit = pois.find((e) => dist(e, d.ll) < 60 && like(d, e.tags) >= .72); if (hit && !d.distinct && !s.two) { d.distinct = true; hold(`OSM already has “${hit.tags.name}” ${Math.round(dist(hit, d.ll))} m away. Tap its blue dot to update it, or tick again if it's a different shop.`); continue; }
     ok.push({ s, d }); }
   save(); return ok;
 }
