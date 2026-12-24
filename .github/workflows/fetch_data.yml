@@ -7,7 +7,7 @@ on:
       task:
         description: What to fetch
         type: choice
-        options: [store signs, dashcam photos list, iphone photos list, osm shops and streets, building footprints, end of a drive, photos, playback photos, whole city]
+        options: [check the token, store signs, dashcam photos list, iphone photos list, osm shops and streets, building footprints, end of a drive, photos, playback photos, whole city]
         required: true
       box: {description: "end of a drive: west south east north", default: ""}
       sequences: {description: "end of a drive: sequence ids, separated by spaces", default: ""}
@@ -29,6 +29,15 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898283+github-actions[bot]@users.noreply.github.com"
+      - name: Is the token there and does it work?
+        env:
+          MLY_TOKEN: ${{ secrets.MLY_TOKEN }}
+        run: |
+          case "$TASK" in "osm shops and streets"|"building footprints") exit 0 ;; esac
+          if [ -z "$MLY_TOKEN" ]; then M="TOKEN: missing"; else
+            C=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: OAuth $MLY_TOKEN" "https://graph.mapillary.com/2879132482451204?fields=id"); [ "$C" = 200 ] && M="TOKEN: works" || M="TOKEN: refused ($C)"; fi
+          echo "$M" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$M" = "TOKEN: works" ] || [ "$TASK" = "check the token" ]     # never let a fetch run without a working token
       - name: Fetch
         env:
           MLY_TOKEN: ${{ secrets.MLY_TOKEN }}
@@ -38,6 +47,7 @@ jobs:
           R="--way data/pilot_road_39.geojson --creator rawaz85"
           have() { git clone -q --depth 1 -b "$1" "$REPO" "$1" 2>/dev/null && rm -rf "$1/.git" || mkdir -p "$1"; }
           case "$TASK" in
+            "check the token") exit 0 ;;
             "store signs") python3 mly_signs.py features && python3 mly_signs.py detections && python3 mly_signs.py detections south ;;
             "dashcam photos list") python3 mly_inventory.py $R --dashcam ;;
             "iphone photos list") python3 mly_inventory.py $R --make Apple --buffer 30 --max-angle 60 --out data/pilot_images_iphone.geojson ;;
