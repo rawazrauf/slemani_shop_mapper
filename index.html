@@ -47,12 +47,12 @@ input:not([type=checkbox]),.f select,textarea{width:100%;background:var(--panel)
 #two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}#lv{display:flex;gap:5px}#lv button{flex:1;padding:8px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px}#lv .on{background:var(--acc);border-color:var(--acc)}
 .note{padding:7px 10px;border-left:3px solid var(--warn);background:var(--panel);margin:8px 0}pre{font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mut);margin:0}
 #sum{padding:0;list-style:none}#sum li{border-top:1px solid var(--line);padding:7px 0}#sum small{display:block;color:var(--mut);overflow-wrap:anywhere}
-@media(max-width:760px){#strip{height:40dvh}#app{height:auto;min-height:100dvh;grid-template:auto 40dvh 38dvh auto/minmax(0,1fr);grid-template-areas:"head" "strip" "map" "list"}header{flex-wrap:wrap}header select{flex:1 1 60%;order:-1;max-width:none}#prog{display:none}#side{border:0}#two{grid-template-columns:minmax(0,1fr)}#foot{position:sticky;bottom:0;background:var(--bg)}#pic{height:34dvh}}
+@media(max-width:760px){#strip{height:40dvh}#app{height:auto;min-height:100dvh;grid-template:auto 40dvh 38dvh auto/minmax(0,1fr);grid-template-areas:"head" "strip" "map" "list"}header{flex-wrap:wrap}header #blk{flex:1 1 40%;order:-1;max-width:none}header #sideSel{order:-2}#prog{display:none}#side{border:0}#two{grid-template-columns:minmax(0,1fr)}#foot{position:sticky;bottom:0;background:var(--bg)}#pic{height:34dvh}}
 </style>
 </head>
 <body>
 <div id="app">
-  <header><button class="b" id="prev" aria-label="Previous block">‹</button><select id="blk" aria-label="Block"></select><button class="b" id="next" aria-label="Next block">›</button><span id="prog"></span><span class="sp"></span><button class="b" id="bFix" style="display:none">Corrections</button><button class="b" id="login">Log in to OSM</button><button class="b pri" id="bUp" disabled>Upload</button></header>
+  <header><select id="sideSel" aria-label="Side of the road"><option value="">North side</option><option value="south">South side</option></select><button class="b" id="prev" aria-label="Previous block">‹</button><select id="blk" aria-label="Block"></select><button class="b" id="next" aria-label="Next block">›</button><span id="prog"></span><span class="sp"></span><button class="b" id="bFix" style="display:none">Corrections</button><button class="b" id="login">Log in to OSM</button><button class="b pri" id="bUp" disabled>Upload</button></header>
   <div id="strip"><div id="roll"></div></div>
   <div id="mapBox"><div id="map"></div><button class="b" id="mv">Move whole block</button><div class="over" id="layer"></div></div>
   <div id="side"><ul id="list"></ul><div id="foot"><button class="b" id="bAdd">+ Missed shop</button><button class="b ok" id="bOk">Block is right</button></div></div>
@@ -78,7 +78,7 @@ const readToken = () => (token = load(CONFIG.TOKEN_KEY, null)); readToken();
 
 // ---------- a shop's current state: the list's values plus Rawaz's changes ----------
 // v: "" = not decided, "q" = queued for upload, "no" = left out, "up" = uploaded
-const st = (s) => D[s.id] || (D[s.id] = { v: "", name: s.name, ku: "", main: "ku", tags: { ...s.tags }, level: s.level, phone: s.phone, more: "", ll: s.ll, photo: s.photos[0] ? s.photos[0].id : "", node: s.node || null, seen: false });
+const st = (s) => D[s.id] || (D[s.id] = { v: "", name: s.name, ku: "", main: "ku", tags: { ...s.tags }, level: s.level, phone: s.phone, more: "", ll: s.ll, photo: s.photos[0] ? s.photos[0].id : "", node: s.node || null, drop: s.drop, seen: false });
 function fromOsm(s) { const id = s.done || (D[s.id] || {}).node, e = pois.find((x) => x.id === +(s.done ? s.node || s.done : id)); if (!e) return null; const g = e.tags, ar = ARABIC.test(g.name || ""), f = types.filter((x) => Object.entries(x.t).every(([k, v]) => g[k] === v)).sort((a, b) => Object.keys(b.t).length - Object.keys(a.t).length)[0], m = MAIN.find((k) => g[k]);
   return { ...st(s), v: D[s.id] ? D[s.id].v : "", name: g["name:en"] || (ar ? "" : g.name || ""), ku: ar ? g.name : g["name:ckb"] || "", main: ar ? "ku" : "en", tags: f ? { ...f.t } : m ? { [m]: g[m] } : {}, level: g.level || "", phone: g.phone || "", more: "", ll: [e.lat, e.lon], photo: g.mapillary || st(s).photo, node: e.id, seen: true }; }
 const needs = (s) => { const d = st(s); return !d.seen && s.ck ? "look" : !mainOf(d.tags) ? "type" : s.ku && !d.name.trim() && !d.ku.trim() ? "name" : ""; };
@@ -99,6 +99,7 @@ function tagsOf(d) {
 const digits = (p) => p.replace(/\D/g, "").replace(/^0+/, "");
 const away = (a, b) => Math.hypot((a[0] - b[0]) * 111195, (a[1] - b[1]) * 111195 * Math.cos(a[0] * Math.PI / 180));
 function merged(was, d) { // updating a point that's already in OSM: never lose a Kurdish name, a type or a phone that's there
+  if (d.drop) { was = { ...was }; for (const k of d.drop) delete was[k]; }   // a wrong type he was told about
   const t = tagsOf(d);
   if (was.name && ARABIC.test(was.name) && !d.ku.trim()) { if (t.name) t["name:en"] = t.name; delete t.name; }
   if (mainOf(was) && !d.typed) for (const k of Object.keys(d.tags)) delete t[k];
@@ -110,7 +111,7 @@ function merged(was, d) { // updating a point that's already in OSM: never lose 
 const atX = (x) => { const i = Math.max(0, Math.min(G.geo.length - 2, Math.floor(x / 100))), f = x / 100 - i, a = G.geo[i], b = G.geo[i + 1]; return [+(a[0] + (b[0] - a[0]) * f).toFixed(7), +(a[1] + (b[1] - a[1]) * f).toFixed(7)]; };
 function drawStrip(keep) {
   const b = G.blocks[bi], R = $("roll"), box = $("strip"), left = box.scrollLeft; scale = box.clientHeight / G.h; R.style.width = (b.x1 - b.x0) * scale + "px"; R.innerHTML = "";
-  for (let t = Math.floor(b.x0 / G.tile); t * G.tile < b.x1; t++) { const i = new Image(); i.src = `strip/${t}.webp`; i.alt = ""; i.draggable = false; i.style.left = Math.floor((t * G.tile - b.x0) * scale) + "px"; i.style.width = Math.ceil(Math.min(G.tile, G.w - t * G.tile) * scale) + 1 + "px"; R.append(i); }
+  for (let t = Math.floor(b.x0 / G.tile); t * G.tile < b.x1; t++) { const i = new Image(); i.src = `${G.dir || ""}strip/${t}.webp`; i.alt = ""; i.draggable = false; i.style.left = Math.floor((t * G.tile - b.x0) * scale) + "px"; i.style.width = Math.ceil(Math.min(G.tile, G.w - t * G.tile) * scale) + 1 + "px"; R.append(i); }
   for (const [x, n, on] of [[b.a, b.left, b.a > 0], [b.b, b.right, b.b < G.w]]) if (on) { const e = document.createElement("div"); e.className = "road"; e.style.left = (x - b.x0) * scale + "px"; const l = document.createElement("b"); l.textContent = n ? "Street " + n.replace("Road ", "") : "Side street"; e.append(l); R.append(e); }
   for (const [p, q] of G.gaps || []) if (q > b.x0 && p < b.x1) { const e = document.createElement("div"); e.className = "gap"; e.style.left = (p - b.x0) * scale + "px"; e.style.width = (q - p) * scale + "px"; e.textContent = "No photo here"; R.append(e); }
   // labels sit along the pavement with a line up to the sign, so they never cover the name being checked
@@ -188,7 +189,7 @@ function go(i) { bi = Math.max(0, Math.min(G.blocks.length - 1, i)); sel = null;
 function select(s) { sel = s; draw(true); const b = G.blocks[bi]; $("strip").scrollTo({ left: (s.x - b.x0) * scale - $("strip").clientWidth / 2, behavior: "smooth" }); const li = $("list").querySelector(".sel"); if (li) li.scrollIntoView({ block: "nearest" }); }
 $("prev").onclick = () => go(bi - 1); $("next").onclick = () => go(bi + 1); $("blk").onchange = (e) => go(+e.target.value);
 $("bOk").onclick = () => { const m = inBlock().filter((s) => !s.done && !st(s).v), good = m.filter((s) => !needs(s));
-  if (good.length) { good.forEach((s) => (st(s).v = "q")); save(); draw(true); const k = m.length - good.length; toast(`${good.length} ticked for upload` + (k ? `, ${k} still to look at` : "")); } else if (m.length) edit(m[0]); else { const n = G.blocks.findIndex((b) => shops.some((s) => !s.done && s.x >= b.a && s.x < b.b && !st(s).v)); n >= 0 ? go(n) : toast("Every block is done"); } };
+  if (good.length) { good.forEach((s) => (st(s).v = "q")); save(); draw(true); const k = m.length - good.length; toast(`${good.length} ticked for upload` + (k ? `, ${k} still to look at` : "")); } else if (m.length) edit(m[0]); else { const n = G.blocks.findIndex((b) => shops.some((s) => !s.done && s.x >= b.a && s.x < b.b && !st(s).v)); n >= 0 ? go(n) : toast("Every block on this side is done"); } };
 
 // ---------- editor ----------
 function edit(s) {
@@ -294,9 +295,11 @@ $("bFix").onclick = async () => { await who().catch(() => {}); if (!token) retur
   const on = L.map((f) => !!f.on); $("dlg").querySelectorAll("[data-f]").forEach((c) => (c.onchange = () => { on[+c.dataset.f] = c.checked; })); };
 
 // ---------- start ----------
+const SIDE = load("ssm_side", "") === "south" ? "south" : "";   // each side of the road has its own picture, list and saved ticks
+$("sideSel").value = SIDE; $("sideSel").onchange = (e) => { if (uploading) { e.target.value = SIDE; return toast("Wait for the upload to finish"); } store("ssm_side", e.target.value); location.reload(); };
 (async () => {
   setLayer(LAYERS[load("ssm_layer2", "Bing")] ? load("ssm_layer2", "Bing") : "Bing"); finishLogin().catch(() => toast("OSM login failed. Try again.", 5000)).then(who).catch(() => {});
-  try { G = await (await fetch("data.json", { cache: "no-cache" })).json(); } catch (e) { return toast("Couldn't load the shop list. Reload the page.", 9000); }
+  try { G = await (await fetch((SIDE ? SIDE + "/" : "") + "data.json", { cache: "no-cache" })).json(); } catch (e) { return toast("Couldn't load the shop list. Reload the page.", 9000); }
   KEY = "ssm2_" + G.key; D = load(KEY, {}); types = G.types; const own = load(KEY + "_own", []);
   for (const s of own) if (s.v !== G.v) { let k = 0, d = 1e9; G.geo.forEach((g, i) => { const e = (g[0] - s.ll[0]) ** 2 + ((g[1] - s.ll[1]) * .81) ** 2; if (e < d) { d = e; k = i; } }); s.x = k * 100; s.y = Math.min(G.h - 40, Math.round(s.y * 1.4)); s.v = G.v; }   // the street picture was remade: find their place on it again
   for (const s of G.shops) { const d = D[s.id]; if (!d) continue; if (s.done ? d.v !== "q" : !d.v && !d.seen && !d.moved && !d.why) delete D[s.id]; else if (!s.done && !d.moved && (d.v === "" || d.v === "q")) d.ll = s.ll; }
