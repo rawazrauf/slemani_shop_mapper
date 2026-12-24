@@ -1,0 +1,290 @@
+[
+{
+"id": "1037052829313348",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152062133,
+"a": 1564.5,
+"c": [
+45.4071064,
+35.5670659
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "1497718835709208",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152062633,
+"a": 1568.1,
+"c": [
+45.4071399,
+35.5670472
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "1843074277103137",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152063133,
+"a": 1571.7,
+"c": [
+45.4071722,
+35.5670291
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "4778054285749071",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152063566,
+"a": 1574.9,
+"c": [
+45.407202,
+35.5670125
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "1786384882512483",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152064000,
+"a": 1577.7,
+"c": [
+45.4072272,
+35.5669985
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "4539474772937437",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152064466,
+"a": 1580.5,
+"c": [
+45.4072524,
+35.5669844
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "4081429022156152",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152064933,
+"a": 1583.2,
+"c": [
+45.4072774,
+35.5669704
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "27568401226170475",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152065400,
+"a": 1585.8,
+"c": [
+45.407301,
+35.5669572
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "909080422275552",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152065900,
+"a": 1589.0,
+"c": [
+45.4073282,
+35.5669431
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "4508168036177689",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152066366,
+"a": 1592.1,
+"c": [
+45.4073579,
+35.56693
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "1730204264888542",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152066833,
+"a": 1595.0,
+"c": [
+45.4073861,
+35.5669176
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "1372577261085628",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152067266,
+"a": 1597.4,
+"c": [
+45.407416,
+35.5668986
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "944705661995099",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152067666,
+"a": 1600.1,
+"c": [
+45.4074357,
+35.566881
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "1381202467446337",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152068066,
+"a": 1602.5,
+"c": [
+45.4074538,
+35.5668649
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "4008389366137470",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152068500,
+"a": 1605.0,
+"c": [
+45.4074723,
+35.5668483
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "1777129776617116",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152068933,
+"a": 1607.4,
+"c": [
+45.4074901,
+35.5668324
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "1683181396913746",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152069400,
+"a": 1609.8,
+"c": [
+45.4075081,
+35.5668164
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "1607767857617968",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152069866,
+"a": 1611.9,
+"c": [
+45.4075242,
+35.566802
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "1080969611362160",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152070400,
+"a": 1614.2,
+"c": [
+45.4075405,
+35.5667883
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "2287890095115101",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152070933,
+"a": 1616.4,
+"c": [
+45.4075578,
+35.5667743
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "1684570425989638",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152071500,
+"a": 1618.7,
+"c": [
+45.4075762,
+35.5667595
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "1102508479004286",
+"sequence": "TuOEl2BGQALWjFKnstX5aR",
+"captured_at": 1787152072066,
+"a": 1621.1,
+"c": [
+45.4075944,
+35.5667448
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "29065993126369900",
+"sequence": "X15",
+"captured_at": 0,
+"a": 231.0,
+"c": [
+45.3930694,
+35.5707087
+],
+"new": true,
+"make": "none"
+},
+{
+"id": "1134983448958776",
+"sequence": "X15",
+"captured_at": 0,
+"a": 236.0,
+"c": [
+45.3931216,
+35.570694
+],
+"new": true,
+"make": "none"
+}
+]

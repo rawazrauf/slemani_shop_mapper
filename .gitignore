@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+shop_mapper
+photos/
+playback/
+strip/*.png
+strip/unlabelled*.jpg

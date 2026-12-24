@@ -1,0 +1,13 @@
+{"road": "Road 39", "sides": {
+ "north": {"data": "shop_mapper/data.json", "out": "shop_mapper/play", "plays": [
+   {"key": "n26", "name": "2026, best view", "note": "The clearest 2026 drive for each stretch, joined end to end", "looks": "N", "low": [58800, 75100, "1 Nov 2025"],
+    "parts": [["7eCJvQE8mLMsO5wS4tqjdF", 1545, 1597, 0], ["0cZJz5EeUpCbs3G1dgxPkS", 1494, 1545, 2], ["Ac7IewXB5ZHyQxspzLt3Sd", 1100, 1500, 2], ["BdZPvh8tMXJUjrGIC9W3Na", 755, 1115, 2], ["SRvjkVhBE27gP3xqbYyfWJ", 480, 755, 0, "time"], ["ndP7zq8KtwDGehCOgUiQN1", 484, 520, 2], ["4vCHYR0DJU39gpSLQNck8n", 108, 482, -3], ["Z0KsOUdnJpoqY7PwMR15ED", 29, 110, -3]]},
+   {"key": "n25jul", "name": "25 Jul 2026", "note": "One drive, no cuts. The camera slipped down after street 117-6, so some signs are cut off", "looks": "N", "low": [13000, 75100, "1 Nov 2025"],
+    "parts": [["0cZJz5EeUpCbs3G1dgxPkS", 1494, 1545, 2], ["Ac7IewXB5ZHyQxspzLt3Sd", 1100, 1500, 2], ["BdZPvh8tMXJUjrGIC9W3Na", 690, 1115, 2], ["ndP7zq8KtwDGehCOgUiQN1", 300, 692, 2], ["y0ZLfpQRjIUzh1vYlkCK3W", 180, 315, 2]]},
+   {"key": "nnov", "name": "1 Nov 2025", "note": "iPhone, election season", "looks": "N", "parts": [["vUrRQLOIuPhpdStDM0fZBK", 0, 1600, 0]]}]},
+ "south": {"data": "shop_mapper/south/data.json", "out": "shop_mapper/south/play", "plays": [
+   {"key": "s26", "name": "Jul–Aug 2026", "note": "Passenger window, joined end to end", "looks": "S",
+    "parts": [["y0ZLfpQRjIUzh1vYlkCK3W", 128, 465, -2], ["1YOvXtbIrkUQxlEB6K3ThG", 465, 890, -2], ["lJLtsRHQdmXD57cebxIoKg", 890, 1176, -2], ["TtzKPG49ZwAxXYyiUOuC37", 1176, 1487, 0], ["TuOEl2BGQALWjFKnstX5aR", 1486, 1640, 0]]},
+   {"key": "soct", "name": "15 Oct 2026", "note": "Driver's window, from the other carriageway", "looks": "S",
+    "parts": [["CJI2A1wofYEMFLONpT69xu", 1000, 1290, 0], ["0Bs8Q9aUqi7ElrRG6CzdkP", 610, 1010, 0], ["toK1xzWEV0gr6p2MZHjiw8", 215, 625, 0], ["GePqzyg2D90H6BcfdWRECi", 0, 222, 0]]},
+   {"key": "snov", "name": "1 Nov 2025", "note": "iPhone, election season", "looks": "S", "parts": [["vUrRQLOIuPhpdStDM0fZBK", 0, 1600, 0]]}]}}}
