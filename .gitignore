@@ -6,3 +6,5 @@ photos/
 playback/
 strip/*.png
 strip/unlabelled*.jpg
+previews/
+*.state

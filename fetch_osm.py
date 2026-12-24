@@ -27,7 +27,7 @@ def ask(q):
     for url in urls * 3:
         try:
             req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(),
-                                         headers={"User-Agent": "slemani-sign-reader (OSM mapping, github.com/rawazrauf)"})
+                                         headers={"User-Agent": "slemani-shop-mapper (OSM mapping, github.com/rawazrauf)"})
             with urllib.request.urlopen(req, timeout=180) as r:
                 return json.load(r)
         except Exception as e:
