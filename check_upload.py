@@ -34,3 +34,8 @@ if __name__ == "__main__":
     from shapely.geometry import Polygon
     G = {w["id"]: Polygon(xy(w)) for w in W if len(w["nodes"]) > 3 and all(n in N for n in w["nodes"])}
     print("overlaps:", [(a, b, round(G[a].intersection(G[b]).area, 1)) for a, b in itertools.combinations(G, 2) if (a in ids or b in ids) and G[a].is_valid and G[b].is_valid and G[a].intersection(G[b]).area > .5]); print("invalid shapes:", [a for a in G if a in ids and not G[a].is_valid])
+    # corners that touch a neighbour's wall without being a point of it (checkers such as OSM Simple 3D Editor flag these)
+    from shapely.geometry import Point
+    nd = {w["id"]: w["nodes"] for w in W}; mine = [i for i in G if i in set(REC.values()) | (ids if cs else set())]; near = lambda k, b: G[b].exterior.distance(Point(N[k]["lon"] * mlon, N[k]["lat"] * MLAT)) < .15
+    lo = [(a, b, k) for a in mine for b in mine if a != b and G[a].distance(G[b]) < .5 for k in set(nd[a]) - set(nd[b]) if near(k, b)]
+    print("walls not joined:", len(lo), lo[:10])

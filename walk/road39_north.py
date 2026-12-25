@@ -190,6 +190,73 @@ S = [
 ]
 OUT = ["Ai Zone (now iOne)", "Tiger Veterinary (new sign in October)", "Laily Beauty (now Onur)", "Bizo exchange (now Rovar)", "Cavalli Class (now Velona Home)", "The Father Of Bodybuilding (a poster of a bodybuilder, not a shop)"]
 
+# 25 Dec 2026: names in Kurdish and Arabic read from full-size cut-outs of the signs (1 Nov 2025) and checked against the July, August and October 2026 photos.
+# shop key -> (name as written on the sign, changes to the entry above)
+FA = {"shop": "fabric"}; ph = lambda *n: ";".join(P + q for q in n)
+READ = {
+ "K02": ("کوتاڵی شێخ یوسف", dict(ck=0)),
+ "K03": ("نۆڕینگەی گیا دەرمانی زاگروس", dict(ck=0, tags={"shop": "herbalist"}, n="Herbal medicine. Green sign, July 2026.")),
+ "K04": ("کوتاڵی فیراز", dict(ck=0, tags=FA)),
+ "K05": ("نوسینگەی کەمال", dict(ck=0)),
+ "K06": ("جیهانی ترشیات و زەیتوون", dict(ck=0, tags={"shop": "deli"}, ph=ph("770 300 5050"), n="Pickles and olives. Changed from fast food.")),
+ "K07": ("چەرەساتی بەختیاری", dict(ck=0, tags={"shop": "nuts"})),
+ "K08": ("کۆمپانیای لازیای کوردستان", dict(ck=0)),
+ "K09": ("جیهانی جگەرە", dict(ck=0, tags={"shop": "tobacco"})),
+ "K10": ("بلیاردی لیل الغابة", dict(ck=0, kl="ckb")),
+ "K11": ("مارکێتی بەرات", dict(ck=0, ph=ph("771 948 7010"))),
+ "K12": ("عقارات ئاڤێستا", dict(ck=0, ph=ph("770 152 3368", "770 153 0332"))),
+ "K13": ("نوسینگەی هەمووان", dict(ck=0, ph=ph("770 150 2724", "770 142 8558"))),
+ "K14": ("نۆڕینگەی پزیشکی بەختیاری", dict(ck=0, tags={"healthcare": "nurse"}, n="The sign offers injections, dressings and cannulas, so it's tagged as a nurse's practice.")),
+ "K15": ("فالح أبو العمبة", dict(ck=0, tags=R | {"cuisine": "falafel"})),
+ "K16": ("پۆشاکی داود", dict(name="Dawd Tekstil", tags=C | {"clothes": "women"}, n="A for-rent notice was on the window in 2026. Leave it out if it has closed.")),
+ "K17": ("خانە قاوە", dict(ck=0)),
+ "K19": ("کوتاڵی لاوی", dict(ck=0, tags=FA, ph=ph("750 153 8397", "770 198 0028"))),
+ "K20": ("پۆشاکی موفق 2", dict(ck=0)),
+ "K21": ("کوتاڵی گەشبین", dict(ck=0, tags=FA)),
+ "K22": ("چبس الكرادة", dict(ck=0)),
+ "K23": ("نوسینگەی ڤانۆ", dict(ck=0, ph=ph("770 141 0832", "750 141 0832"))),
+ "K24": ("کوتاڵی بەگزاد", dict(ck=0, tags=FA)),
+ "K25": ("منظمة البشائر العراقية لتمويل المشاريع", dict(ck=0, name="Al Bashaer Iraqi Organization", tags={"office": "ngo"}, ph=ph("774 153 4499"), n="An organisation that funds projects.")),
+ "K26": ("کارگەی قەنەفەی نیرڤانا", dict(ck=0, tags={"craft": "upholsterer"}, n="A sofa workshop.")),
+ "K27": ("پارێزەر دەوران أنور محمد", dict(ck=0, tags={"office": "lawyer"}, kl="ckb")),
+ "K28": ("مدام روس هوم", dict(ck=0, tags={"shop": "interior_decoration"}, n="Vases, plants and home decoration in the window, July 2026.")),
+ "G0338": ("سەرتاشخانەی مۆدێلۆ", {}), "G0356": ("بلو ئۆسیس", {}), "G0380": ("ماڵی قەڵەم", {}), "G0446": ("شذی بیوتی", dict(kl="ckb")), "G0466": ("سولی پیتزا", {}), "G0526": ("دەنیز", {}),
+ "W08": ("", dict(name="Zanzi 2")),
+ "W09": ("هێڵی ئاسمانی قەتەری", dict(n="The sign also names Shabaq Travel. If it's a travel agent selling Qatar tickets, change it to travel agency.")),
+ "W15": ("دار الحلويات", {}), "W19": ("كابوتشينو كافي", {}), "W22": ("عقارات مێگا", dict(ph=ph("770 551 3003"))), "W26": ("بەرگر نیما", {}), "W28": ("هاڤانا تراڤڵ", {}),
+ "W30": ("فرۆشگای کولونیل", dict(name="Colonel Liquor Store")),
+ "W31": ("گرین جێت", dict(ck=0, n="OSM also has a “Green Jet” money exchange 670 m west. This one is added as a place of its own.")),
+ "W35": ("ئیرادە میدیا", dict(ck=0, n="A media organisation. Small sign, July 2026.")),
+ "W44": ("عقارات ئزمیر", {}), "G0584": ("کۆمپانیای بێڤەرلی", {}), "G0590": ("میریدیان تراڤڵ", {}), "G0618": ("ئامەد", dict(ph=ph("770 545 1054"))), "G0630": ("ریۆ نیوتریشن", {}),
+ "G0689": ("تو ئین وەن پیتزا و بەرگر", {}), "G0737": ("زی شتن و ئوتو", {}), "G0764": ("هایپەر لاین", {}), "G0831": ("کۆمپانیای کۆچی گەشتیاری", {}), "G0844": ("فرۆشگای بابۆ", {}),
+ "G0931": ("بەرانان تراڤڵ", dict(ph=ph("770 007 7740"))), "G1011": ("پەڕاوگەی شارۆ", {}), "G1165": ("فۆرسایت", {}), "G1233": ("هۆرجۆن ی کورد", {}), "W41": ("کۆمپانیای پێوەری زیرەک", {}),
+ "W46": ("بەرکوڵ", dict(n="Its front was being rebuilt in yellow in July and October 2026, and I can't see a Barkul sign. Leave it out if it's gone.")),
+ "W45": ("ڤیلۆرا", dict(ck=0, new=1, name="Veloura Beauty Salon", n="Its sign was here in October 2026, where Aurora was.")),
+ # doubts that the newer photos settle
+ "G0523": ("", dict(ck=0, x=49721, y=536, n="Its sign was here in August 2026, where Alav Travel was.")),
+ "G0352": ("", dict(ck=0, n="Small sign over a side door in July 2026. The floor isn't known, so it's left out.")),
+ "G0824": ("", dict(tags=O, n="The small line on the sign says general trade and farming supplies, so I changed it from real estate to a company office. Is that right?")),
+ "G1198": ("", dict(n="Agri Grill's sign was here in October 2026, on what was Diyarbakir. The name in OSM is still Diyarbakir's. The new Kurdish sign starts with ڕێستۆرانتی and the rest is outside the photo: type it so the old name is replaced.")),
+ "G1234": ("", dict(n="Its sign was up in July 2026, but by October the front was rebuilt in black without it. Leave it out unless you know it's still there.")),
+ "W02": ("", dict(ck=0, n="Coffee kiosk. The sign only says COFFEE, so it goes in without a name.")),
+ "W14": ("", dict(ph=ph("770 136 6716"), n="Red sign, still up in August 2026. Shelves and stacks of boxes in the window. What does it sell?")),
+ "W17": ("", dict(n="Still there in August 2026. Its pole sign shows a woman in a dress. A beauty salon or a clothes shop?")),
+ "W18": ("", dict(ck=0)), "W27": ("", dict(ck=0, n="")), "W42": ("", dict(ck=0)), "W25": ("", dict(ck=0, n="Tables outside, August 2026.")),
+ "W92": ("", dict(ck=0, n="Still there in August 2026.")), "W93": ("", dict(ck=0, n="Its pole sign says Gaming Lounge. In OSM a place with pay-to-play games is leisure=amusement_arcade.")),
+ "W23": ("", dict(ck=0, name="Hama Kurdish Game Center", tags={"leisure": "amusement_arcade"}, n="The sign says Game Center.")),
+ "W24": ("", dict(ck=0, tags=C, n="Red sign, August 2026, with a dress in the window.")),
+ "W37": ("", dict(ck=0, n="Door phones and smart home equipment on its window posters, July 2026.")),
+}
+# gone in the 2026 photos, or found in them
+GONE = ["W13", "W32", "W33", "W36", "K18"]; OUT += ["Alav Travel (now Fouad Barber)", "Grace Agency and Parisa Nail (now Bee Beauty)", "Andy Beauty (now Vegas Travel)", "فاضلی وەستا گورونی کەبابچی (for sale in August 2026)", "Aurora Beauty Studio (now Veloura)"]
+S.append(("W95", "Captain Group", {"shop": "nutrition_supplements"}, "0", 37745, 430, dict(new=1, pic="1037178925891624", n="New sign in August 2026, with a bodybuilder on its pole sign.")))
+def _read():
+    for k, name, tags, lv, x, y, o in S:
+        if k in GONE: continue
+        ku, c = READ.get(k, ("", {})); c = dict(c); yield k, c.pop("name", name), c.pop("tags", tags), c.pop("lv", lv), c.pop("x", x), c.pop("y", y), {**o, **c, **({"kn": ku} if ku else {})}
+assert not set(READ) - {q[0] for q in S}, set(READ) - {q[0] for q in S}
+S = list(_read())
+
 # uploaded by Rawaz with Slemani Shop Mapper (changesets 193717705 and 193718408, 24 Dec 2026): shop key -> OSM node
 DONE = {"W94": 14516834181, "N01": 14516834182, "G0108": 14517016826, "G0130": 14517016827, "W01": 14517016828, "G0162": 14517016829, "W03": 14517016830, "G0177": 14517016831, "W04": 14517016832, "G0188": 14517016833, "G0205": 14517016834, "W05": 14517016835, "G0214": 14517016836, "G0244": 14517016837, "W06": 14517016838, "G0262": 14517016839, "G0265": 14517016840, "G0267": 14517016841, "K01": 14517016842, "G0301": 14517016843, "G0257": 11950982981}
 # corrections he can upload in one go: node, version it applies to, reason, ticked at first?, new position (or metres to move: in = away from the road), tags, tags copied from another tag
