@@ -12,7 +12,13 @@ Page: https://rawazrauf.github.io/slemani_shop_mapper/
 2. Each shop comes up with the photo of its sign and a suggested name, type and floor. Compare it with the photos from other dates, correct what's wrong, and tick it.
 3. Upload the ticked shops to OpenStreetMap under your own account.
 
-<sub>[Street photo](https://www.mapillary.com/app/?pKey=1159543545733801&focus=photo&lat=35.570129651108&lng=45.396294631641&z=17) by rawaz85 on Mapillary, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Map in the left picture: Mapillary, with data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).</sub>
+![A stitched picture of the street with a label on every shop. Below it, the same shops as numbered pins on the satellite picture, next to the list to tick.](docs/street-picture.jpg)
+
+**The whole street, one block at a time**
+
+The street photos are joined into one long picture. Every shop on it has a number, and the same number marks its pin on the map and its line in the list. A shop that was missed can be added with a tap.
+
+<sub>[Street photo](https://www.mapillary.com/app/?pKey=1159543545733801&focus=photo&lat=35.570129651108&lng=45.396294631641&z=17) by rawaz85 on Mapillary, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Mapillary's map and the building outlines: data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Satellite picture © Mapbox © Maxar.</sub>
 
 ## How it works
 
