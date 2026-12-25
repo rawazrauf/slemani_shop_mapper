@@ -86,7 +86,7 @@ const readToken = () => (token = load(CONFIG.TOKEN_KEY, null)); readToken();
 
 // ---------- a shop's current state: the list's values plus Rawaz's changes ----------
 // v: "" = not decided, "q" = queued for upload, "no" = left out, "up" = uploaded
-const st = (s) => D[s.id] || (D[s.id] = { v: "", name: s.name, ku: s.kn || "", kl: s.kl || "", main: "ku", tags: { ...s.tags }, level: s.level, phone: s.phone, more: "", ll: s.ll, photo: s.photos[0] ? s.photos[0].id : "", node: s.node || null, drop: s.drop, seen: false });
+const st = (s) => D[s.id] || (D[s.id] = { v: "", name: s.name, ku: s.kn || "", kl: s.kl || "", main: "ku", tags: { ...s.tags }, level: s.level, phone: s.phone, more: s.more || "", ll: s.ll, photo: s.photos[0] ? s.photos[0].id : "", node: s.node || null, drop: s.drop, seen: false });
 function fromOsm(s) { const id = s.done || (D[s.id] || {}).node, e = pois.find((x) => x.id === +(s.done ? s.node || s.done : id)); if (!e) return null; const g = e.tags, ar = ARABIC.test(g.name || ""), f = types.filter((x) => Object.entries(x.t).every(([k, v]) => g[k] === v)).sort((a, b) => Object.keys(b.t).length - Object.keys(a.t).length)[0], m = MAIN.find((k) => g[k]);
   return { ...st(s), v: D[s.id] ? D[s.id].v : "", name: g["name:en"] || (ar ? "" : g.name || ""), ku: ar ? g.name : g["name:ckb"] || "", main: ar ? "ku" : "en", tags: f ? { ...f.t } : m ? { [m]: g[m] } : {}, level: g.level || "", phone: g.phone || "", more: "", ll: [e.lat, e.lon], photo: g.mapillary || st(s).photo, node: e.id, seen: true }; }
 const needs = (s) => { const d = st(s); return !d.seen && s.ck ? "look" : !mainOf(d.tags) ? "type" : s.ku && !d.name.trim() && !d.ku.trim() ? "name" : ""; };
