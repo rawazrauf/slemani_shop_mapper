@@ -199,7 +199,7 @@ READ = {
  "K04": ("کوتاڵی فیراز", dict(ck=0, tags=FA)),
  "K05": ("نوسینگەی کەمال", dict(ck=0)),
  "K06": ("جیهانی ترشیات و زەیتوون", dict(ck=0, tags={"shop": "deli"}, ph=ph("770 300 5050"), n="Pickles and olives. Changed from fast food.")),
- "K07": ("چەرەساتی بەختیاری", dict(ck=0, tags={"shop": "nuts"})),
+ "K07": ("چەرەساتی بەختیاری", dict(ck=0, tags={"shop": "nuts"}, node=12724668001, dr=["shop"], more="name:ar=كرزات بختياري", n="OSM has this nuts shop as “كرزات بختياري”, tagged as a sweets shop 19 m away. The upload moves that point here, changes the type and keeps the Arabic name.")),
  "K08": ("کۆمپانیای لازیای کوردستان", dict(ck=0)),
  "K09": ("جیهانی جگەرە", dict(ck=0, tags={"shop": "tobacco"})),
  "K10": ("بلیاردی لیل الغابة", dict(ck=0, kl="ckb")),
@@ -248,7 +248,7 @@ READ = {
  "W37": ("", dict(ck=0, n="Door phones and smart home equipment on its window posters, July 2026.")),
 }
 # gone in the 2026 photos, or found in them
-GONE = ["W13", "W32", "W33", "W36", "K18"]; OUT += ["Alav Travel (now Fouad Barber)", "Grace Agency and Parisa Nail (now Bee Beauty)", "Andy Beauty (now Vegas Travel)", "فاضلی وەستا گورونی کەبابچی (for sale in August 2026)", "Aurora Beauty Studio (now Veloura)"]
+GONE = ["W20", "W13", "W32", "W33", "W36", "K18"]; OUT += ["Velora (in OSM already, as a perfume shop)", "Alav Travel (now Fouad Barber)", "Grace Agency and Parisa Nail (now Bee Beauty)", "Andy Beauty (now Vegas Travel)", "فاضلی وەستا گورونی کەبابچی (for sale in August 2026)", "Aurora Beauty Studio (now Veloura)"]
 S.append(("W95", "Captain Group", {"shop": "nutrition_supplements"}, "0", 37745, 430, dict(new=1, pic="1037178925891624", n="New sign in August 2026, with a bodybuilder on its pole sign.")))
 def _read():
     for k, name, tags, lv, x, y, o in S:
