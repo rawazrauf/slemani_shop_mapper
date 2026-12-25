@@ -7,9 +7,9 @@ on:
       task:
         description: What to fetch
         type: choice
-        options: [check the token, store signs, dashcam photos list, iphone photos list, osm shops and streets, building footprints, end of a drive, look up photos, photos, playback photos, whole city, city buildings, look at sections]
+        options: [check the token, store signs, dashcam photos list, iphone photos list, osm shops and streets, building footprints, end of a drive, look up photos, photos, playback photos, whole city, city buildings, look at sections, street signs]
         required: true
-      box: {description: "end of a drive: west south east north", default: ""}
+      box: {description: "end of a drive, street signs: west south east north", default: ""}
       sequences: {description: "end of a drive: sequence ids; look up photos: photo ids (separated by spaces)", default: ""}
       save: {description: "Save the result (untick for a test run)", type: boolean, default: true}
 permissions:
@@ -60,6 +60,7 @@ jobs:
             "playback photos") have playback; python3 playback_frames.py ;;
             "look at sections") pip install -q mapbox-vector-tile pillow && python3 section_probe.py ;;
             "city buildings") pip install -q overturemaps && python3 city_buildings.py ;;
+            "street signs") pip install -q mapbox-vector-tile pillow && python3 street_signs.py $BOX ;;
             "whole city") pip install -q mapbox-vector-tile numpy scipy && python3 city_scan.py && python3 plan_roads.py | tee data/roads_ranked.txt && python3 side_gaps.py ;;
           esac
       - name: What came out
