@@ -12,14 +12,27 @@ FIX = {"Wsha": {"east": 22.4}, "Brick": {"east": 23.3}, "Red house": {"front": 2
 NOTE = {"Brick": "The satellite shows it about 4 m wider at the side street than the street photos do. I followed the satellite, so check that end.",
         "Columned house": "The satellite shows this house running on behind Onex. A rectangle can't show that, so reshape it in iD.",
         "beige + Sam": "Two shopfronts, and the satellite shows two roofs. If they're two buildings, tap “Split in two”."}
+# drawn by Rawaz himself in iD (changeset 193770871), so not to be uploaded again
+OWN = {"Peshawa": 1597415382, "Pavillion": 1597415383, "Travus": 1597415384, "Babona": 1597415385, "Darin": 1597415386, "Modern + Ai Zone": 1597415387}
+# front colour, one per building (building:colour takes one CSS name or hex value), read off the street picture. Not listed: hidden, unfinished or rebuilt since
+COLOUR = {
+    "white": "Micheal,Grand,Noona,Suli Center,Travus,Aircare,next to Aircare,Lux Look,Zrebar,Voss,Bland,Memet,London,Velora,Meridian,Falafel arches,Rio,Kral,Karrada,Bay Deniz,Sharo,Kosrat,7 Days,iZone,Vellucci,Shnrwe,Foresight,White house,Cavalli old,Renas,Vibe,Italian + Nemat,Rizzoli,Gulan,Amsho,Migros,Organic,Ai Zone,iOne",
+    "beige": "Hi Store,Hona,W.Day,Mardin,Hamuwan,Jules,Dawd,Villa,Laundry,Kani,House by Melyas,Babo,Bees,Salon Istanbul,Three-bay house,Zaytun,Cream house,Manolia,Onex,Columned house,Sana,Miran,Cloud,Bresk,BB,Black Ball,Shadman,Eatt,USA Barber,Corner house",
+    "grey": "Hevar left,Talary Bakhtiary,Modern + Ai Zone,Wix,Qatar,Moon,Sheikh Yusuf,Chenar,Deniz,Cappuccino,Early Travel,Shabany,Colonel,Stairs,Hyperline,Fano,Coach,Marka,Cavalli E,Royal Jordanian,Asya,Halwest,AsiaPay,Hengst + Hazhan,Sharqiya,Rossana,City Star,Payo,80s,MQ,Zand,Hana,Ngin,Quartz,Wsha,Chinaran,eSpace",
+    "black": "Leila,Cavalli W,Tiger,Istanbul Bldg,Bigza,Shvan,Kebab,Andy,Firefly,Baranan,Diyarbakir,Libertas,Jollai,Vet Plus,Cavalli clinic,Jersey,Shake Shake,Elegance,Flyerbil,Him,Chivas,Prince",
+    "brown": "Riska,Brick villa,Amez,Moda Mall,Brick,Bakhtyari Ball,beige + Sam,B&B glass",
+    "yellow": "Babona,River,Melyas", "orange": "Orange villa,Father", "red": "Dina,Red house,Kaiwan", "blue": "Barin", "turquoise": "Turquoise", "purple": "Darin", "green": "Laily"}
+COL = {n: c for c, l in COLOUR.items() for n in l.split(",")}
 if __name__ == "__main__":
+    names = set()
     ways = {e["tags"]["note"]: e["id"] for e in json.load(open("data/osm_now.json")) if e["type"] == "way" and e.get("tags", {}).get("note", "").startswith("Road 39 ") and "building" in e["tags"]}; used = set()
     for side, f in (("north", "shop_mapper/"), ("south", "shop_mapper/south/")):
         D = json.load(open(f"data/v3/buildings_{side}.json")); G = json.load(open(f + "data.json"))["blocks"]; was = {}; m = lambda b: sum(D["runs"][b["k"]]["x"][i] for i in b["w"]) / 2
         no = {b["id"]: (i + 1, n) for i, g in enumerate(G) for n, b in enumerate(sorted((b for b in D["b"] if g["a"] <= m(b) < g["b"]), key=m), 1)}
         for b in D["b"]:
-            R = D["runs"][b["k"]]; note = "Road 39 %s side, block %d, building %d" % (side, *no[b["id"]])
+            names.add(b["n"]); b["c"] = COL.get(b["n"], ""); R = D["runs"][b["k"]]; note = "Road 39 %s side, block %d, building %d" % (side, *no[b["id"]])
             if note in ways: b["up"] = ways[note]; used.add(note); continue
+            if b["n"] in OWN: b["up"] = OWN[b["n"]]; b["osm"] = 0; continue
             if b["osm"]: continue
             old = {"v": b["v"], "d": b["d"], "lv": b["lv"], "w": [R["w"][i] for i in b["w"]]}; before = json.dumps([b, old["w"]]); x = FIX.get(b["n"], {})
             if b["n"] in OK: b.update(note="", q=0, sure=1)
@@ -30,6 +43,7 @@ if __name__ == "__main__":
             if "east" in x:
                 i = max(b["w"], key=lambda i: R["w"][i]); assert not any(i in o["w"] for o in D["b"] if o is not b and o["k"] == b["k"]); R["w"][i] = x["east"]
             if json.dumps([b, [R["w"][i] for i in b["w"]]]) != before: was[b["id"]] = old
-        D["was"] = was; json.dump(D, open(f + "buildings.json", "w"), separators=(",", ":"), ensure_ascii=False)
+        D["was"] = was; D["sv"] = 1; none = [b["n"] for b in D["b"] if not b["c"]]; print("no colour:", none); json.dump(D, open(f + "buildings.json", "w"), separators=(",", ":"), ensure_ascii=False)
         L = [b for b in D["b"] if not b.get("up") and not b["osm"]]; Y = [b for b in L if b["note"] or b["q"]]; print(side, "in OSM", sum(1 for b in D["b"] if b.get("up")), "| blue", len(L) - len(Y), "| yellow", len(Y), [b["n"] + ("" if b["note"] else " (floors)") for b in Y])
     assert used == set(ways), set(ways) - used
+    assert not set(COL) - names, set(COL) - names; assert sum(len(l.split(",")) for l in COLOUR.values()) == len(COL)
