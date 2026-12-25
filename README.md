@@ -17,3 +17,6 @@ Road and shop data © OpenStreetMap contributors (ODbL). Photos and sign detecti
 
 ## Road 39 since 25 Dec 2026: buildings are going into OSM
 Don't run `buildings.py` for this road any more, it would move walls that uploaded buildings share. After an upload: run the job "osm shops and streets" (it reads OSM directly into `data/osm_now.json`), then `python3 check_upload.py <changeset>`, `python3 settle.py`, `python3 shops_into_buildings.py` and `python3 drafts_geojson.py`. `settle.py` marks what OSM has, so the page shows it on every device.
+
+## Mapbox background (25 Dec 2026)
+`mapbox.js` on `main` is shared by both pages. It uses Mapbox's Static Tiles API with the satellite-v9 style, because the card-free trial has no Raster Tiles API. Rawaz pastes his own public token once per device; it stays in that browser and must never go into the repository or a chat. How far roofs lean in each picture is in `MBX.lean` (metres east and north for each floor), measured on Road 39. Measure it again for a new road.
