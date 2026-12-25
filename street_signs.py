@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Street-name signs: Mapillary's information signs near given OSM ways, with a crop of each from its best photos, to compare with the names in OSM.
   python3 street_signs.py west south east north      -> data/street_signs.json and data/street_signs/<feature>_<n>.jpg
+  python3 street_signs.py along <OSM way id> ...     -> signs/ (branch "signs"): photos every 12 m in both directions along those ways, and signs/list.json.
+                                                        A point "lon,lat" takes the photos within 45 m of it. For looking by eye: Mapillary misses most street-name signs.
 Nothing is read automatically. Token from MLY_TOKEN."""
 import base64, concurrent.futures as cf, io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 import mapbox_vector_tile
 from PIL import Image
-T = os.environ["MLY_TOKEN"]; W, S, E, N = map(float, sys.argv[1:5]); KEEP = 3
+T = os.environ["MLY_TOKEN"]; KEEP = 3
 def get(path, **q):
     u = f"https://graph.mapillary.com/{path}?" + urllib.parse.urlencode(dict(q, access_token=T)); m = ""
     for k in range(5):
@@ -16,7 +18,44 @@ def get(path, **q):
         except Exception as e: m = type(e).__name__
         time.sleep(2 ** k)
     return {"error": m}
-F, vals, err = {}, {}, []; n, k = 10, 6
+if sys.argv[1] == "along":
+    import math
+    roads = {x["id"]: x["g"] for x in json.load(open("data/city_road_tags.json"))}; KX, KY = 90600, 110950; pts = []
+    for a in sys.argv[2:]:
+        if "," in a: pts.append((*map(float, a.split(",")), None)); continue
+        g = roads[int(a)]
+        for (x1, y1), (x2, y2) in zip(g, g[1:]):
+            L = math.hypot((x2 - x1) * KX, (y2 - y1) * KY); h = math.degrees(math.atan2((x2 - x1) * KX, (y2 - y1) * KY)) % 360
+            for q in range(max(1, round(L / 12))): t = q / max(1, round(L / 12)); pts.append((x1 + t * (x2 - x1), y1 + t * (y2 - y1), h))
+    cells = {(round(x / .001), round(y / .001)) for x, y, _ in pts for dx in (0,)}; cells = {(i + a, j + b) for i, j in cells for a in (-1, 0, 1) for b in (-1, 0, 1)}; IM = {}
+    def cell(c):
+        return get("images", fields="id,geometry,computed_geometry,compass_angle,computed_compass_angle,captured_at,sequence,quality_score,creator,make", bbox=",".join(f"{v:.6f}" for v in ((c[0] - .5) * .001, (c[1] - .5) * .001, (c[0] + .5) * .001, (c[1] + .5) * .001)), limit=2000).get("data", [])
+    with cf.ThreadPoolExecutor(8) as ex:
+        for r in ex.map(cell, sorted(cells)):
+            for i in r: IM[i["id"]] = i
+    ang = lambda a, b: abs((a - b + 180) % 360 - 180); P = []
+    for i in IM.values():
+        c = (i.get("computed_geometry") or i["geometry"])["coordinates"]; P.append((c[0], c[1], i.get("computed_compass_angle") or i.get("compass_angle") or 0, i))
+    pick = {}
+    for x, y, h in pts:
+        near = [(math.hypot((a - x) * KX, (b - y) * KY), t, i) for a, b, t, i in P if abs(a - x) < .0006 and abs(b - y) < .0006]
+        if h is None:
+            seen = set()
+            for d, t, i in sorted(near, key=lambda v: -(v[2].get("quality_score") or 0)):
+                k = (round(t / 45) % 8, int(d // 15), "Apple" in (i.get("make") or ""))
+                if d < 45 and k not in seen: seen.add(k); pick[i["id"]] = i
+            continue
+        for back in (0, 180):
+            for apple in (True, False):
+                c = [(d - 8 * (i.get("quality_score") or 0) - (i["captured_at"] / 1000 > 1767225600) * 4, i["id"], i) for d, t, i in near if d < 11 and ang(t, h + back) < 30 and ("Apple" in (i.get("make") or "")) == apple]
+                if c: i = min(c)[2]; pick[i["id"]] = i
+    os.makedirs("signs", exist_ok=True); print(len(IM), "photos there,", len(pick), "picked")
+    def load(i):
+        u = get(i, fields="thumb_2048_url").get("thumb_2048_url")
+        if u: open(f"signs/{i}.jpg", "wb").write(urllib.request.urlopen(u, timeout=90).read())
+    with cf.ThreadPoolExecutor(8) as ex: list(ex.map(load, pick))
+    json.dump(list(pick.values()), open("signs/list.json", "w")); sys.exit()
+W, S, E, N = map(float, sys.argv[1:5]); F, vals, err = {}, {}, []; n, k = 10, 6
 for i in range(n):
     for j in range(k):
         r = get("map_features", fields="id,object_value,geometry,aligned_direction,first_seen_at,last_seen_at", bbox=",".join(f"{x:.6f}" for x in (W + (E - W) * i / n, S + (N - S) * j / k, W + (E - W) * (i + 1) / n, S + (N - S) * (j + 1) / k)), limit=2000)
