@@ -7,9 +7,9 @@ on:
       task:
         description: What to fetch
         type: choice
-        options: [check the token, store signs, dashcam photos list, iphone photos list, osm shops and streets, building footprints, end of a drive, look up photos, photos, playback photos, whole city, city buildings, look at sections, street signs]
+        options: [check the token, store signs, dashcam photos list, iphone photos list, osm shops and streets, building footprints, end of a drive, look up photos, photos, playback photos, whole city, city buildings, look at sections, street signs, street tags]
         required: true
-      box: {description: "end of a drive, street signs: west south east north", default: ""}
+      box: {description: "end of a drive, street signs, street tags: west south east north", default: ""}
       sequences: {description: "end of a drive: sequence ids; look up photos: photo ids; street signs: OSM way ids or lon,lat (separated by spaces)", default: ""}
       save: {description: "Save the result (untick for a test run)", type: boolean, default: true}
 permissions:
@@ -34,7 +34,7 @@ jobs:
         env:
           MLY_TOKEN: ${{ secrets.MLY_TOKEN }}
         run: |
-          case "$TASK" in "osm shops and streets"|"building footprints"|"city buildings") exit 0 ;; esac
+          case "$TASK" in "street tags"|"osm shops and streets"|"building footprints"|"city buildings") exit 0 ;; esac
           if [ -z "$MLY_TOKEN" ]; then M="TOKEN: missing"; else
             C=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: OAuth $MLY_TOKEN" "https://graph.mapillary.com/2879132482451204?fields=id"); [ "$C" = 200 ] && M="TOKEN: works" || M="TOKEN: refused ($C)"; fi
           echo "$M" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -60,6 +60,7 @@ jobs:
             "playback photos") have playback; python3 playback_frames.py ;;
             "look at sections") pip install -q mapbox-vector-tile pillow && python3 section_probe.py ;;
             "city buildings") pip install -q overturemaps && python3 city_buildings.py ;;
+            "street tags") python3 street_tags.py $BOX $SEQ ;;
             "street signs") pip install -q mapbox-vector-tile pillow && python3 street_signs.py ${SEQ:+along $SEQ} $BOX ;;
             "whole city") pip install -q mapbox-vector-tile numpy scipy && python3 city_scan.py && python3 plan_roads.py | tee data/roads_ranked.txt && python3 side_gaps.py ;;
           esac
