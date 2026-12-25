@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Road 39: one block on Mapbox</title>
-<!-- One block's outlines on the Mapbox roofs, for looking only: sheet.html?s=-1&k=0 (side, run). Uses the Mapbox token saved in this browser. -->
+<!-- One block's outlines on the Mapbox roofs, for looking only: sheet.html?s=-1&k=0 (side, run) or &n=C89100,C90844. Uses the Mapbox token saved in this browser. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>body{margin:0}#m{position:fixed;inset:0;background:#111}.t{color:#fff;font:700 14px system-ui;text-shadow:0 0 3px #000,0 0 3px #000;white-space:nowrap;transform:translate(-50%,-50%);text-align:center}</style><div id="m" aria-hidden="true"></div>
 <script>const esc = (t) => String(t).replace(/[&<"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", '"': "&quot;" })[c]), dialog = () => {};</script><script src="mapbox.js"></script>
 <script>(async () => {
   const q = new URLSearchParams(location.search), s = +(q.get("s") || -1), D = await (await fetch(`${s < 0 ? "south/" : ""}buildings.json?${Date.now()}`)).json(), ks = (q.get("k") || "0").split(",").map(Number), MLAT = 110950, map = L.map("m", { zoomSnap: .05, zoomControl: false, attributionControl: true });
   const ring = (b) => { const R = D.runs[b.k], [ex, ey] = R.e, ml = 111320 * Math.cos(R.o[0] * Math.PI / 180), n = b.lv || 2, du = -1.8 * n, dv = s * .5 * n; return [[0, 0], [1, 0], [1, 1], [0, 1]].map(([i, j]) => { const u = R.w[b.w[i]] + du, v = b.v + j * b.d + dv; return [R.o[0] + (ey * u + ex * v * s) / MLAT, R.o[1] + (ex * u - ey * v * s) / ml]; }); };
-  const L_ = D.b.filter((b) => ks.includes(b.k)); map.fitBounds(L.latLngBounds(L_.flatMap(ring)).pad(.06), { animate: false, maxZoom: 21 }); MBX.layer(23, () => {}).addTo(map);
+  const ids = (q.get("n") || "").split(",").filter(Boolean), L_ = D.b.filter((b) => ids.length ? ids.includes(b.id) : ks.includes(b.k)); map.fitBounds(L.latLngBounds(L_.flatMap(ring)).pad(.06), { animate: false, maxZoom: 22 }); MBX.layer(23, () => {}).addTo(map);
   for (const b of L_) { const r = ring(b); L.polygon(r, { color: b.up ? "#7dff8a" : b.q || b.note ? "#ffd23c" : "#59a5ff", weight: 1.6, fill: false }).addTo(map); L.marker(L.latLngBounds(r).getCenter(), { icon: L.divIcon({ className: "", html: `<div class="t">${esc(b.n)}<br>${b.lv || "?"} fl</div>`, iconSize: [0, 0] }) }).addTo(map); }
 })();</script></html>
