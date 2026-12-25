@@ -233,6 +233,7 @@ READ = {
  "W46": ("بەرکوڵ", dict(n="Its front was being rebuilt in yellow in July and October 2026, and I can't see a Barkul sign. Leave it out if it's gone.")),
  "W45": ("ڤیلۆرا", dict(ck=0, new=1, name="Veloura Beauty Salon", n="Its sign was here in October 2026, where Aurora was.")),
  # doubts that the newer photos settle
+ "G0457": ("سەنتەری جوانکاری د. چێنەر", {}),   # on the band above the door, August 2026
  "G0523": ("", dict(ck=0, x=49721, y=536, n="Its sign was here in August 2026, where Alav Travel was.")),
  "W11": ("", dict(img="2300870677095384")), "G0352": ("", dict(img="2300870677095384", ck=0, n="Small sign over a side door in July 2026. The floor isn't known, so it's left out.")),
  "G0824": ("", dict(tags=O, n="The small line on the sign says general trade and farming supplies, so I changed it from real estate to a company office. Is that right?")),
@@ -248,14 +249,21 @@ READ = {
  "W37": ("", dict(ck=0, n="Door phones and smart home equipment on its window posters, July 2026.")),
 }
 # gone in the 2026 photos, or found in them
-GONE = ["W20", "W13", "W32", "W33", "W36", "K18"]; OUT += ["Velora (in OSM already, as a perfume shop)", "Alav Travel (now Fouad Barber)", "Grace Agency and Parisa Nail (now Bee Beauty)", "Andy Beauty (now Vegas Travel)", "فاضلی وەستا گورونی کەبابچی (for sale in August 2026)", "Aurora Beauty Studio (now Veloura)"]
+GONE = ["W22", "W20", "W13", "W32", "W33", "W36", "K18"]; OUT += ["Mega Estate VIP (its sign now says Mega Decor, August 2026)", "Velora (in OSM already, as a perfume shop)", "Alav Travel (now Fouad Barber)", "Grace Agency and Parisa Nail (now Bee Beauty)", "Andy Beauty (now Vegas Travel)", "فاضلی وەستا گورونی کەبابچی (for sale in August 2026)", "Aurora Beauty Studio (now Veloura)"]
 S.append(("W95", "Captain Group", {"shop": "nutrition_supplements"}, "0", 37745, 430, dict(new=1, pic="1037178925891624", n="New sign in August 2026, with a bodybuilder on its pole sign.")))
 def _read():
     for k, name, tags, lv, x, y, o in S:
         if k in GONE: continue
         ku, c = READ.get(k, ("", {})); c = dict(c); yield k, c.pop("name", name), c.pop("tags", tags), c.pop("lv", lv), c.pop("x", x), c.pop("y", y), {**o, **c, **({"kn": ku, "n": {**o, **c}.get("n", "").replace(K, "I read this name from the sign. Check the spelling.")} if ku else {})}
 assert not set(READ) - {q[0] for q in S}, set(READ) - {q[0] for q in S}
-S = list(_read())
+# date of the newest photo in which each shop can be seen, read off the photos on 25 Dec 2026 (goes into check_date)
+LAST = {"2026-10-15": "G0443 G0632 G0856 G0906 G0927 G1058 G1146 K24 K25 K28 G1161 G1165 G1198 G1213 G1233 G1211 W45",
+        "2026-08-24": "G0151 W02 G0305 G0317 G0328 G0338 G0340 W07 W08 W09 W95 G0349 G0356 W10 K02 G0351 W11 G0364 G0359 K03 G0380 G0392 G0391 G0414 G0419 G0425 K04 G0431 G0446 G0466 G0457 G0481 K05 G0523 W12 W14 G0526 G0521 K06 G0550 G0554 K07 W15 W16 K08 K27 W17 W19 W21 W23 K09 K10 K11 G0590 G0584 K12 K13 G0618 G0622 K14 G0619 K15 G0626 G0630 W24 G0651 W25 W26 G0655 K17 W27 W28 W92 W29 K26 W91 G0667 W30 W31 G0679 G0691 K19 G0694 G0689 W93 W34 G0726 K20",
+        "2026-07-25": "G0561 W35 G0737 K21 G0757 G0761 G0764 G0777 K22 G0790 G0800 G0814 K23 G0824 G0844 G0831 W37 G0918 W39 G0931 W40 W41 G0985 G1011 G1059 W42 G1088 G1106 G1116 W44 G1157 G1234",
+        "2026-07-22": "G0352 G0384 G0533",
+        "2025-11-01": "W18 K16 G1069 G1110 W43 W38 W46"}
+LAST = {i: d for d, v in LAST.items() for i in v.split()}
+S = [(*q[:6], {**q[6], **({"cd": LAST[q[0]]} if q[0] in LAST else {})}) for q in _read()]
 
 # uploaded by Rawaz with Slemani Shop Mapper (changesets 193717705 and 193718408, 24 Dec 2026): shop key -> OSM node
 DONE = {"W94": 14516834181, "N01": 14516834182, "G0108": 14517016826, "G0130": 14517016827, "W01": 14517016828, "G0162": 14517016829, "W03": 14517016830, "G0177": 14517016831, "W04": 14517016832, "G0188": 14517016833, "G0205": 14517016834, "W05": 14517016835, "G0214": 14517016836, "G0244": 14517016837, "W06": 14517016838, "G0262": 14517016839, "G0265": 14517016840, "G0267": 14517016841, "K01": 14517016842, "G0301": 14517016843, "G0257": 11950982981}
