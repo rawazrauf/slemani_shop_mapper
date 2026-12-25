@@ -3,7 +3,7 @@ with the side streets as OSM names them. Block numbers stay in our own pages. Th
 settle.py hands it the "between ..." part for each block, so the street names are kept here only.
 in_osm.json remembers which outline in OSM is which draft, so nothing depends on the wording of a note."""
 import json, re
-STREET = "Jamal Erfan street"      # no number: OSM says 39, the street sign at the east end says St 45
+STREET = "Jamal Erfan street"      # 39 in OSM and on six street signs; one sign at the east end says St 45. The notes leave the number out
 NAMES = {"Road 45": "Tawar street", "37": "Ahmad Mukhtar Jaff street", "Harem": "Harem street"}     # the others are numbered side streets, like 117-16
 OLD = "Road 39 %s side, block %d, building %s"; RECORD = "data/v3/in_osm.json"
 def between(left, right, first, last):
