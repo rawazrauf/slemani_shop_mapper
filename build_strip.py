@@ -160,7 +160,7 @@ for f in getattr(W, "FIXES", []):
     f = dict(f)
     if "near" in f: f["ll"] = push(f.pop("near"), f.pop("shift"))
     fixes.append(f)
-json.dump({"key": sys.argv[1], "fixes": fixes, "in": [round(b - a, 9) for a, b in zip(at(700, OFF), push(at(700, OFF), SG))], "title": SIDE["title"], "dir": SIDE["dir"], "h": H, "w": TW, "tile": TILE, "v": SIDE.get("v", 2), "gaps": m["gaps"], "drives": drives, "k": round(1640 - K if SIDE["flip"] else K, 3), "px": m["px"], "geo": [at(along(x), OFF) for x in range(0, TW + 100, 100)], "blocks": blocks, "shops": shops, "types": types, "ways": ways, "out": W.OUT}, open(f"{SD}data.json", "w"), ensure_ascii=False, separators=(",", ":"))
+json.dump({"key": sys.argv[1], "fixes": fixes, "in": [round(b - a, 9) for a, b in zip(at(700, OFF), push(at(700, OFF), SG))], "title": SIDE["title"], "dir": SIDE["dir"], "h": H, "w": TW, "tile": TILE, "v": SIDE.get("v", 2), "gaps": m["gaps"], "drives": drives, "k": round(1640 - K if SIDE["flip"] else K, 3), "px": m["px"], "geo": [at(along(x), OFF) for x in range(0, TW + 100, 100)], "blocks": blocks, "shops": shops, "types": types, "ways": ways, "out": W.OUT, "closed": getattr(W, "CLOSED", [])}, open(f"{SD}data.json", "w"), ensure_ascii=False, separators=(",", ":"))
 sz = lambda d: sum(os.path.getsize(f"{d}/{f}") for f in os.listdir(d)) / 1e6
 rd = [s for s in shops if not s["done"]]
 print(len(rd), "shops to map;", sum(not s["ck"] for s in rd), "ready,", sum(bool(s["ck"]) for s in rd), "need a look;", len(blocks), "blocks;", len(hosted), f"photos {sz(OUTD + '/photos'):.1f} MB; strip {sz(SD + 'strip'):.1f} MB")
