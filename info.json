@@ -1,0 +1,234 @@
+[
+ {
+  "id": "1382521237057355",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1781903422900,
+  "camera_type": "perspective",
+  "sequence": "Z8uNkHD93OwolB6Spsaeyn",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.394357,
+    35.5705855
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.394267597734,
+    35.570612598288
+   ]
+  },
+  "computed_compass_angle": 302.94398566377,
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "3262431247262407",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1781903421600,
+  "camera_type": "perspective",
+  "sequence": "Z8uNkHD93OwolB6Spsaeyn",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.39445346,
+    35.570554666667
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.394366018742,
+    35.570585857844
+   ]
+  },
+  "computed_compass_angle": 302.87531186163,
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "2113805832884656",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1781903423266,
+  "camera_type": "perspective",
+  "sequence": "Z8uNkHD93OwolB6Spsaeyn",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.394324,
+    35.570591
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.394240137433,
+    35.570619754838
+   ]
+  },
+  "computed_compass_angle": 302.95595869873,
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "1549633746808138",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1781903425566,
+  "camera_type": "perspective",
+  "sequence": "Z8uNkHD93OwolB6Spsaeyn",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.3941253,
+    35.570639
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.39406921125,
+    35.570667419874
+   ]
+  },
+  "computed_compass_angle": 304.42382548244,
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "1065504035916982",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1781903419133,
+  "camera_type": "perspective",
+  "sequence": "Z8uNkHD93OwolB6Spsaeyn",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.394648753333,
+    35.570504966667
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.394557499394,
+    35.570537374424
+   ]
+  },
+  "computed_compass_angle": 303.19302843385,
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "36963784069886572",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1781903426733,
+  "camera_type": "perspective",
+  "sequence": "Z8uNkHD93OwolB6Spsaeyn",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.39402758,
+    35.570659473333
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.393982307256,
+    35.570692877619
+   ]
+  },
+  "computed_compass_angle": 304.45655345867,
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "2116175429312520",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1786715804033,
+  "camera_type": "perspective",
+  "sequence": "NGlLOsUAw69Jv3noxMbXQ2",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.39546531,
+    35.570312086667
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.395408575012,
+    35.570339735282
+   ]
+  },
+  "computed_compass_angle": 292.17355176394,
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "2100320740835436",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1781903429300,
+  "camera_type": "perspective",
+  "sequence": "Z8uNkHD93OwolB6Spsaeyn",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.39383063,
+    35.570705536667
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.393811310608,
+    35.570743504982
+   ]
+  },
+  "computed_compass_angle": 304.79742057901,
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ }
+]
