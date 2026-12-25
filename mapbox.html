@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapbox token for Slemani Shop Mapper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="mapbox.js?v=3"></script>
+<style>
+body{margin:0;background:#17191e;color:#f1f2f4;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:460px;margin:0 auto;padding:32px 20px}h1{font-size:22px;margin:0 0 12px}label{display:block;margin:20px 0 6px}
+input{box-sizing:border-box;width:100%;font:inherit;color:inherit;background:#1f2229;border:1px solid #59606e;border-radius:10px;padding:12px}
+button{font:600 17px/1.2 inherit;width:100%;margin-top:14px;padding:14px;border:0;border-radius:10px;background:#1a7f47;color:#fff}
+input:focus-visible,button:focus-visible{outline:3px solid #ffe14d;outline-offset:2px}#msg{min-height:1.5em}small{color:#a3a9b5;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Mapbox token</h1>
+<p>This lets the shops page and the buildings page show the Mapbox picture.</p>
+<form id="f" method="post" action="mapbox.html">
+<label for="token">Mapbox public token (starts with pk.)</label>
+<input id="token" name="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+<button type="submit">Save</button>
+</form>
+<p id="msg" role="status"></p>
+<small>The token is saved in this browser only. It goes to Mapbox to load the pictures, and nowhere else.</small>
+</main>
+<script>
+const f = document.getElementById("f"), m = document.getElementById("msg");
+f.addEventListener("submit", async (e) => { e.preventDefault(); m.textContent = "Checking…"; const why = await MBX.save(f.token.value); f.token.value = ""; m.textContent = why || "Saved. Opening the buildings page…"; if (!why) setTimeout(() => location.replace("buildings.html"), 600); });
+</script>
+</body>
+</html>
