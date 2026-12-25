@@ -14,3 +14,6 @@ Setup: check out `main` next to this branch and link it: `ln -s ../slemani_shop_
 Steps that need the Mapillary token or the open web run in Actions on `main` ("Fetch data"), with the repository secret `MLY_TOKEN`; results are saved to this branch.
 
 Road and shop data © OpenStreetMap contributors (ODbL). Photos and sign detections: Mapillary (CC BY-SA).
+
+## Road 39 since 25 Dec 2026: buildings are going into OSM
+Don't run `buildings.py` for this road any more, it would move walls that uploaded buildings share. After an upload: run the job "osm shops and streets" (it reads OSM directly into `data/osm_now.json`), then `python3 check_upload.py <changeset>`, `python3 settle.py`, `python3 shops_into_buildings.py` and `python3 drafts_geojson.py`. `settle.py` marks what OSM has, so the page shows it on every device.

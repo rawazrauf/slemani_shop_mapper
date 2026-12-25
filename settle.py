@@ -1,0 +1,35 @@
+"""Road 39 after the first upload (25 Dec 2026). Buildings are in OSM now, so don't run buildings.py for this road again: it would move walls they share.
+This takes the drafts as uploaded (data/v3), marks what OSM has (data/osm_now.json, from the job "osm shops and streets"), and applies what the Mapbox
+picture settled. python3 settle.py, then shops_into_buildings.py and drafts_geojson.py"""
+import json
+EDGE = "One side edge was hidden in the photos, so check the width."
+# checked one by one on the straightened Mapbox picture next to the street picture: outline fits within about 1.5 m, question answered
+OK = {"Travus", "Modern + Ai Zone", "Aircare", "Orange villa", "Voss", "Bland", "Banner frame", "London", "Mardin", "Hamuwan", "Jules", "Shabany", "Bigza", "River", "Hyperline", "Father", "House by Melyas", "Melyas", "7 Days", "iZone", "Diyarbakir",
+      "White house", "Brick villa", "Hidden house", "Frame", "Asya", "Cream house", "Halwest", "Manolia", "Onex", "Vibe", "Elegance", "Hengst + Hazhan", "Rossana", "80s", "Italian + Nemat", "MQ", "Miran", "Flyerbil", "Cloud", "Red house", "Black Ball", "Eatt",
+      "Wsha", "Chinaran", "eSpace", "Corner house", "Pavillion"}
+EDGES_OK = {"Cavalli W", "Villa", "Jollai", "Cavalli clinic", "Shake Shake", "AsiaPay", "Gulan", "Hana", "Prince"}    # only the floors are still open
+FIX = {"Wsha": {"east": 22.4}, "Brick": {"east": 23.3}, "Red house": {"front": 2.5}, "Hidden house": {"front": 5.5}, "Vibe": {"lv": 2}}
+NOTE = {"Brick": "The satellite shows it about 4 m wider at the side street than the street photos do. I followed the satellite, so check that end.",
+        "Columned house": "The satellite shows this house running on behind Onex. A rectangle can't show that, so reshape it in iD.",
+        "beige + Sam": "Two shopfronts, and the satellite shows two roofs. If they're two buildings, tap “Split in two”."}
+if __name__ == "__main__":
+    ways = {e["tags"]["note"]: e["id"] for e in json.load(open("data/osm_now.json")) if e["type"] == "way" and e.get("tags", {}).get("note", "").startswith("Road 39 ") and "building" in e["tags"]}; used = set()
+    for side, f in (("north", "shop_mapper/"), ("south", "shop_mapper/south/")):
+        D = json.load(open(f"data/v3/buildings_{side}.json")); G = json.load(open(f + "data.json"))["blocks"]; was = {}; m = lambda b: sum(D["runs"][b["k"]]["x"][i] for i in b["w"]) / 2
+        no = {b["id"]: (i + 1, n) for i, g in enumerate(G) for n, b in enumerate(sorted((b for b in D["b"] if g["a"] <= m(b) < g["b"]), key=m), 1)}
+        for b in D["b"]:
+            R = D["runs"][b["k"]]; note = "Road 39 %s side, block %d, building %d" % (side, *no[b["id"]])
+            if note in ways: b["up"] = ways[note]; used.add(note); continue
+            if b["osm"]: continue
+            old = {"v": b["v"], "d": b["d"], "lv": b["lv"], "w": [R["w"][i] for i in b["w"]]}; before = json.dumps([b, old["w"]]); x = FIX.get(b["n"], {})
+            if b["n"] in OK: b.update(note="", q=0, sure=1)
+            if b["n"] in EDGES_OK: b.update(note="", sure=1)
+            if b["n"] in NOTE: b["note"] = NOTE[b["n"]]
+            if "front" in x: b["d"] = round(b["d"] + b["v"] - x["front"], 1); b["v"] = x["front"]
+            if "lv" in x: b["r"] = round(b["r"] + 2.5 * (x["lv"] - b["lv"]), 1); b["lv"] = x["lv"]
+            if "east" in x:
+                i = max(b["w"], key=lambda i: R["w"][i]); assert not any(i in o["w"] for o in D["b"] if o is not b and o["k"] == b["k"]); R["w"][i] = x["east"]
+            if json.dumps([b, [R["w"][i] for i in b["w"]]]) != before: was[b["id"]] = old
+        D["was"] = was; json.dump(D, open(f + "buildings.json", "w"), separators=(",", ":"), ensure_ascii=False)
+        L = [b for b in D["b"] if not b.get("up") and not b["osm"]]; Y = [b for b in L if b["note"] or b["q"]]; print(side, "in OSM", sum(1 for b in D["b"] if b.get("up")), "| blue", len(L) - len(Y), "| yellow", len(Y), [b["n"] + ("" if b["note"] else " (floors)") for b in Y])
+    assert used == set(ways), set(ways) - used
