@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
-"""Download OSM buildings and existing POIs within 80 m of Road 39 (Overpass)."""
+"""Download OSM buildings and existing POIs within 80 m of Road 39 (Overpass), and everything along the road straight from OSM.
+Overpass can be hours behind, so to check an upload use data/osm_now.json, which comes from OSM's own API."""
 import json, urllib.parse, urllib.request
+BOX = "45.3915,35.5650,45.4085,35.5720"
+req = urllib.request.Request("https://api.openstreetmap.org/api/0.6/map.json?bbox=" + BOX, headers={"User-Agent": "slemani-shop-mapper (OSM mapping, github.com/rawazrauf)"})
+with urllib.request.urlopen(req, timeout=120) as r:
+    now = json.load(r)["elements"]
+keep = {"building", "shop", "amenity", "office", "leisure", "healthcare", "craft", "tourism"}
+ways = [e for e in now if e["type"] == "way" and keep & set(e.get("tags", {}))]; used = {n for w in ways for n in w["nodes"]}
+now = ways + [e for e in now if e["type"] == "node" and (e["id"] in used or keep & set(e.get("tags", {})))]
+json.dump(now, open("data/osm_now.json", "w"), separators=(",", ":"), ensure_ascii=False); print("OSM now:", len(ways), "outlines")
 ids = "462555096,1138708424"
 q = f"""[out:json][timeout:120];
 way(id:{ids})->.road;
