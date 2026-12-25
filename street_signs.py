@@ -2,7 +2,7 @@
 """Street-name signs: Mapillary's information signs near given OSM ways, with a crop of each from its best photos, to compare with the names in OSM.
   python3 street_signs.py west south east north      -> data/street_signs.json and data/street_signs/<feature>_<n>.jpg
   python3 street_signs.py along <OSM way id> ...     -> signs/ (branch "signs"): photos every 12 m in both directions along those ways, and signs/list.json.
-                                                        A point "lon,lat" takes the photos within 45 m of it. For looking by eye: Mapillary misses most street-name signs.
+                                                        Photo ids alone fetch those at full size. A point "lon,lat" takes the photos within 45 m of it. For looking by eye: Mapillary misses most street-name signs.
 Nothing is read automatically. Token from MLY_TOKEN."""
 import base64, concurrent.futures as cf, io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 import mapbox_vector_tile
@@ -18,6 +18,12 @@ def get(path, **q):
         except Exception as e: m = type(e).__name__
         time.sleep(2 ** k)
     return {"error": m}
+if sys.argv[1] == "along" and all(a.isdigit() and len(a) > 12 for a in sys.argv[2:]):      # photo ids: the full-size pictures
+    os.makedirs("signs", exist_ok=True); L = []
+    for i in sys.argv[2:]:
+        r = get(i, fields="id,thumb_original_url,captured_at,geometry,computed_geometry,compass_angle,computed_compass_angle,sequence"); u = r.pop("thumb_original_url", None)
+        if u: open(f"signs/{i}.jpg", "wb").write(urllib.request.urlopen(u, timeout=120).read()); L.append(r)
+    json.dump(L, open("signs/list.json", "w")); print(len(L), "photos there, full size"); sys.exit()
 if sys.argv[1] == "along":
     import math
     roads = {x["id"]: x["g"] for x in json.load(open("data/city_road_tags.json"))}; KX, KY = 90600, 110950; pts = []
