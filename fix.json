@@ -1,0 +1,71 @@
+{
+"id": "names-1",
+"lead": "Two streets by Jamal Erfan can get their names in OSM: Tawar (45) and Salahaddin Ayyubi (43).",
+"button": "Add the two street names",
+"title": "Tawar and Salahaddin Ayyubi",
+"text": "It only changes the name and number tags of these streets, as on the blue street signs. Their lines and other tags stay as they are now in OSM.",
+"list": [
+[
+"Tawar, north part",
+"name=شەقامی تەوار ٤٥, name:ckb=شەقامی تەوار ٤٥, ref=45"
+],
+[
+"Tawar, south part",
+"name=شەقامی تەوار ٤٥, name:ckb=شەقامی تەوار ٤٥, ref=45"
+],
+[
+"Salahaddin Ayyubi, west of Tawar",
+"name=شەقامی سەلاحەدینی ئەیوبی ٤٣, name:ckb=شەقامی سەلاحەدینی ئەیوبی ٤٣, ref=43"
+],
+[
+"Salahaddin Ayyubi, east of Tawar",
+"name=شەقامی سەلاحەدینی ئەیوبی ٤٣, name:ckb=شەقامی سەلاحەدینی ئەیوبی ٤٣, ref=43"
+]
+],
+"imagery": false,
+"comment": "Slemani: names and numbers of Tawar (45) and Salahaddin Ayyubi (43) streets, from the street signs",
+"v": {
+"way": {
+"224095984": 7,
+"224100133": 6,
+"224096009": 4,
+"224096010": 4
+},
+"node": {}
+},
+"nodes": {},
+"ways": {
+"224095984": {
+"set": {
+"name": "شەقامی تەوار ٤٥",
+"name:ckb": "شەقامی تەوار ٤٥",
+"ref": "45"
+}
+},
+"224100133": {
+"set": {
+"name": "شەقامی تەوار ٤٥",
+"name:ckb": "شەقامی تەوار ٤٥",
+"ref": "45"
+}
+},
+"224096009": {
+"set": {
+"name": "شەقامی سەلاحەدینی ئەیوبی ٤٣",
+"name:ckb": "شەقامی سەلاحەدینی ئەیوبی ٤٣",
+"ref": "43"
+}
+},
+"224096010": {
+"set": {
+"name": "شەقامی سەلاحەدینی ئەیوبی ٤٣",
+"name:ckb": "شەقامی سەلاحەدینی ئەیوبی ٤٣",
+"ref": "43"
+}
+}
+},
+"gone": {
+"way": [],
+"node": []
+}
+}
