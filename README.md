@@ -2,6 +2,18 @@
 
 Page: https://rawazrauf.github.io/slemani_shop_mapper/
 
+![Left: Blue Oasis and its neighbours in a street photo on Mapillary. Right: the same shop in Slemani Shop Mapper, with its name in English and Kurdish, floor and phone number.](docs/mapillary-to-osm.jpg)
+
+**From a street photo to a checked shop in OpenStreetMap**
+
+1. Drive past with a camera and upload the photos to Mapillary.
+2. Each shop comes up with the photo of its sign and a suggested name, type and floor. Compare it with the photos from other dates, correct what's wrong, and tick it.
+3. Upload the ticked shops to OpenStreetMap under your own account.
+
+<sub>Street photo by rawaz85 on Mapillary, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Map in the left picture: Mapillary, with data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).</sub>
+
+## How it works
+
 One long street picture per side of a road, made from a side-facing drive and pinned to the map with the side streets. COLMAP solves where each photo was taken, the photos are projected onto the building fronts, and max-flow seams (after Agarwala et al. 2006, "Photographing long scenes with multi-viewpoint panoramas") and OpenCV's multi-band blending join them, keeping signs whole. Every shop is labelled on it. Check a block, fix what is wrong, tick it, and upload the ticked shops to OpenStreetMap in one changeset under your own account.
 
 - `index.html`: the page (Leaflet, no build step, hosted on GitHub Pages).
