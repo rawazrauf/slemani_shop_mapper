@@ -100,6 +100,7 @@ const gone = (s) => !!(readAt && inOsmId(s) && !(D[s.id] && D[s.id].v === "q") &
 const label = (s) => { const e = live(s); if (e) return e.tags["name:en"] || e.tags.name || e.tags["name:ckb"] || typeName(kindOf(e.tags)); return st(s).name || st(s).ku || (s.ku ? "Kurdish sign" : "No name"); };
 const kindOf = (t) => { const m = MAIN.find((k) => t[k]), f = types.filter((x) => Object.entries(x.t).every(([k, v]) => t[k] === v)).sort((a, b) => Object.keys(b.t).length - Object.keys(a.t).length)[0]; return f ? f.t : m ? { [m]: t[m] } : {}; };
 const typeName = (t) => { const f = types.find((x) => same(x.t, t)); return f ? f.l : mainOf(t) || "No type yet"; };
+const mine = (s) => /^N\d{10,}$/.test(s.id);   // a missed shop he added himself; N01 is one of the list
 const save = () => store(KEY, Object.fromEntries(Object.entries(D).filter(([k, d]) => k[0] !== "O" || d.v === "q")));   // shops that only OSM knows are read again each time, so only a waiting change to one is kept
 const inBlock = () => { const b = G.blocks[bi], n = shops.filter((s) => s.x >= b.a && s.x < b.b); return [...n.filter((s) => !s.done), ...n.filter((s) => s.done)]; }; // numbered shops first, then those already in OSM
 const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
@@ -143,7 +144,7 @@ function drawStrip(keep) {
 }
 $("strip").onclick = (e) => { if (!adding) return; adding = false; $("bAdd").classList.remove("on"); const r = $("roll").getBoundingClientRect(), x = Math.round((e.clientX - r.left) / scale + G.blocks[bi].x0), y = Math.round((e.clientY - r.top) / scale);
   const al = x / G.px + G.k, np = G.drives[0].p.reduce((m, q) => (Math.abs(q[1] - al) < Math.abs(m[1] - al) ? q : m)), s = { id: "N" + Date.now(), name: "", tags: {}, level: "0", x, y, ll: atX(x), photos: Math.abs(np[1] - al) < 12 ? [{ id: np[0] }] : [], ck: 0, new: 0, ku: 0, phone: "", node: null, done: 0, note: "", v: G.v };
-  shops.push(s); shops.sort((p, q) => p.x - q.x); store(KEY + "_own", shops.filter((q) => q.id[0] === "N")); draw(true); edit(s); };
+  shops.push(s); shops.sort((p, q) => p.x - q.x); store(KEY + "_own", shops.filter(mine)); draw(true); edit(s); };
 $("bAdd").onclick = () => { if (DP) closePlay(); adding = !adding; $("bAdd").classList.toggle("on", adding); if (adding) toast("Tap the shop on the street picture"); };
 
 // ---------- map ----------
@@ -200,7 +201,7 @@ const plain = (t) => names(t).length || t.shop || t.office || t.craft || t.healt
 function along(ll) { let k = 0, d = 1e9; const c = Math.cos(ll[0] * Math.PI / 180); G.geo.forEach((g, i) => { const e = (g[0] - ll[0]) ** 2 + ((g[1] - ll[1]) * c) ** 2; if (e < d) { d = e; k = i; } }); const j = Math.min(G.geo.length - 2, Math.max(0, k)), a = G.geo[j], b = G.geo[j + 1], u = [(b[0] - a[0]) * 111195, (b[1] - a[1]) * 111195 * c], w = [(ll[0] - a[0]) * 111195, (ll[1] - a[1]) * 111195 * c], n = u[0] ** 2 + u[1] ** 2, f = (w[0] * u[0] + w[1] * u[1]) / n, q = [G.in[0] * 111195, G.in[1] * 111195 * c], m = Math.hypot(...q); return [Math.round((j + f) * 100), (w[0] * q[0] + w[1] * q[1]) / m]; }   // where a place is on the street picture, and how many metres behind the fronts
 function sync() {
   byId = new Map(pois.map((e) => [String(e.id), e])); const taken = new Set(shops.filter((s) => !s.only).flatMap((s) => [s.done, s.node, (D[s.id] || {}).node]).filter(Boolean).map(String));
-  for (const s of shops) if (!s.done && !s.two && s.id[0] !== "N" && !(D[s.id] || {}).v) {   // uploaded on another device: the point in OSM carries this shop's name and a last-seen date
+  for (const s of shops) if (!s.done && !s.two && !(D[s.id] || {}).v) {   // uploaded on another device: the point in OSM carries this shop's name and a last-seen date
     const d = st(s), own = s.node && byId.get(String(s.node)), e = s.node ? (own && own.tags.check_date && s.cd && own.tags.check_date >= s.cd ? own : null) : pois.find((e) => !e.way && e.tags.check_date && !taken.has(String(e.id)) && ((a, n) => (a < 8 && n >= .72) || (a < 25 && n >= .9))(dist(e, d.ll), like(d, e.tags))); if (e) { s.done = e.id; taken.add(String(e.id)); } }
   const old = new Map(shops.filter((s) => s.only).map((s) => [s.id, s])), extra = [];
   for (const e of pois) { if (taken.has(String(e.id)) || !plain(e.tags)) continue; const [x, m] = along([e.lat, e.lon]); if (m < -10 || m > 22 || x < 0 || x > G.w) continue; const id = "O" + e.id;
@@ -220,7 +221,7 @@ function drawList() {
     const e = document.createElement("em"); const fl = lv ? lv.tags.level || "" : d.level; e.textContent = fl === "" || (s.done && !lv) ? "" : "floor " + fl; li.append(cb, b, e); L_.append(li); });
   const good = shops.filter((s) => !s.done && !st(s).v && !needs(s)), here = good.filter((s) => inBlock().includes(s)).length;
   if (good.length > here) { const li = document.createElement("li"), b = document.createElement("button"); b.id = "bAll"; b.className = "b"; li.style.cssText = "display:block;padding:10px;border:0"; b.style.cssText = "width:100%;text-align:center;background:var(--ok);color:#fff;border:0;padding:12px"; b.textContent = `Tick all ${good.length} ready shops on this side`; b.onclick = () => { good.forEach((s) => (st(s).v = "q")); save(); draw(true); const k = shops.filter((s) => !s.done && !st(s).v).length; toast(`${good.length} ticked for upload` + (k ? `, ${k} still to look at` : "")); }; li.append(b); L_.append(li); }
-  if (readAt) { const li = document.createElement("li"), t = document.createElement("small"), b = document.createElement("button"); li.style.cssText = "display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px;border:0"; t.textContent = `OSM read at ${new Date(readAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`; b.id = "bRead"; b.className = "b"; b.style.cssText = "width:auto;flex:none"; b.textContent = "Read OSM again"; b.onclick = async () => { b.disabled = true; try { await refresh(); toast("This is what OSM has now"); } catch (e) { toast("Couldn't read OSM. Try again.", 5000); b.disabled = false; } }; li.append(t, b); L_.append(li); }
+  if (readAt) { const li = document.createElement("li"), t = document.createElement("small"), b = document.createElement("button"); li.style.cssText = "display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px;border:0"; t.textContent = `OSM read at ${new Date(readAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`; b.id = "bRead"; b.className = "b"; b.style.cssText = "width:auto;flex:none"; b.textContent = "Read OSM again"; b.onclick = async () => { b.disabled = true; try { await refresh(); toast("This is what OSM has now"); } catch (e) { toast("Couldn't read OSM. Try again.", 5000); b.disabled = false; } }; t.textContent += ". On the map, blue outlines are in OSM and white dashed ones still wait. They're drawn on the roofs."; li.append(t, b); L_.append(li); }
   L_.scrollTop = top;
 }
 function count() {
@@ -398,7 +399,7 @@ $("sideSel").value = SIDE; $("sideSel").onchange = (e) => { if (uploading) { e.t
 (async () => {
   setLayer(MBX.key() && load("ssm_layer2", "Mapbox") === "Mapbox" ? "Mapbox" : load("ssm_layer2", "Bing") === "Esri" ? "Esri" : "Bing"); finishLogin().catch(() => toast("OSM login failed. Try again.", 5000)).then(who).catch(() => {});
   try { G = await (await fetch((SIDE ? SIDE + "/" : "") + "data.json", { cache: "no-cache" })).json(); } catch (e) { return toast("Couldn't load the shop list. Reload the page.", 9000); }
-  KEY = "ssm2_" + G.key; D = load(KEY, {}); types = G.types; const own = load(KEY + "_own", []);
+  KEY = "ssm2_" + G.key; D = load(KEY, {}); types = G.types; const seen = new Set(G.shops.map((s) => s.id)), own = load(KEY + "_own", []).filter((s) => mine(s) && !seen.has(s.id) && seen.add(s.id));
   for (const s of own) if (s.v !== G.v) { let k = 0, d = 1e9; G.geo.forEach((g, i) => { const e = (g[0] - s.ll[0]) ** 2 + ((g[1] - s.ll[1]) * .81) ** 2; if (e < d) { d = e; k = i; } }); s.x = k * 100; s.y = Math.min(G.h - 40, Math.round(s.y * (s.v ? 1 : 1.4))); s.v = G.v; }   // the street picture was remade: find their place on it again
   for (const s of [...G.shops, ...own]) { const d = D[s.id]; if (d && !s.done && d.v !== "up" && d.cd === undefined) d.cd = newer(s.cd, takenOn(d.photo)); }
   for (const s of G.shops) { const d = D[s.id]; if (!d) continue; if (s.done ? d.v !== "q" : !d.v && !d.seen && !d.moved && !d.why) delete D[s.id]; else if (!s.done && (d.v === "" || d.v === "q")) { if (!d.moved) d.ll = s.ll; if (s.kn && !d.ku && !d.kued) { d.ku = s.kn; d.kl = s.kl || ""; if (!d.typed) d.tags = { ...s.tags }; if (!d.name) d.name = s.name; if (!d.phone && !d.phoned) d.phone = s.phone; } } }
