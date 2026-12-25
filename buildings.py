@@ -30,10 +30,10 @@ def side(sd):
         first = min(10, max(1.5, (B.FRONT[sd] + back - B.ROOF[sd][n]) * fl)) if n in B.ROOF[sd] else 7                 # lean as first read, from the front edge
         r = B.FLOOR_LEAN * (lv or 2); o = 0
         if n in B.ROOF[sd] and not new:
-            rear, face = back + dep - fl * first, B.FRONT[sd] * 0 + back - fl * first; q = fl * (end - rear); r = q if abs(q - r) <= 2.5 else r      # lean that puts the back edge on the line, if the floor count allows it
+            face = back - fl * first
             o = back - fl * r - face; o = o if -3 <= o <= 3.5 else 0                                                     # how far the upper floors stick out over the pavement; only for drawing on the roofs
         a, b = sorted(B.S_EDGE[n]) if fl < 0 and n in B.S_EDGE else sorted((T(x0), T(x1))); d = -first * B.LEAN[0] / -B.LEAN[1]; j, l = B.NUDGE.get(n, (0, 0))
-        note = " ".join(x for x in (f"The satellite shows this roof running about {end - B.BACK[sd][k]:.0f} m past the block's back line." if n in B.DEEP else "", f"The satellite shows this roof ending about {B.SHORT[n]} m short of the block's back line. Check the back edge." if n in B.SHORT else "", note) if x) or ("" if sure else "One side edge was hidden in the photos, so check the width.")
+        note = " ".join(x for x in (B.WHY.get(n, "") if n in B.DEEP else "", f"The satellite shows this roof ending about {B.SHORT[n]} m short of the block's back line. Check the back edge." if n in B.SHORT else "", note) if x) or ("" if sure else "One side edge was hidden in the photos, so check the width.")
         rows.append(dict(n=n, k=k, a=a + d + j, b=b + d + l, v0=back, dep=end - back, r=round(r, 1), o=round(o, 1), own=int(n in B.DEEP), kind="retail" if n in B.RETAIL else kind, lv=lv, note=note, sure=sure, x=[x0, x1]))
     rows.sort(key=lambda r: r["a"]); runs = {}
     for r in rows: runs.setdefault(r["k"], []).append(r)                     # one straight axis for each block of the page
@@ -59,14 +59,14 @@ def side(sd):
         bl.append(dict(id=("B" if fl > 0 else "C") + str(min(x0, x1)), n=n, k=k, w=wi, v=v0, d=round((v1 or R["bk"]) - v0, 1), r=B.FLOOR_LEAN * lv, o=0, own=int(v1 is not None), t=kind, lv=lv, note=note, sure=0, x=sorted([x0, x1]), q=q, lo="", way=0, osm=0, av=1))
     A = along("road39_north" if fl > 0 else "road39_south", fl); W_ = json.load(open("shop_mapper/data.json" if sd == "N" else "shop_mapper/south/data.json"))["w"]
     rd = [[x, round(A(x) - (1.5 if fl > 0 else -1.5), 1)] for x in range(0, W_ + 700, 700)]                       # street picture -> metres along the road
-    return dict(v=2, av=1, fv=2, rd=rd, side=fl, lean=round(B.LEAN[0] / -B.LEAN[1], 3), runs=out, b=bl)
+    return dict(v=3, av=1, fv=2, rd=rd, side=fl, lean=round(B.LEAN[0] / -B.LEAN[1], 3), runs=out, b=bl)
 def corners(D, b, roof=False):                             # outline in metres east, north
     R = D["runs"][b["k"]]; o = np.array([R["o"][1] * KX, R["o"][0] * KY]); e = np.array(R["e"]); nv = np.array([-e[1], e[0]]) * D["side"]; u0, u1 = R["w"][b["w"][0]], R["w"][b["w"][1]]; v0, v1 = b["v"], b["v"] + b["d"]
     if roof: u0 += D["lean"] * R["r"]; u1 += D["lean"] * R["r"]; v0 -= D["side"] * b["r"] + b["o"]; v1 -= D["side"] * b["r"]
     return [o + e * u + nv * v for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]
 if __name__ == "__main__":
     for sd, p in (("N", "shop_mapper/buildings.json"), ("S", "shop_mapper/south/buildings.json")):
-        D = side(sd); O = json.load(open(f"data/v1/buildings_{'north' if sd == 'N' else 'south'}.json"))   # the first drafts, so the page can tell what he changed by hand before this version
-        D["o1"] = dict(runs=[dict(id=q["id"], o=q["o"], e=q["e"], w=q["w"]) for q in O["runs"]], b=[{c: q[c] for c in ("id", "k", "w", "v", "d", "t", "lv", "lo")} for q in O["b"]])
+        D = side(sd); D["old"] = {}; nm = "north" if sd == "N" else "south"           # the earlier drafts, so the page can tell what he changed by hand before this version
+        for v, f in (("1", ""), ("2", "_v2")): O = json.load(open(f"data/v1/buildings_{nm}{f}.json")); D["old"][v] = dict(runs=[dict(id=q["id"], o=q["o"], e=q["e"], w=q["w"]) for q in O["runs"]], b=[{c: q[c] for c in ("id", "k", "w", "v", "d", "t", "lv", "lo") if c in q} for q in O["b"]])
         if sd == "N": D["line"] = [[s, *(round(float(q), 7) for q in (at(s, 0)[1] / KY, at(s, 0)[0] / KX))] for s in range(0, 1651, 10)]   # the eastbound line, metres along the road -> lat, lon
         json.dump(D, open(p, "w"), ensure_ascii=False, separators=(",", ":")); W = [D["runs"][b["k"]]["w"][b["w"][1]] - D["runs"][b["k"]]["w"][b["w"][0]] for b in D["b"]]; print(sd, len(D["b"]), "widths", round(min(W), 1), round(max(W), 1), [b["n"] for b, w in zip(D["b"], W) if w < 5 or w > 25])
