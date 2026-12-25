@@ -6,6 +6,7 @@
 <title>Slemani Shop Mapper</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="mapbox.js"></script>
 <style>
 :root{--bg:#17191e;--panel:#1f2229;--line:#363b46;--fg:#f1f2f4;--mut:#a3a9b5;--acc:#3f86f5;--ok:#1f9d55;--warn:#f0b429;--bad:#d95050}
 *{box-sizing:border-box;min-width:0}
@@ -140,21 +141,27 @@ $("bAdd").onclick = () => { if (DP) closePlay(); adding = !adding; $("bAdd").cla
 // ---------- map ----------
 const quad = (x, y, z) => { let q = ""; for (let i = z; i > 0; i--) q += ((x >> (i - 1)) & 1) + 2 * ((y >> (i - 1)) & 1); return q; };
 const map = L.map("map", { zoomControl: false, maxZoom: 22, zoomSnap: .25 }).setView([35.5706, 45.3948], 19); map.attributionControl.setPrefix(false); L.control.zoom({ position: "topright" }).addTo(map);
-const LAYERS = { Esri: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?blankTile=false", { maxZoom: 22, maxNativeZoom: 19, attribution: "Esri World Imagery" }), Bing: L.tileLayer("", { maxZoom: 22, maxNativeZoom: 19, attribution: "Bing Maps Aerial" }) };
+const LAYERS = { Mapbox: null, Bing: L.tileLayer("", { maxZoom: 22, maxNativeZoom: 19, attribution: "Bing Maps Aerial" }), Esri: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?blankTile=false", { maxZoom: 22, maxNativeZoom: 19, attribution: "Esri World Imagery" }) };
 LAYERS.Bing.getTileUrl = (c) => `https://ecn.t${(c.x + c.y) % 4}.tiles.virtualearth.net/tiles/a${quad(c.x, c.y, c.z)}.jpeg?g=1`;
 const IMAGERY = { Esri: "Esri World Imagery", Bing: "Bing Maps Aerial", Mapbox: "Mapbox Satellite" }; let curLayer = "";
-function setLayer(n) { if (!LAYERS[n]) n = "Bing"; if (curLayer) LAYERS[curLayer].remove(); curLayer = n; LAYERS[n].addTo(map); store("ssm_layer2", n); $("layer").innerHTML = ""; for (const k of Object.keys(LAYERS)) { const e = document.createElement("button"); e.className = "b" + (k === n ? " on" : ""); e.textContent = k; e.onclick = () => setLayer(k); $("layer").append(e); } }
+function setLayer(n) { if (n === "Mapbox" && !MBX.key()) return MBX.setup(() => setLayer("Mapbox")); if (!(n in LAYERS)) n = "Bing"; if (curLayer) LAYERS[curLayer].remove(); if (n === "Mapbox") LAYERS.Mapbox = MBX.layer(22, () => { toast("Mapbox isn't sending its picture just now, so this is Bing. The token may have used up its limit for the month.", 8000); setLayer("Bing"); });
+  curLayer = n; LAYERS[n].addTo(map).bringToBack(); store("ssm_layer2", n); $("layer").innerHTML = ""; for (const k of Object.keys(LAYERS)) { const e = document.createElement("button"); e.className = "b" + (k === n ? " on" : ""); e.textContent = k; e.setAttribute("aria-pressed", k === n); e.onclick = () => setLayer(k); $("layer").append(e); } if (G) { drawHouses(); drawMap(); if (pois.length) drawPois(); } }
+// Satellite pictures are taken from an angle, so a roof shows away from its walls. Outlines, pins and points are drawn on the roof of their building; what goes to OSM is the real place.
+let homes = [];   // building outlines on the ground: [ring, floors, in OSM]
+const shown = (ll) => { const h = homes.find((q) => MBX.inside(ll, q[0])); return h ? MBX.move(ll, curLayer, h[1]) : ll; };
+function drawHouses() { houses.clearLayers(); for (const [q, n, on] of homes) L.polygon(q.map((p) => MBX.move(p, curLayer, n)), { color: on ? "#37d0e6" : "#ffffff", weight: 1.5, fillOpacity: .05, dashArray: on ? null : "5 5", interactive: false }).addTo(houses); }
+async function loadDrafts() { try { const F = await (await fetch(`${G.dir || ""}buildings.json`, { cache: "no-cache" })).json(), s = SIDE ? -1 : 1, kx = 111320 * Math.cos(35.56 * Math.PI / 180); return F.b.filter((b) => !b.osm).map((b) => { const R = F.runs[b.k], [ex, ey] = R.e; return [[[0, 0], [1, 0], [1, 1], [0, 1]].map(([i, k]) => { const u = R.w[b.w[i]], v = b.v + k * b.d; return [R.o[0] + (ey * u + ex * v * s) / 110950, R.o[1] + (ex * u - ey * v * s) / kx]; }), b.lv || 2, false]; }); } catch (e) { return []; } }   // the outlines that still wait on the buildings page
 const ways = L.layerGroup().addTo(map), houses = L.layerGroup().addTo(map), pins = L.layerGroup().addTo(map), dots = L.layerGroup().addTo(map);
 $("mv").onclick = () => { moveAll = !moveAll; $("mv").classList.toggle("on", moveAll); toast(moveAll ? "Drag any pin: the whole block moves with it" : "Pins move one at a time"); };
 function drawMap(fit) {
   pins.clearLayers(); const list = inBlock();
   list.forEach((s, i) => { const d = st(s); if (s.done || d.v === "no") return;
-    const m = L.marker(d.ll, { draggable: d.v !== "up", zIndexOffset: s === sel ? 900 : 0, icon: L.divIcon({ className: "", html: `<div class="pin ${cls(s)}${s === sel ? " sel" : ""}">${i + 1}</div>`, iconSize: [0, 0] }) }).addTo(pins); let from = null;
+    const m = L.marker(shown(d.ll), { draggable: d.v !== "up", zIndexOffset: s === sel ? 900 : 0, icon: L.divIcon({ className: "", html: `<div class="pin ${cls(s)}${s === sel ? " sel" : ""}">${i + 1}</div>`, iconSize: [0, 0] }) }).addTo(pins); let from = null;
     m.on("click", () => select(s)); m.on("dragstart", () => (from = m.getLatLng()));
     m.on("dragend", () => { const q = m.getLatLng(), dy = q.lat - from.lat, dx = q.lng - from.lng; for (const o of moveAll ? list : [s]) { const e = st(o); if (o.done || e.v === "up") continue; e.ll = [+(e.ll[0] + dy).toFixed(7), +(e.ll[1] + dx).toFixed(7)]; e.moved = true; } save(); drawMap(); }); });
-  const pts = list.map((s) => st(s).ll); if (fit && pts.length) map.fitBounds(L.latLngBounds(pts).pad(.12), { animate: false, maxZoom: 20.5 });
+  const pts = list.map((s) => shown(st(s).ll)); if (fit && pts.length) map.fitBounds(L.latLngBounds(pts).pad(.12), { animate: false, maxZoom: 20.5 });
 }
-function drawPois() { dots.clearLayers(); for (const e of pois) L.circleMarker([e.lat, e.lon], { radius: 6, color: "#fff", weight: 2, fillColor: "#3f86f5", fillOpacity: 1 }).bindTooltip(esc(e.tags.name || mainOf(e.tags)), { permanent: map.getZoom() >= 20, direction: "right", offset: [6, 0], className: "lab" }).on("click", () => link(e)).addTo(dots); }
+function drawPois() { dots.clearLayers(); for (const e of pois) L.circleMarker(shown([e.lat, e.lon]), { radius: 6, color: "#fff", weight: 2, fillColor: "#3f86f5", fillOpacity: 1 }).bindTooltip(esc(e.tags.name || mainOf(e.tags)), { permanent: map.getZoom() >= 20, direction: "right", offset: [6, 0], className: "lab" }).on("click", () => link(e)).addTo(dots); }
 map.on("zoomend", () => pois.length && drawPois());
 function link(e) { if (e.way) return toast(`“${e.tags.name || mainOf(e.tags)}” is tagged on the building itself (way ${e.way}). Change it in iD, or take the shop tags off there before adding a point.`, 8000); if (!sel || sel.done || st(sel).v === "up") return toast(e.tags.name || mainOf(e.tags)); const s = sel;
   dialog(`<h2>Is “${esc(e.tags.name || mainOf(e.tags))}” the same shop as “${esc(label(s))}”?</h2><p>Then the upload updates that OSM point: it moves to pin ${inBlock().indexOf(s) + 1} and keeps its other tags. No second point is added.</p><pre>${esc(Object.entries(e.tags).map(([k, v]) => k + "=" + v).join("\n"))}</pre><p class="row"><button class="b" data-x>Different shop</button><button class="b ok" data-ok>Same shop, update it</button></p>`, () => { st(s).node = e.id; st(s).seen = true; save(); draw(true); }); }
@@ -173,8 +180,9 @@ const like = (d, t) => Math.max(0, ...[d.name, d.ku].filter(Boolean).flatMap((n)
 async function fetchPois() {
   const p = .0006, la = shops.map((s) => st(s).ll[0]), lo = shops.map((s) => st(s).ll[1]);
   const r = await fetch(`${CONFIG.API_URL}/api/0.6/map.json?bbox=${Math.min(...lo) - p},${Math.min(...la) - p},${Math.max(...lo) + p},${Math.max(...la) + p}`, { cache: "no-store" }); if (!r.ok) throw new Error("OSM answered " + r.status);
-  const E = (await r.json()).elements, N = new Map(E.filter((e) => e.type === "node").map((e) => [e.id, e])), box = (w) => w.nodes.map((n) => N.get(n)).filter(Boolean); houses.clearLayers();
-  for (const w of E) if (w.type === "way" && w.tags && w.tags.building) L.polygon(box(w).map((n) => [n.lat, n.lon]), { color: "#37d0e6", weight: 1.5, fillOpacity: .05, interactive: false }).addTo(houses);
+  const E = (await r.json()).elements, N = new Map(E.filter((e) => e.type === "node").map((e) => [e.id, e])), box = (w) => w.nodes.map((n) => N.get(n)).filter(Boolean), live = [];
+  for (const w of E) if (w.type === "way" && w.tags && w.tags.building) live.push([box(w).map((n) => [n.lat, n.lon]), +w.tags["building:levels"] || 2, true]);
+  const mid = (q) => [q.slice(0, 4).reduce((a, p) => a + p[0], 0) / 4, q.slice(0, 4).reduce((a, p) => a + p[1], 0) / 4]; homes = [...live, ...(await loadDrafts()).filter((h) => !live.some((o) => MBX.inside(mid(h[0]), o[0])))]; drawHouses(); drawMap();
   const onWay = E.filter((e) => e.type === "way" && e.tags && e.tags.building && mainOf(e.tags)).map((w) => { const b = box(w); return { id: "w" + w.id, way: w.id, tags: w.tags, lat: b.reduce((s, n) => s + n.lat, 0) / b.length, lon: b.reduce((s, n) => s + n.lon, 0) / b.length }; });   // shops tagged on a building outline
   return [...E.filter((e) => e.type === "node" && e.tags && mainOf(e.tags)), ...onWay];
 }
@@ -362,7 +370,7 @@ $("bFix").onclick = async () => { await who().catch(() => {}); if (!token) retur
 const SIDE = load("ssm_side", "") === "south" ? "south" : "";   // each side of the road has its own picture, list and saved ticks
 $("sideSel").value = SIDE; $("sideSel").onchange = (e) => { if (uploading) { e.target.value = SIDE; return toast("Wait for the upload to finish"); } store("ssm_side", e.target.value); location.reload(); };
 (async () => {
-  setLayer(LAYERS[load("ssm_layer2", "Bing")] ? load("ssm_layer2", "Bing") : "Bing"); finishLogin().catch(() => toast("OSM login failed. Try again.", 5000)).then(who).catch(() => {});
+  setLayer(MBX.key() && load("ssm_layer2", "Mapbox") === "Mapbox" ? "Mapbox" : load("ssm_layer2", "Bing") === "Esri" ? "Esri" : "Bing"); finishLogin().catch(() => toast("OSM login failed. Try again.", 5000)).then(who).catch(() => {});
   try { G = await (await fetch((SIDE ? SIDE + "/" : "") + "data.json", { cache: "no-cache" })).json(); } catch (e) { return toast("Couldn't load the shop list. Reload the page.", 9000); }
   KEY = "ssm2_" + G.key; D = load(KEY, {}); types = G.types; const own = load(KEY + "_own", []);
   for (const s of own) if (s.v !== G.v) { let k = 0, d = 1e9; G.geo.forEach((g, i) => { const e = (g[0] - s.ll[0]) ** 2 + ((g[1] - s.ll[1]) * .81) ** 2; if (e < d) { d = e; k = i; } }); s.x = k * 100; s.y = Math.min(G.h - 40, Math.round(s.y * (s.v ? 1 : 1.4))); s.v = G.v; }   // the street picture was remade: find their place on it again
