@@ -234,7 +234,7 @@ READ = {
  "W45": ("ڤیلۆرا", dict(ck=0, new=1, name="Veloura Beauty Salon", n="Its sign was here in October 2026, where Aurora was.")),
  # doubts that the newer photos settle
  "G0523": ("", dict(ck=0, x=49721, y=536, n="Its sign was here in August 2026, where Alav Travel was.")),
- "G0352": ("", dict(ck=0, n="Small sign over a side door in July 2026. The floor isn't known, so it's left out.")),
+ "W11": ("", dict(img="2300870677095384")), "G0352": ("", dict(img="2300870677095384", ck=0, n="Small sign over a side door in July 2026. The floor isn't known, so it's left out.")),
  "G0824": ("", dict(tags=O, n="The small line on the sign says general trade and farming supplies, so I changed it from real estate to a company office. Is that right?")),
  "G1198": ("", dict(n="Agri Grill's sign was here in October 2026, on what was Diyarbakir. The name in OSM is still Diyarbakir's. The new Kurdish sign starts with ڕێستۆرانتی and the rest is outside the photo: type it so the old name is replaced.")),
  "G1234": ("", dict(n="Its sign was up in July 2026, but by October the front was rebuilt in black without it. Leave it out unless you know it's still there.")),
@@ -253,7 +253,7 @@ S.append(("W95", "Captain Group", {"shop": "nutrition_supplements"}, "0", 37745,
 def _read():
     for k, name, tags, lv, x, y, o in S:
         if k in GONE: continue
-        ku, c = READ.get(k, ("", {})); c = dict(c); yield k, c.pop("name", name), c.pop("tags", tags), c.pop("lv", lv), c.pop("x", x), c.pop("y", y), {**o, **c, **({"kn": ku} if ku else {})}
+        ku, c = READ.get(k, ("", {})); c = dict(c); yield k, c.pop("name", name), c.pop("tags", tags), c.pop("lv", lv), c.pop("x", x), c.pop("y", y), {**o, **c, **({"kn": ku, "n": {**o, **c}.get("n", "").replace(K, "I read this name from the sign. Check the spelling.")} if ku else {})}
 assert not set(READ) - {q[0] for q in S}, set(READ) - {q[0] for q in S}
 S = list(_read())
 

@@ -126,7 +126,7 @@ for k, _, _, lv, x, _, o in sorted(W.S, key=lambda q: (float(q[3] or 0), q[4])):
 for k, name, tags, level, x, y, o in W.S:
     if k in getattr(W, "DONE", {}): o = dict(o, done=W.DONE[k])
     fr = min(m["own"], key=lambda q: max(q[0] - x, x - q[1], 0))[2]; dash = dash_of(k, x, o); cand = [dash, fr] if (o.get("new") or o.get("dash") or o.get("pic")) and dash else [fr, dash]
-    shops.append({"id": k, "name": name, "tags": tags, "level": level, "x": x, "y": y, "a": round(page(along(x)), 1), "ll": at(along(x) + o.get("al", 0), o.get("of", OFF) + SG * 1.4 * back.get(k, (0, 0))[1]), "photos": [{"id": c} for c in cand if c in hosted][:1], "mk": marks(x, y),
+    shops.append({"id": k, "name": name, "tags": tags, "level": level, "x": x, "y": y, "a": round(page(along(x)), 1), "ll": at(along(x) + o.get("al", 0), o.get("of", OFF) + SG * 1.4 * back.get(k, (0, 0))[1]), "photos": [{"id": o["img"]}] if o.get("img") else [{"id": c} for c in cand if c in hosted][:1], "mk": marks(x, y),
                   "ck": o.get("ck", 0), "new": o.get("new", 0), "ku": o.get("ku", 0), "phone": o.get("ph", ""), "node": o.get("node") or o.get("done"), "done": 1 if o.get("done") else 0, "note": o.get("n", ""), **({"drop": o["dr"]} if o.get("dr") else {}), **({"two": 1} if o.get("two") else {}), **({"kn": o["kn"]} if o.get("kn") else {}), **({"kl": o["kl"]} if o.get("kl") else {}), **({"more": o["more"]} if o.get("more") else {})})
 edges = [0] + [c[0] for c in cuts] + [TW]; blocks = []
 for i, (a, b) in enumerate(zip(edges, edges[1:])):
