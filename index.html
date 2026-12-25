@@ -86,7 +86,7 @@ const readToken = () => (token = load(CONFIG.TOKEN_KEY, null)); readToken();
 
 // ---------- a shop's current state: the list's values plus Rawaz's changes ----------
 // v: "" = not decided, "q" = queued for upload, "no" = left out, "up" = uploaded
-const st = (s) => D[s.id] || (D[s.id] = { v: "", name: s.name, ku: "", main: "ku", tags: { ...s.tags }, level: s.level, phone: s.phone, more: "", ll: s.ll, photo: s.photos[0] ? s.photos[0].id : "", node: s.node || null, drop: s.drop, seen: false });
+const st = (s) => D[s.id] || (D[s.id] = { v: "", name: s.name, ku: s.kn || "", kl: s.kl || "", main: "ku", tags: { ...s.tags }, level: s.level, phone: s.phone, more: "", ll: s.ll, photo: s.photos[0] ? s.photos[0].id : "", node: s.node || null, drop: s.drop, seen: false });
 function fromOsm(s) { const id = s.done || (D[s.id] || {}).node, e = pois.find((x) => x.id === +(s.done ? s.node || s.done : id)); if (!e) return null; const g = e.tags, ar = ARABIC.test(g.name || ""), f = types.filter((x) => Object.entries(x.t).every(([k, v]) => g[k] === v)).sort((a, b) => Object.keys(b.t).length - Object.keys(a.t).length)[0], m = MAIN.find((k) => g[k]);
   return { ...st(s), v: D[s.id] ? D[s.id].v : "", name: g["name:en"] || (ar ? "" : g.name || ""), ku: ar ? g.name : g["name:ckb"] || "", main: ar ? "ku" : "en", tags: f ? { ...f.t } : m ? { [m]: g[m] } : {}, level: g.level || "", phone: g.phone || "", more: "", ll: [e.lat, e.lon], photo: g.mapillary || st(s).photo, node: e.id, seen: true }; }
 const needs = (s) => { const d = st(s); return !d.seen && s.ck ? "look" : !mainOf(d.tags) ? "type" : s.ku && !d.name.trim() && !d.ku.trim() ? "name" : ""; };
@@ -99,7 +99,7 @@ const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringi
 function parse(txt) { const o = {}, bad = []; for (const l of txt.split("\n").map((x) => x.trim()).filter(Boolean)) { const i = l.indexOf("="); if (i < 1 || !l.slice(i + 1).trim()) bad.push(l); else o[l.slice(0, i).trim()] = l.slice(i + 1).trim(); } return { o, bad }; }
 function tagsOf(d) {
   const t = {}, ku = d.ku.trim(), en = d.name.trim();
-  const lang = (s) => (/[\u06c6\u06ce\u06b5\u0695\u06d5\u06a4]/.test(s) ? "name:ckb" : /[\u0629\u0643\u064a\u0649]/.test(s) ? "name:ar" : "name:ckb");   // Kurdish-only letters first, then Arabic-only ones
+  const lang = (s) => d.kl && s === ku ? "name:" + d.kl : (/[\u06c6\u06ce\u06b5\u0695\u06d5\u06a4]/.test(s) ? "name:ckb" : /[\u0629\u0643\u064a\u0649]/.test(s) ? "name:ar" : "name:ckb");   // Kurdish-only letters first, then Arabic-only ones
   if (ku) { t.name = d.main === "en" && en ? en : ku; t[lang(ku)] = ku; if (en) t["name:en"] = en; } else if (en) { t.name = en; if (ARABIC.test(en)) t[lang(en)] = en; }
   Object.assign(t, d.tags); if (d.level !== "") t.level = d.level; if (d.phone.trim()) t.phone = d.phone.trim();
   if (d.photo) t.mapillary = d.photo; return Object.assign(t, parse(d.more).o);
@@ -194,8 +194,10 @@ function drawList() {
   inBlock().forEach((s, i) => { const d = st(s), c = cls(s), li = document.createElement("li"); li.className = `${c}${s === sel ? " sel" : ""}`;
     const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = s.done || d.v === "q" || d.v === "up"; cb.disabled = !!s.done || d.v === "up"; cb.setAttribute("aria-label", "Upload " + label(s));
     cb.onchange = () => { const w = needs(s); if (cb.checked && (w === "type" || w === "name")) { cb.checked = false; return edit(s); } d.v = cb.checked ? "q" : ""; if (cb.checked) d.seen = true; save(); draw(true); };
-    const b = document.createElement("button"), t = document.createElement("small"); b.append(s.done ? label(s) : `${i + 1}. ${label(s)}`); t.textContent = s.done ? "Already in OSM" : d.v === "up" ? "Uploaded" : d.v === "no" ? "Left out" : (needs(s) ? WHY[needs(s)] + ". " : "") + typeName(d.tags) + (s.new ? ". Opened after this picture" : "") + (d.node ? ". Updates the OSM point" : "") + (d.why ? ". " + d.why : ""); b.append(t); b.onclick = () => edit(s);
+    const b = document.createElement("button"), t = document.createElement("small"); b.append(s.done ? label(s) : `${i + 1}. ${label(s)}`); if (!s.done && d.v !== "up" && d.name && d.ku) { const k = document.createElement("bdi"); k.lang = "ckb"; k.textContent = d.ku; b.append(" · ", k); } t.textContent = s.done ? "Already in OSM" : d.v === "up" ? "Uploaded" : d.v === "no" ? "Left out" : (needs(s) ? WHY[needs(s)] + ". " : "") + typeName(d.tags) + (s.new ? ". Opened after this picture" : "") + (d.node ? ". Updates the OSM point" : "") + (d.why ? ". " + d.why : ""); b.append(t); b.onclick = () => edit(s);
     const e = document.createElement("em"); e.textContent = s.done || d.level === "" ? "" : "floor " + d.level; li.append(cb, b, e); L_.append(li); });
+  const good = shops.filter((s) => !s.done && !st(s).v && !needs(s)), here = good.filter((s) => inBlock().includes(s)).length;
+  if (good.length > here) { const li = document.createElement("li"), b = document.createElement("button"); b.id = "bAll"; b.className = "b"; li.style.cssText = "display:block;padding:10px;border:0"; b.style.cssText = "width:100%;text-align:center;background:var(--ok);color:#fff;border:0;padding:12px"; b.textContent = `Tick all ${good.length} ready shops on this side`; b.onclick = () => { good.forEach((s) => (st(s).v = "q")); save(); draw(true); const k = shops.filter((s) => !s.done && !st(s).v).length; toast(`${good.length} ticked for upload` + (k ? `, ${k} still to look at` : "")); }; li.append(b); L_.append(li); }
   L_.scrollTop = top;
 }
 function count() {
@@ -293,7 +295,7 @@ function edit(s) {
   $("ed").onclose = () => { stopClip(); if (vm) { vm.remove(); vm = null; ov = null; } };
   $("fName").value = c.name; $("fKu").value = c.ku; $("fMain").value = c.main; $("fPhone").value = c.phone; $("fMore").value = c.more; $("fType").value = ti >= 0 ? ti : has ? "x" : ""; $("fOther").value = ti < 0 && has ? Object.entries(c.tags).map(([k, v]) => k + "=" + v).join("; ") : "";
   const oth = () => ($("oRow").style.display = $("fType").value === "x" ? "" : "none"); oth(); lv(); pre();
-  $("fName").oninput = (e) => { c.name = e.target.value; pre(); }; $("fKu").oninput = (e) => { c.ku = e.target.value; pre(); }; $("fMain").onchange = (e) => { c.main = e.target.value; pre(); }; $("fPhone").oninput = (e) => { c.phone = e.target.value; c.phoned = true; pre(); }; $("fMore").oninput = (e) => { c.more = e.target.value; pre(); };
+  $("fName").oninput = (e) => { c.name = e.target.value; pre(); }; $("fKu").oninput = (e) => { c.ku = e.target.value; c.kl = ""; c.kued = true; pre(); }; $("fMain").onchange = (e) => { c.main = e.target.value; pre(); }; $("fPhone").oninput = (e) => { c.phone = e.target.value; c.phoned = true; pre(); }; $("fMore").oninput = (e) => { c.more = e.target.value; pre(); };
   $("fType").onchange = (e) => { const v = e.target.value; c.typed = true; c.tags = v === "" || v === "x" ? {} : { ...types[v].t }; oth(); pre(); }; $("fOther").oninput = (e) => { c.typed = true; c.tags = parse(e.target.value.replace(/;/g, "\n")).o; pre(); };
   $("eX").onclick = () => $("ed").close(); $("eOk").disabled = up; $("eNo").disabled = !!inOsm;
   $("eNo").onclick = () => { d.v = d.v === "no" ? "" : "no"; save(); $("ed").close(); draw(true); };
@@ -374,7 +376,7 @@ $("sideSel").value = SIDE; $("sideSel").onchange = (e) => { if (uploading) { e.t
   try { G = await (await fetch((SIDE ? SIDE + "/" : "") + "data.json", { cache: "no-cache" })).json(); } catch (e) { return toast("Couldn't load the shop list. Reload the page.", 9000); }
   KEY = "ssm2_" + G.key; D = load(KEY, {}); types = G.types; const own = load(KEY + "_own", []);
   for (const s of own) if (s.v !== G.v) { let k = 0, d = 1e9; G.geo.forEach((g, i) => { const e = (g[0] - s.ll[0]) ** 2 + ((g[1] - s.ll[1]) * .81) ** 2; if (e < d) { d = e; k = i; } }); s.x = k * 100; s.y = Math.min(G.h - 40, Math.round(s.y * (s.v ? 1 : 1.4))); s.v = G.v; }   // the street picture was remade: find their place on it again
-  for (const s of G.shops) { const d = D[s.id]; if (!d) continue; if (s.done ? d.v !== "q" : !d.v && !d.seen && !d.moved && !d.why) delete D[s.id]; else if (!s.done && !d.moved && (d.v === "" || d.v === "q")) d.ll = s.ll; }
+  for (const s of G.shops) { const d = D[s.id]; if (!d) continue; if (s.done ? d.v !== "q" : !d.v && !d.seen && !d.moved && !d.why) delete D[s.id]; else if (!s.done && (d.v === "" || d.v === "q")) { if (!d.moved) d.ll = s.ll; if (s.kn && !d.ku && !d.kued) { d.ku = s.kn; d.kl = s.kl || ""; if (!d.typed) d.tags = { ...s.tags }; if (!d.name) d.name = s.name; if (!d.phone && !d.phoned) d.phone = s.phone; } } }
   shops = [...G.shops, ...own].sort((a, b) => a.x - b.x);
   for (const w of G.ways) L.polyline(w.p, { color: "#ffe14d", weight: 2, opacity: .8, dashArray: "6 5", interactive: false }).addTo(ways);
   fixBtn(); $("blk").innerHTML = G.blocks.map((b, i) => `<option value="${i}"></option>`).join(""); const openIn = (b) => shops.some((s) => !s.done && !st(s).v && s.x >= b.a && s.x < b.b), last = load(KEY + "_blk", 0), nextOpen = G.blocks.findIndex(openIn);   // start where there is still something to do
