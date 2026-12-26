@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="mapbox.js?v=3"></script>
+<script src="osmshop.js?v=1"></script>
 <style>
 :root{--bg:#17191e;--panel:#1f2229;--line:#363b46;--fg:#f1f2f4;--mut:#a3a9b5;--acc:#3f86f5;--ok:#1f9d55;--warn:#f0b429;--bad:#d95050}
 *{box-sizing:border-box;min-width:0}
@@ -20,14 +21,14 @@ header select{max-width:300px}.sp{flex:1}#prog{color:var(--mut);font-size:14px}
 #strip{grid-area:strip;overflow-x:auto;overflow-y:hidden;height:min(43dvh,460px);background:#0d0e11;position:relative;-webkit-overflow-scrolling:touch}
 #roll{position:relative;height:100%}#roll img{position:absolute;top:0;height:100%;user-select:none;-webkit-user-drag:none}
 .gap{position:absolute;top:0;height:60%;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-size:14px}
-.tag{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:8px;padding:3px 8px 3px 4px;background:var(--ok);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 0 0 2px #fff,0 2px 8px #000a;display:flex;gap:5px;align-items:center;max-width:190px}
+.tag{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:8px;padding:3px 8px 3px 4px;background:#2f6fd6;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 0 0 2px #fff,0 2px 8px #000a;display:flex;gap:5px;align-items:center;max-width:190px}
 .tag span{overflow:hidden;text-overflow:ellipsis}.tag i{font-style:normal;background:#0005;border-radius:6px;padding:0 6px}
-.tag.ck{background:var(--warn);color:#1b1400}.tag.done,.tag.up{background:#5a6272}.tag.no{background:#3a3f4b;color:#b9bec9;text-decoration:line-through}.tag.sel{box-shadow:0 0 0 3px #ffe14d,0 2px 10px #000}
-.lead{position:absolute;width:0;border-left:3px solid var(--ok);filter:drop-shadow(0 0 1px #fff)}.lead::before{content:"";position:absolute;left:-7px;top:-5px;width:11px;height:11px;border-radius:50%;background:inherit;background:var(--ok);border:2px solid #fff}.lead.ck,.lead.ck::before{border-left-color:var(--warn)}.lead.ck::before{background:var(--warn)}.lead.done,.lead.up,.lead.no{border-left-color:#5a6272}.lead.done::before,.lead.up::before,.lead.no::before{background:#5a6272}.road{position:absolute;top:0;height:100%;width:0;border-left:3px dashed #ffe14d}.road b{position:absolute;top:6px;left:8px;background:#ffe14d;color:#1b1400;padding:1px 8px;border-radius:6px;font-size:14px;white-space:nowrap}
+.tag.ck{background:var(--warn);color:#1b1400}.tag.done,.tag.up{background:var(--ok)}.tag.old{background:#5a6272}.tag.no{background:#3a3f4b;color:#b9bec9;text-decoration:line-through}.tag.sel{box-shadow:0 0 0 3px #ffe14d,0 2px 10px #000}
+.lead{position:absolute;width:0;border-left:3px solid #2f6fd6;filter:drop-shadow(0 0 1px #fff)}.lead::before{content:"";position:absolute;left:-7px;top:-5px;width:11px;height:11px;border-radius:50%;background:#2f6fd6;border:2px solid #fff}.lead.ck,.lead.ck::before{border-left-color:var(--warn)}.lead.ck::before{background:var(--warn)}.lead.done,.lead.up{border-left-color:var(--ok)}.lead.done::before,.lead.up::before{background:var(--ok)}.lead.no,.lead.old{border-left-color:#5a6272}.lead.no::before,.lead.old::before{background:#5a6272}.road{position:absolute;top:0;height:100%;width:0;border-left:3px dashed #ffe14d}.road b{position:absolute;top:6px;left:8px;background:#ffe14d;color:#1b1400;padding:1px 8px;border-radius:6px;font-size:14px;white-space:nowrap}
 #mapBox{grid-area:map;position:relative}#map{position:absolute;inset:0;background:#0d0e11}
 .over{position:absolute;z-index:900;display:flex;gap:6px;right:8px;bottom:28px}.over .b{background:#17191ee6;padding:7px 11px;font-size:14px}#map .leaflet-control-attribution{font-size:10px}#tl{position:absolute;left:8px;top:8px;z-index:900;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 64px)}#tl .b{background:#17191ee6}#view{display:flex}#view .b{padding:7px 11px;font-size:14px;border-radius:0}#view .b:first-child{border-radius:9px 0 0 9px}#view .b:last-child{border-radius:0 9px 9px 0;margin-left:-1px}
-.pin{width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--ok);border:2px solid #fff;color:#fff;font:700 13px/22px -apple-system,sans-serif;text-align:center;box-shadow:0 1px 5px #000}
-.pin.ck{background:var(--warn);color:#1b1400}.pin.up{background:#5a6272}.pin.sel{outline:3px solid #ffe14d}
+.pin{width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#2f6fd6;border:2px solid #fff;color:#fff;font:700 13px/22px -apple-system,sans-serif;text-align:center;box-shadow:0 1px 5px #000}
+.pin.ck{background:var(--warn);color:#1b1400}.pin.up{background:var(--ok)}.pin.sel{outline:3px solid #ffe14d}
 .lab{background:#000b;color:#fff;border:0;box-shadow:none;font-size:12px;padding:1px 5px}.lab::before{display:none}.lab.st{background:#ffe14d;color:#1b1400}
 #side{grid-area:list;display:flex;flex-direction:column;border-left:1px solid var(--line)}
 #list{flex:1;overflow:auto;margin:0;padding:0;list-style:none}
@@ -93,7 +94,7 @@ const st = (s) => D[s.id] || (D[s.id] = { v: "", name: s.name, ku: s.kn || "", k
 function fromOsm(s) { const id = s.done || (D[s.id] || {}).node, e = pois.find((x) => x.id === +(s.done ? s.node || s.done : id)); if (!e) return null; const g = e.tags, ar = ARABIC.test(g.name || ""), f = types.filter((x) => Object.entries(x.t).every(([k, v]) => g[k] === v)).sort((a, b) => Object.keys(b.t).length - Object.keys(a.t).length)[0], m = MAIN.find((k) => g[k]);
   return { ...st(s), v: D[s.id] ? D[s.id].v : "", name: g["name:en"] || (ar ? "" : g.name || ""), ku: ar ? g.name : g["name:ckb"] || "", main: ar ? "ku" : "en", tags: f ? { ...f.t } : m ? { [m]: g[m] } : {}, level: g.level || "", phone: g.phone || "", more: "", ll: [e.lat, e.lon], photo: g.mapillary || st(s).photo, cd: g.check_date || "", node: e.id, seen: true }; }
 const needs = (s) => { const d = st(s); return !d.seen && s.ck ? "look" : !mainOf(d.tags) ? "type" : s.ku && !d.name.trim() && !d.ku.trim() ? "name" : ""; };
-const cls = (s) => { const d = st(s); return gone(s) ? "no" : s.done && d.v === "q" ? "" : s.done ? "done" : d.v === "up" ? "up" : d.v === "no" ? "no" : needs(s) ? "ck" : ""; };
+const cls = (s) => { const d = st(s); return gone(s) ? "no" : s.done && d.v === "q" ? "" : s.done ? (live(s) && !OSMSHOP.done(live(s).tags) ? "old" : "done") : d.v === "up" ? "up" : d.v === "no" ? "no" : needs(s) ? "ck" : ""; };
 const inOsmId = (s) => (s.done ? s.node || (s.done !== 1 && s.done) || null : D[s.id] && D[s.id].v === "up" ? D[s.id].node : null);
 const live = (s) => { const id = inOsmId(s); return id && !(D[s.id] && D[s.id].v === "q") ? byId.get(String(id)) || null : null; };   // what OSM says now about a shop that's already there, unless he has a change waiting
 const gone = (s) => !!(readAt && inOsmId(s) && !(D[s.id] && D[s.id].v === "q") && !live(s));   // its point was deleted, or lost its shop tags
@@ -135,7 +136,7 @@ function drawStrip(keep) {
   // labels sit along the pavement with a line up to the sign, so they never cover the name being checked
   const lanes = [-1e9, -1e9, -1e9], h = box.clientHeight; inBlock().map((s, i) => [s, i]).sort((p, q) => p[0].x - q[0].x).forEach(([s, i]) => {
     const e = document.createElement("button"), n = document.createElement("i"), t = document.createElement("span"), l = document.createElement("div"), x = (s.x - b.x0) * scale;
-    e.className = `tag ${cls(s)}${s === sel ? " sel" : ""}`; n.textContent = gone(s) ? "×" : s.done ? "✓" : i + 1; t.textContent = label(s) + (s.new ? " (new)" : ""); e.append(n, t); e.style.left = x + "px"; R.append(e); const w = e.offsetWidth / 2;
+    e.className = `tag ${cls(s)}${s === sel ? " sel" : ""}`; n.textContent = gone(s) ? "×" : s.done ? (cls(s) === "old" ? "•" : "✓") : i + 1; t.textContent = label(s) + (s.new ? " (new)" : ""); e.append(n, t); e.style.left = x + "px"; R.append(e); const w = e.offsetWidth / 2;
     let k = lanes.findIndex((end) => x - w > end + 6); if (k < 0) k = lanes.indexOf(Math.min(...lanes)); lanes[k] = Math.max(lanes[k], x + w); const y = h - 20 - k * 30; e.style.top = y + "px";
     const top = Math.min(s.y * scale + 20, y - 16); l.className = `lead ${cls(s)}`; l.style.cssText = `left:${x}px;top:${top}px;height:${y - top}px`; R.insertBefore(l, e);
     e.onclick = (ev) => { if (adding) return; ev.stopPropagation(); edit(s); };
@@ -172,10 +173,14 @@ function drawMap(fit) {
     m.on("dragend", () => { const q = m.getLatLng(), dy = q.lat - from.lat, dx = q.lng - from.lng; for (const o of moveAll ? list : [s]) { const e = st(o); if (o.done || e.v === "up") continue; e.ll = [+(e.ll[0] + dy).toFixed(7), +(e.ll[1] + dx).toFixed(7)]; e.moved = true; } save(); drawMap(); }); });
   const pts = list.map((s) => shown(st(s).ll)); if (fit && pts.length) map.fitBounds(L.latLngBounds(pts).pad(.12), { animate: false, maxZoom: 20.5 });
 }
-function drawPois() { dots.clearLayers(); for (const e of pois) L.circleMarker(shown([e.lat, e.lon]), { radius: 6, color: "#fff", weight: 2, fillColor: "#3f86f5", fillOpacity: 1 }).bindTooltip(esc(e.tags.name || mainOf(e.tags)), { permanent: map.getZoom() >= 20, direction: "right", offset: [6, 0], className: "lab" }).on("click", () => link(e)).addTo(dots); }
+function drawPois() { dots.clearLayers(); for (const e of pois) L.circleMarker(shown([e.lat, e.lon]), OSMSHOP.dot(e.tags, 6)).bindTooltip(esc(e.tags.name || mainOf(e.tags)), { permanent: map.getZoom() >= 20, direction: "right", offset: [6, 0], className: "lab" }).on("click", () => link(e)).addTo(dots); }
 map.on("zoomend", () => pois.length && drawPois());
-function link(e) { if (e.way) return toast(`“${e.tags.name || mainOf(e.tags)}” is tagged on the building itself (way ${e.way}). Change it in iD, or take the shop tags off there before adding a point.`, 8000); const mine = shops.find((q) => String(inOsmId(q)) === String(e.id)); if (!sel || sel.done || st(sel).v === "up") return mine ? (G.blocks[bi] && inBlock().includes(mine) ? select(mine) : go(G.blocks.findIndex((b) => mine.x >= b.a && mine.x < b.b)), mine !== sel && inBlock().includes(mine) && select(mine)) : toast(e.tags.name || mainOf(e.tags)); const s = sel;
-  dialog(`<h2>Is “${esc(e.tags.name || mainOf(e.tags))}” the same shop as “${esc(label(s))}”?</h2><p>Then the upload updates that OSM point: it moves to pin ${inBlock().indexOf(s) + 1} and keeps its other tags. No second point is added.</p><pre>${esc(Object.entries(e.tags).map(([k, v]) => k + "=" + v).join("\n"))}</pre><p class="row"><button class="b" data-x>Different shop</button><button class="b ok" data-ok>Same shop, update it</button></p>`, () => { st(s).node = e.id; st(s).seen = true; save(); draw(true); }); }
+function link(e) { // a dot was tapped: show what OSM really has there
+  const mine = shops.find((q) => String(inOsmId(q)) === String(e.id)), s = sel && !sel.done && st(sel).v !== "up" ? sel : null, extra = [];
+  if (!s && mine) { if (!inBlock().includes(mine)) go(G.blocks.findIndex((b) => mine.x >= b.a && mine.x < b.b)); if (inBlock().includes(mine)) select(mine); }
+  if (s && !e.way) extra.push([`It's the same shop as “${label(s)}”: update this point`, () => { st(s).node = e.id; st(s).seen = true; save(); draw(true); toast(`The upload will update “${OSMSHOP.name(e.tags)}” instead of adding a second point`, 5000); }]);
+  if (mine && !e.way) extra.push(["Change it here", () => edit(mine)]);
+  OSMSHOP.open(e, $("dlg"), extra); }
 const dist = (e, ll) => map.distance([e.lat, e.lon], ll);
 
 // ---------- names already in OSM ----------
@@ -224,7 +229,7 @@ function drawList() {
   const good = shops.filter((s) => !s.done && !st(s).v && !needs(s)), here = good.filter((s) => inBlock().includes(s)).length;
   if (good.length > here) { const li = document.createElement("li"), b = document.createElement("button"); b.id = "bAll"; b.className = "b"; li.style.cssText = "display:block;padding:10px;border:0"; b.style.cssText = "width:100%;text-align:center;background:var(--ok);color:#fff;border:0;padding:12px"; b.textContent = `Tick all ${good.length} ready shops on this side`; b.onclick = () => { good.forEach((s) => (st(s).v = "q")); save(); draw(true); const k = shops.filter((s) => !s.done && !st(s).v).length; toast(`${good.length} ticked for upload` + (k ? `, ${k} still to look at` : "")); }; li.append(b); L_.append(li); }
   const cb = G.blocks[bi], shutHere = (G.closed || []).filter((c) => c[1] >= cb.a && c[1] < cb.b); if (shutHere.length) { const li = document.createElement("li"), t = document.createElement("small"); li.id = "shut"; li.style.cssText = "display:block;padding:10px;border:0"; t.append("In the street picture, but closed since: "); shutHere.forEach((c, i) => { const b = document.createElement("bdi"); b.textContent = c[0]; t.append(i ? "; " : "", b, ` (${c[2]})`); }); li.append(t); L_.append(li); }
-  if (readAt) { const li = document.createElement("li"), t = document.createElement("small"), b = document.createElement("button"); li.style.cssText = "display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px;border:0"; t.textContent = `OSM read at ${new Date(readAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`; b.id = "bRead"; b.className = "b"; b.style.cssText = "width:auto;flex:none"; b.textContent = "Read OSM again"; b.onclick = async () => { b.disabled = true; try { await refresh(); toast("This is what OSM has now"); } catch (e) { toast("Couldn't read OSM. Try again.", 5000); b.disabled = false; } }; t.textContent += ". On the map, blue outlines are in OSM and white dashed ones still wait. "; li.append(t, b); L_.append(li); }
+  if (readAt) { const li = document.createElement("li"), t = document.createElement("small"), b = document.createElement("button"); li.style.cssText = "display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px;border:0"; t.textContent = `OSM read at ${new Date(readAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`; b.id = "bRead"; b.className = "b"; b.style.cssText = "width:auto;flex:none"; b.textContent = "Read OSM again"; b.onclick = async () => { b.disabled = true; try { await refresh(); toast("This is what OSM has now"); } catch (e) { toast("Couldn't read OSM. Try again.", 5000); b.disabled = false; } }; t.textContent += ". On the map, green dots are completed shops and grey dots are older OSM points not checked yet. Tap one to see its OSM data. Blue outlines are buildings in OSM, white dashed ones still wait. "; li.append(t, b); L_.append(li); }
   L_.scrollTop = top;
 }
 function count() {
@@ -363,7 +368,7 @@ async function check(list) { // read OSM again right before uploading; hold back
   for (const s of list) { const d = st(s), hold = (w) => { d.v = ""; d.why = w; };
     if (d.node) { const e = ids.get(d.node); if (!e || e.visible === false) { d.node = null; hold("Its OSM point was deleted. Tick it again to add a new one."); }
       else { const m = away([e.lat, e.lon], d.ll), stay = !d.moved && m < 8; if (!stay && line.has(d.node)) { hold(TIED); continue; } if (stay) d.ll = [e.lat, e.lon]; ok.push({ s, d, was: e, by: stay ? 0 : m }); } continue; }   // someone put that point there: it only moves if it was dragged, or is clearly in the wrong place
-    const hit = pois.find((e) => dist(e, d.ll) < 60 && like(d, e.tags) >= .72); if (hit && !d.distinct && !s.two) { d.distinct = true; hold(`OSM already has “${hit.tags.name}” ${Math.round(dist(hit, d.ll))} m away. ${hit.way ? `It's tagged on the building itself (way ${hit.way}). Leave this one out, or take the shop tags off the building in iD first` : "Tap its blue dot to update it"}, or tick again if it's a different shop.`); continue; }
+    const hit = pois.find((e) => dist(e, d.ll) < 60 && like(d, e.tags) >= .72); if (hit && !d.distinct && !s.two) { d.distinct = true; hold(`OSM already has “${hit.tags.name}” ${Math.round(dist(hit, d.ll))} m away. ${hit.way ? `It's tagged on the building itself (way ${hit.way}). Leave this one out, or take the shop tags off the building in iD first` : "Tap its dot on the map to update it"}, or tick again if it's a different shop.`); continue; }
     ok.push({ s, d }); }
   save(); return ok;
 }
