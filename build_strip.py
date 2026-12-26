@@ -157,7 +157,7 @@ for s in shops:                                            # a shop that already
     if e and "lat" in e and math.dist(xy(e["lon"], e["lat"]), xy(s["ll"][1], s["ll"][0])) < 8: s["ll"] = [e["lat"], e["lon"]]
 fixes = []
 import address39
-for f in getattr(W, "FIXES", []) + (address39.fixes("north") if sys.argv[1] == "road39_north" else []):   # the south side gets its address as it goes up
+for f in getattr(W, "FIXES", []):   # address39.fixes(side) makes the address correction for a side whose shops are in OSM already (north side: uploaded 26 Dec 2026)
     f = dict(f)
     if "near" in f: f["ll"] = push(f.pop("near"), f.pop("shift"))
     fixes.append(f)
