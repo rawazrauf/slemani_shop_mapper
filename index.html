@@ -384,7 +384,7 @@ async function send(ok, comment) { uploading = true; count(); toast("Uploadingâ€
 
 // ---------- corrections to shops that are already in OSM ----------
 const parts = (f) => f.items || [{ t: "node", id: f.node, v: f.v, ll: f.ll, shift: f.shift, set: f.set, copy: f.copy, arabic: f.arabic, gone: f.gone }];   // one correction can cover several shops and buildings
-const fixKey = (f) => f.items ? f.name + f.items.map((p) => p.id + "v" + (p.v || 0)).join() : `${f.node}v${f.v}`, fixesLeft = () => (G.fixes || []).filter((f) => !load(KEY + "_fixed", []).includes(fixKey(f)));
+const fixKey = (f) => f.items ? f.name + f.items.map((p) => p.id + "v" + (p.v || 0)).join() + (f.items[0].any ? JSON.stringify(f.items[0].set) : "") : `${f.node}v${f.v}`, fixesLeft = () => (G.fixes || []).filter((f) => !load(KEY + "_fixed", []).includes(fixKey(f)));
 function fixBtn() { const n = fixesLeft().length; $("bFix").style.display = n ? "" : "none"; $("bFix").textContent = `Corrections ${n}`; }
 $("bFix").onclick = async () => { await who().catch(() => {}); if (!token) return $("login").click(); let L = fixesLeft(); const live = new Map(), id = (p) => p.t + p.id;
   try { for (const t of ["node", "way"]) { const ids = [...new Set(L.flatMap(parts).filter((p) => p.t === t).map((p) => p.id))]; if (!ids.length) continue; const r = await fetch(`${CONFIG.API_URL}/api/0.6/${t}s.json?${t}s=${ids.join(",")}`, { cache: "no-store" }); if (!r.ok) throw new Error(r.status); for (const e of (await r.json()).elements) live.set(t + e.id, e); }
