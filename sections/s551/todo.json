@@ -1,0 +1,37 @@
+{
+ "title": "Ring Road at Smart Home",
+ "first": [
+  {
+   "way": 910900918,
+   "since": "2026-12-31T12:28:00Z",
+   "text": "Delete the old strip on the fuel station's roof (1 of 2)",
+   "more": "It crosses the new outline L2, which is the whole roof."
+  },
+  {
+   "way": 910900919,
+   "since": "2026-12-31T12:28:00Z",
+   "text": "Delete the old strip on the fuel station's roof (2 of 2)",
+   "more": "It crosses the new outline L2, which is the whole roof."
+  }
+ ],
+ "last": [
+  {
+   "node": 14071001201,
+   "since": "2026-12-31T12:28:00Z",
+   "text": "Power Petrol: a second point for the same fuel station?",
+   "more": "The sign says HALGURD OIL. Our shop L01 updates the other point, 14266486702. If Power Petrol is an old name, delete this point."
+  },
+  {
+   "way": 910900917,
+   "since": "2026-12-31T12:28:00Z",
+   "text": "The fuel station is also an area with amenity=fuel",
+   "more": "One of the two is enough: either the area gets the name and the point goes, or the area loses amenity=fuel."
+  },
+  {
+   "node": 5045056922,
+   "since": "2026-12-31T12:28:00Z",
+   "text": "Smart Home, MOF Eng: still there?",
+   "more": "It stands on the grass before Suli Design, and no photo of 15 October shows its sign. If you don't know it, delete it or leave a note."
+  }
+ ]
+}
