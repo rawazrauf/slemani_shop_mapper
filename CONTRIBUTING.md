@@ -27,6 +27,7 @@ Last updated 31 December 2026.
 | **[468](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=468)**, Ring Road at B&R Dental Center | ✅ Done | 13 buildings, 20 shops ([data and photos](https://github.com/rawazrauf/slemani_shop_mapper/releases/tag/section-468)) | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [ArinFaraj](https://github.com/ArinFaraj), with Claude | [Rawaz](https://www.openstreetmap.org/user/Rawaz) |
 | **[128](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=128)**, Ring Road at Vesta | 🛠️ Being prepared since 30 December |  | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [Goran216](https://github.com/Goran216) | not started |
 | **[551](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=551)**, Ring Road at Smart Home | 🛠️ Being prepared since 31 December |  | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [mhmd-azeez](https://github.com/mhmd-azeez) | not started |
+| **[603](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=603)**, Madam Mitterrand Street | 🛠️ Being prepared since 31 December |  | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [broosk1993](https://github.com/broosk1993) | not started |
 
 ## Rules for everyone
 - **Never copy anything from Google Maps or another map,** not even a name or a phone number. Use only the street photos, signs you've seen yourself, and what OpenStreetMap already has.
