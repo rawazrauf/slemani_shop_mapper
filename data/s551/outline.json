@@ -1,0 +1,832 @@
+{
+ "read_by": "AI (Mapbox satellite grid in iD + stitched 2026 street fronts + independent QA pass)",
+ "lean": [
+  0.5,
+  0.0
+ ],
+ "lean_note": "Default 0.5 m east per floor (same Mapbox imagery swath as adjacent section 588); buildings on this section are mostly 1-3 floors with minimal roof lean.",
+ "wrong_osm": [
+  910900918,
+  910900919
+ ],
+ "blocks": [
+  {
+   "side": "left",
+   "buildings": [
+    4
+   ],
+   "front": [
+    [
+     144,
+     40
+    ],
+    [
+     174,
+     40
+    ]
+   ],
+   "back": [
+    [
+     144,
+     62
+    ],
+    [
+     174,
+     62
+    ]
+   ],
+   "walls": [
+    144,
+    174
+   ],
+   "note": "6-storey concrete construction shell; along-road span 144-174 m verified on left_140.jpg, back depth provisional from Mapbox excavation."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    1,
+    2
+   ],
+   "front": [
+    [
+     -8,
+     38
+    ],
+    [
+     10.5,
+     38
+    ]
+   ],
+   "back": [
+    [
+     -12,
+     55
+    ],
+    [
+     6.5,
+     55
+    ]
+   ],
+   "walls": [
+    [
+     -8,
+     -12
+    ],
+    [
+     4.5,
+     0.5
+    ],
+    [
+     10.5,
+     6.5
+    ]
+   ],
+   "note": "Marshal TOOLS (4f) and attached 2f beige building west of alley."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "front": [
+    [
+     13,
+     39
+    ],
+    [
+     39.5,
+     39
+    ]
+   ],
+   "back": [
+    [
+     9,
+     56
+    ],
+    [
+     35.5,
+     56
+    ]
+   ],
+   "walls": [
+    [
+     13,
+     9
+    ],
+    [
+     19,
+     15
+    ],
+    [
+     24,
+     20
+    ],
+    [
+     30,
+     26
+    ],
+    [
+     34.5,
+     30.5
+    ],
+    [
+     39.5,
+     35.5
+    ]
+   ],
+   "note": "Row of 5 attached buildings (curved-balcony 2f, weathered 3f grid, پێشانگای زانا, FARMAN BARBER, پێشانگای کرمانج) slanted parallel to street 120-64."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    10,
+    11,
+    12
+   ],
+   "front": [
+    [
+     49,
+     45
+    ],
+    [
+     80,
+     48
+    ]
+   ],
+   "back": [
+    [
+     43,
+     62
+    ],
+    [
+     73,
+     65
+    ]
+   ],
+   "walls": [
+    [
+     49,
+     43
+    ],
+    [
+     59,
+     53
+    ],
+    [
+     70,
+     64
+    ],
+    [
+     80,
+     73
+    ]
+   ],
+   "note": "Row of 3 attached commercial buildings (grey corner, 3f باز سلێمانی, پێشانگای ڕامان) east of street 120-64; front slopes away from road toward east."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    19
+   ],
+   "front": [
+    [
+     240,
+     45
+    ],
+    [
+     257,
+     45
+    ]
+   ],
+   "back": [
+    [
+     233,
+     61
+    ],
+    [
+     249,
+     61
+    ]
+   ],
+   "walls": [
+    [
+     240,
+     233
+    ],
+    [
+     257,
+     249
+    ]
+   ],
+   "note": "Off-white clad 1f commercial building between parking alley and street 116-58."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    21
+   ],
+   "front": [
+    [
+     282,
+     36
+    ],
+    [
+     348,
+     36
+    ]
+   ],
+   "back": [
+    [
+     272,
+     56
+    ],
+    [
+     348,
+     56
+    ]
+   ],
+   "walls": [
+    [
+     282,
+     272
+    ],
+    [
+     348,
+     348
+    ]
+   ],
+   "note": "5-storey 10-bay red-brick construction building (~66 m wide; newer than Mapbox/Esri satellite, in guess)."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "front": [
+    [
+     391.5,
+     52
+    ],
+    [
+     426.5,
+     53
+    ]
+   ],
+   "back": [
+    [
+     381.5,
+     68
+    ],
+    [
+     416.5,
+     69
+    ]
+   ],
+   "walls": [
+    [
+     391.5,
+     381.5
+    ],
+    [
+     399,
+     389
+    ],
+    [
+     406,
+     396
+    ],
+    [
+     413,
+     403
+    ],
+    [
+     419.5,
+     409.5
+    ],
+    [
+     426.5,
+     416.5
+    ]
+   ],
+   "note": "Row of 5 attached 2-storey buildings behind service road 116-71 up to street 116-64 (including علی مستەفا #43 and ornate cream corner)."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    29,
+    30
+   ],
+   "front": [
+    [
+     444,
+     51
+    ],
+    [
+     482,
+     54
+    ]
+   ],
+   "back": [
+    [
+     435,
+     68
+    ],
+    [
+     473,
+     69
+    ]
+   ],
+   "walls": [
+    [
+     444,
+     435
+    ],
+    [
+     466.5,
+     457
+    ],
+    [
+     482,
+     473
+    ]
+   ],
+   "note": "3-storey تەلاری شەهلا (NextNet / BoxLighT) and attached 3-storey black-clad B-post building between streets 116-64 and 116-66."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    33,
+    34,
+    35
+   ],
+   "front": [
+    [
+     556,
+     48
+    ],
+    [
+     583.5,
+     42.5
+    ]
+   ],
+   "back": [
+    [
+     556,
+     62
+    ],
+    [
+     581,
+     59.5
+    ]
+   ],
+   "fronts": {
+    "33": 51,
+    "34": 48,
+    "35": [
+     43.5,
+     42.5
+    ]
+   },
+   "backs": {
+    "33": 64,
+    "34": 62,
+    "35": [
+     60.5,
+     59.5
+    ]
+   },
+   "walls": [
+    [
+     556,
+     554
+    ],
+    [
+     563,
+     561
+    ],
+    [
+     570,
+     567.5
+    ],
+    [
+     583.5,
+     581
+    ]
+   ],
+   "note": "Three houses east of telecom compound before street 116-76 with stepped fronts (3f tan house R35 projects ~5 m forward)."
+  }
+ ],
+ "own": [
+  {
+   "side": "left",
+   "building": 2,
+   "points": [
+    [
+     86,
+     70
+    ],
+    [
+     108,
+     84
+    ],
+    [
+     95,
+     104
+    ],
+    [
+     73,
+     90
+    ]
+   ],
+   "note": "Full ~26 m x 22 m HALGURD OIL petrol canopy; OSM ways 910900918/910900919 are outdated skinny strips cutting across its northern half (listed in wrong_osm)."
+  },
+  {
+   "side": "left",
+   "building": 7,
+   "points": [
+    [
+     233,
+     37
+    ],
+    [
+     243,
+     37
+    ],
+    [
+     243,
+     54
+    ],
+    [
+     233,
+     54
+    ]
+   ],
+   "note": "West wing of walled institutional compound (clears blue entrance gate to east)."
+  },
+  {
+   "side": "left",
+   "building": 9,
+   "points": [
+    [
+     252,
+     39
+    ],
+    [
+     285,
+     39
+    ],
+    [
+     285,
+     51
+    ],
+    [
+     252,
+     51
+    ]
+   ],
+   "note": "Main front wing of walled institutional compound."
+  },
+  {
+   "side": "left",
+   "building": 11,
+   "points": [
+    [
+     301.5,
+     39
+    ],
+    [
+     315,
+     39
+    ],
+    [
+     315,
+     52
+    ],
+    [
+     301.5,
+     52
+    ]
+   ],
+   "note": "East 1-storey annex of walled institutional compound."
+  },
+  {
+   "side": "left",
+   "building": 14,
+   "points": [
+    [
+     359,
+     40
+    ],
+    [
+     371,
+     40
+    ],
+    [
+     371,
+     48
+    ],
+    [
+     359,
+     48
+    ]
+   ],
+   "note": "Unmapped 12 m x 8 m tan building south of OSM way 893358541, west of Dabashan Water Station driveway."
+  },
+  {
+   "side": "left",
+   "building": 15,
+   "points": [
+    [
+     371,
+     38
+    ],
+    [
+     379,
+     38
+    ],
+    [
+     379,
+     41.5
+    ],
+    [
+     371,
+     41.5
+    ]
+   ],
+   "note": "Dabashan Water Station vine-covered entrance gate arch spanning the driveway."
+  },
+  {
+   "side": "left",
+   "building": 21,
+   "points": [
+    [
+     449,
+     39.5
+    ],
+    [
+     454,
+     40.5
+    ],
+    [
+     456.5,
+     54
+    ],
+    [
+     451.5,
+     54.5
+    ]
+   ],
+   "note": "1-storey beige guardhouse slanted parallel to Shar Hospital entrance street 320791146."
+  },
+  {
+   "side": "right",
+   "building": 14,
+   "points": [
+    [
+     153,
+     56
+    ],
+    [
+     158,
+     48
+    ],
+    [
+     166,
+     46
+    ],
+    [
+     176,
+     49
+    ],
+    [
+     185,
+     56
+    ],
+    [
+     190,
+     64
+    ],
+    [
+     184,
+     97
+    ],
+    [
+     148,
+     94
+    ]
+   ],
+   "note": "Standalone 2-storey curved/semicircular complex extending full depth to c~97 m."
+  },
+  {
+   "side": "right",
+   "building": 16,
+   "points": [
+    [
+     196,
+     56
+    ],
+    [
+     203,
+     47
+    ],
+    [
+     216,
+     44
+    ],
+    [
+     213,
+     65
+    ],
+    [
+     193,
+     65
+    ]
+   ],
+   "note": "2-storey light-beige curved-corner commercial building west of Suli Design."
+  },
+  {
+   "side": "right",
+   "building": 17,
+   "points": [
+    [
+     216.6,
+     44
+    ],
+    [
+     232.5,
+     44
+    ],
+    [
+     227.5,
+     54.5
+    ],
+    [
+     215.2,
+     54.5
+    ]
+   ],
+   "note": "1-storey dark-grey Suli Design front showroom (~10 m deep in front of separate 6-storey rear tower), ending cleanly west of the parking alley."
+  }
+ ],
+ "later": [
+  {
+   "side": "left",
+   "building": 12,
+   "why": "Garden City entrance gatehouse arch (s=319-348 m, c=45-51 m) spans directly over residential entrance streets 320113947 and 320113937; mapper decides bridge/covered building tagging."
+  }
+ ],
+ "guess": {
+  "left": [
+   4
+  ],
+  "right": [
+   21
+  ]
+ },
+ "street": "Malik Mahmud Ring Road",
+ "between": [
+  {
+   "side": "left",
+   "buildings": [
+    2
+   ],
+   "text": "between the western junction and the petrol exit lane"
+  },
+  {
+   "side": "left",
+   "buildings": [
+    4
+   ],
+   "text": "between the petrol exit lane and side street 1193749222"
+  },
+  {
+   "side": "left",
+   "buildings": [
+    7,
+    9,
+    11
+   ],
+   "text": "between side street 1193749222 and Garden City entrance"
+  },
+  {
+   "side": "left",
+   "buildings": [
+    14,
+    15
+   ],
+   "text": "at Dabashan Water Station entrance"
+  },
+  {
+   "side": "left",
+   "buildings": [
+    21
+   ],
+   "text": "immediately west of Shar Hospital entrance"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    1,
+    2
+   ],
+   "text": "west of the alley before side street 120-64"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "text": "between the alley and side street 120-64"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    10,
+    11,
+    12
+   ],
+   "text": "between side street 120-64 and side street 120-42"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    14
+   ],
+   "text": "between side street 120-40 and the garden"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    16,
+    17
+   ],
+   "text": "between the garden and the parking alley before side street 116-58"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    19
+   ],
+   "text": "between the parking alley and side street 116-58"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    21
+   ],
+   "text": "between side street 116-58 and side street 116-62"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "text": "between side street 116-62 and side street 116-64"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    29,
+    30
+   ],
+   "text": "between side street 116-64 and side street 116-66"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    33,
+    34,
+    35
+   ],
+   "text": "between side street 116-68 and side street 116-76"
+  }
+ ],
+ "words": {
+  "left": "north-east side",
+  "right": "south-west side",
+  "from": "north-west"
+ },
+ "remarks": {},
+ "open": [
+  "Left 2 (HALGURD OIL canopy) overlaps outdated skinny OSM ways 910900918 and 910900919 on its northern half; both are listed in wrong_osm.",
+  "Left 4 (144-174 m) and Right 21 (282-348 m) are 2026 buildings under construction that post-date Mapbox/Esri satellite imagery; depths are provisional.",
+  "Left 12 (Garden City gatehouse arch, 319-348 m) spans OSM streets 320113947 and 320113937 and is left in later for mapper decision.",
+  "Signs #52-#64 stand past 631 m on section 588 buildings already in OSM (ways 1598867372 and 1598867373); sign #9 (PAPACEDO) stands west of 0 m (way 893350351)."
+ ]
+}

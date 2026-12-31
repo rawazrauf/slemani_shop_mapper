@@ -1,0 +1,1310 @@
+[
+ {
+  "side": "left",
+  "order": 1,
+  "what": "gap",
+  "from_m": 0,
+  "to_m": 73,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_01",
+   "left_02"
+  ],
+  "sure": true,
+  "note": "Wide divided junction (OSM ways 301467527, 301467529), traffic island, grassy verge, and petrol entry lane (way 800768650). Signs #1, #2, #4-#10, #13, #14 are distant shots of PAPACEDO (way 893350351, -75 to -26 m west of 0 m); #3 is on the right side."
+ },
+ {
+  "side": "left",
+  "order": 2,
+  "what": "building",
+  "from_m": 73,
+  "to_m": 108,
+  "name": "HALGURD OIL",
+  "kind": "roof",
+  "floors": 1,
+  "floors_sure": true,
+  "colour": "#4a4d50",
+  "osm_way": null,
+  "shops": [
+   11
+  ],
+  "extra": [],
+  "photos": [
+   "left_02",
+   "left_03"
+  ],
+  "sure": true,
+  "note": "Flat dark-grey petrol station canopy (~26 m x 22 m, oriented nearly E-W) with red HALGURD OIL sign (#11; #12 duplicate) and کۆمپانیای خۆری بازیان fascia underneath; OSM ways 910900918/910900919 are outdated skinny strips cutting across its northern half."
+ },
+ {
+  "side": "left",
+  "order": 3,
+  "what": "gap",
+  "from_m": 108,
+  "to_m": 144,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_02",
+   "left_03"
+  ],
+  "sure": true,
+  "note": "Petrol station exit lane (OSM way 1233188388) and fenced construction yard west of the 6-storey concrete shell."
+ },
+ {
+  "side": "left",
+  "order": 4,
+  "what": "building",
+  "from_m": 144,
+  "to_m": 174,
+  "name": "",
+  "kind": "construction",
+  "floors": 6,
+  "floors_sure": false,
+  "colour": "#b0ada5",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_02",
+   "left_03",
+   "left_04"
+  ],
+  "sure": true,
+  "note": "Large 5-bay raw grey concrete commercial shell under construction behind ad-banner hoarding (سەرمەنە پلاست, ROVAT, GREE). Six concrete levels with open rooftop steel frame; Mapbox shows excavation pad."
+ },
+ {
+  "side": "left",
+  "order": 5,
+  "what": "gap",
+  "from_m": 174,
+  "to_m": 225,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_03",
+   "left_04",
+   "left_05"
+  ],
+  "sure": true,
+  "note": "Vacant/construction plot enclosed by rusty corrugated hoarding with Garden Avenue project totem at east corner."
+ },
+ {
+  "side": "left",
+  "order": 6,
+  "what": "gap",
+  "from_m": 225,
+  "to_m": 233,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_04",
+   "left_05"
+  ],
+  "sure": true,
+  "note": "Paved two-lane asphalt side street (OSM way 1193749222, 228 m) heading north."
+ },
+ {
+  "side": "left",
+  "order": 7,
+  "what": "building",
+  "from_m": 233,
+  "to_m": 243,
+  "name": "",
+  "kind": "yes",
+  "floors": 2,
+  "floors_sure": false,
+  "colour": "#d1c5a5",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_04",
+   "left_05"
+  ],
+  "sure": false,
+  "note": "West wing of 2-storey beige institutional compound behind perimeter wall, immediately west of the blue compound gate."
+ },
+ {
+  "side": "left",
+  "order": 8,
+  "what": "gap",
+  "from_m": 243,
+  "to_m": 252,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_04",
+   "left_05"
+  ],
+  "sure": true,
+  "note": "Blue compound gate, courtyard driveway, and trees between west wing and main building."
+ },
+ {
+  "side": "left",
+  "order": 9,
+  "what": "building",
+  "from_m": 252,
+  "to_m": 285,
+  "name": "",
+  "kind": "yes",
+  "floors": 2,
+  "floors_sure": false,
+  "colour": "#d1c5a5",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_04",
+   "left_05"
+  ],
+  "sure": false,
+  "note": "Main rectangular 2-storey beige institutional building inside the perimeter wall (plaques #15 and #16 on the wall are Kurdish quote murals, not shops)."
+ },
+ {
+  "side": "left",
+  "order": 10,
+  "what": "gap",
+  "from_m": 285,
+  "to_m": 301,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_05"
+  ],
+  "sure": true,
+  "note": "Courtyard, trees, and parking between the main institutional wing and east annex."
+ },
+ {
+  "side": "left",
+  "order": 11,
+  "what": "building",
+  "from_m": 301,
+  "to_m": 315,
+  "name": "",
+  "kind": "yes",
+  "floors": 1,
+  "floors_sure": false,
+  "colour": "#cfc3a3",
+  "osm_way": null,
+  "shops": [
+   17
+  ],
+  "extra": [],
+  "photos": [
+   "left_05",
+   "left_06"
+  ],
+  "sure": false,
+  "note": "Low 1-storey beige east annex inside the institutional compound; weathered unreadable green signboard #17 and banner بەڕێوەبەرایەتی ئاوی سلێمانی on perimeter wall."
+ },
+ {
+  "side": "left",
+  "order": 12,
+  "what": "building",
+  "from_m": 319,
+  "to_m": 348,
+  "name": "گاردن سیتی",
+  "kind": "yes",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#4d5256",
+  "osm_way": null,
+  "shops": [
+   22
+  ],
+  "extra": [],
+  "photos": [
+   "left_05",
+   "left_06"
+  ],
+  "sure": true,
+  "note": "Monumental dark-grey arched entrance gatehouse of Garden City (GARDEN CITY #18, logos #19/#20, گاردن سیتی #21/#22) spanning divided entrance streets (OSM ways 320113947 and 320113937)."
+ },
+ {
+  "side": "left",
+  "order": 13,
+  "what": "building",
+  "from_m": 348,
+  "to_m": 359,
+  "name": "",
+  "kind": "yes",
+  "floors": 1,
+  "floors_sure": false,
+  "colour": "#767572",
+  "osm_way": 893358541,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_06",
+   "left_07"
+  ],
+  "sure": false,
+  "note": "Set back behind dense roadside trees immediately left of Dabashan Water Station (OSM way 893358541, 348-368 m, c=47.5-63.9 m)."
+ },
+ {
+  "side": "left",
+  "order": 14,
+  "what": "building",
+  "from_m": 359,
+  "to_m": 371,
+  "name": "",
+  "kind": "yes",
+  "floors": 1,
+  "floors_sure": false,
+  "colour": "#d6b58d",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_06",
+   "left_07"
+  ],
+  "sure": false,
+  "note": "Unmapped 12 m x 8 m rectangular tan building standing south of OSM way 893358541 immediately west of the Dabashan Water Station entrance driveway (behind trees)."
+ },
+ {
+  "side": "left",
+  "order": 15,
+  "what": "building",
+  "from_m": 371,
+  "to_m": 379,
+  "name": "وێستگەی ئاوی دەباشان",
+  "kind": "yes",
+  "floors": 1,
+  "floors_sure": true,
+  "colour": "#d6b58d",
+  "osm_way": null,
+  "shops": [
+   23
+  ],
+  "extra": [],
+  "photos": [
+   "left_06",
+   "left_07"
+  ],
+  "sure": true,
+  "note": "Vine-covered tan concrete entrance gate arch of Dabashan Water Station (وێستگەی ئاوی دەباشان, signs #23 and #24) spanning the compound driveway."
+ },
+ {
+  "side": "left",
+  "order": 16,
+  "what": "building",
+  "from_m": 379,
+  "to_m": 390,
+  "name": "",
+  "kind": "yes",
+  "floors": 1,
+  "floors_sure": false,
+  "colour": "#ded9cc",
+  "osm_way": 893360874,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_07"
+  ],
+  "sure": false,
+  "note": "Set back inside Dabashan Water Station compound (OSM way 893360874, 374-386 m). Rear annex OSM way 893360875 (386-399 m) sits directly behind way 893360876 and is hidden from the road."
+ },
+ {
+  "side": "left",
+  "order": 17,
+  "what": "building",
+  "from_m": 390,
+  "to_m": 402,
+  "name": "",
+  "kind": "yes",
+  "floors": 2,
+  "floors_sure": false,
+  "colour": "#e3dccb",
+  "osm_way": 893360876,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_06",
+   "left_07",
+   "left_08"
+  ],
+  "sure": true,
+  "note": "Light-cream utility building of Dabashan Water Station with ochre-tan overhanging cornice (OSM way 893360876, 390-402 m)."
+ },
+ {
+  "side": "left",
+  "order": 18,
+  "what": "gap",
+  "from_m": 402,
+  "to_m": 408,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_07"
+  ],
+  "sure": true,
+  "note": "Trees and shrubs along compound edge between water-station buildings 893360876 and 893360877."
+ },
+ {
+  "side": "left",
+  "order": 19,
+  "what": "building",
+  "from_m": 408,
+  "to_m": 435,
+  "name": "",
+  "kind": "yes",
+  "floors": 1,
+  "floors_sure": false,
+  "colour": "#d5ceb8",
+  "osm_way": 893360877,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_07",
+   "left_08"
+  ],
+  "sure": false,
+  "note": "Low utility structure inside Dabashan Water Station compound (OSM way 893360877, 409-435 m), heavily screened by trees."
+ },
+ {
+  "side": "left",
+  "order": 20,
+  "what": "gap",
+  "from_m": 435,
+  "to_m": 449,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_07",
+   "left_08"
+  ],
+  "sure": true,
+  "note": "Open lawn/dirt strip behind perimeter fence between water-station building 893360877 and the Shar Hospital gatehouse."
+ },
+ {
+  "side": "left",
+  "order": 21,
+  "what": "building",
+  "from_m": 449,
+  "to_m": 456,
+  "name": "",
+  "kind": "yes",
+  "floors": 1,
+  "floors_sure": true,
+  "colour": "#d6cbb6",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_07",
+   "left_08"
+  ],
+  "sure": true,
+  "note": "Small 1-storey beige flat-roofed guardhouse slanted parallel to Shar Hospital entrance street 320791146."
+ },
+ {
+  "side": "left",
+  "order": 22,
+  "what": "gap",
+  "from_m": 456,
+  "to_m": 466,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_08"
+  ],
+  "sure": true,
+  "note": "Side street: gated asphalt entrance road into Shar Hospital compound (OSM way 320791146, 455-459 m)."
+ },
+ {
+  "side": "left",
+  "order": 23,
+  "what": "gap",
+  "from_m": 466,
+  "to_m": 552,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_08",
+   "left_09",
+   "left_10"
+  ],
+  "sure": true,
+  "note": "Grey concrete retaining wall, white metal picket fence, trees, and elevated landscaped grounds of Shar Hospital."
+ },
+ {
+  "side": "left",
+  "order": 24,
+  "what": "building",
+  "from_m": 552,
+  "to_m": 569,
+  "name": "",
+  "kind": "yes",
+  "floors": 2,
+  "floors_sure": false,
+  "colour": "#d9bfa0",
+  "osm_way": 893366577,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_09",
+   "left_10"
+  ],
+  "sure": false,
+  "note": "Peach-beige flat-roofed healthcare building set back on elevated Shar Hospital terrace (OSM way 893366577, 552-569 m, ناوەندی نەخۆشییەکانی مەمک in OSM)."
+ },
+ {
+  "side": "left",
+  "order": 25,
+  "what": "gap",
+  "from_m": 569,
+  "to_m": 631,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_10",
+   "left_11"
+  ],
+  "sure": true,
+  "note": "Tall painted concrete retaining wall and white metal fence bordering Shar Hospital grounds to the section end at 631 m."
+ },
+ {
+  "side": "right",
+  "order": 1,
+  "what": "building",
+  "from_m": -8,
+  "to_m": 4.5,
+  "name": "",
+  "kind": "commercial",
+  "floors": 4,
+  "floors_sure": false,
+  "colour": "#3c4043",
+  "osm_way": null,
+  "shops": [
+   3
+  ],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "Tall dark-grey clad corner building with bright red ground floor (EMTOP brand banner) and upper Marshal TOOLS sign (#3, mis-projected to left in signs.json)."
+ },
+ {
+  "side": "right",
+  "order": 2,
+  "what": "building",
+  "from_m": 4.5,
+  "to_m": 10.5,
+  "name": "",
+  "kind": "commercial",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#c7b6a1",
+  "osm_way": null,
+  "shops": [],
+  "extra": [
+   {
+    "name": "موون لایت",
+    "tag": "shop=hardware",
+    "floor": "0",
+    "sure": true
+   }
+  ],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "Narrow 2-storey beige commercial building attached beside Marshal TOOLS; maroon rooftop sign clearly reads موون لایت in full-res right_01 photo 1603238201534806.jpg (ladders/equipment shown)."
+ },
+ {
+  "side": "right",
+  "order": 3,
+  "what": "gap",
+  "from_m": 10.5,
+  "to_m": 13,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "Side alley opening between order 2 and the curved-balcony building."
+ },
+ {
+  "side": "right",
+  "order": 4,
+  "what": "building",
+  "from_m": 13,
+  "to_m": 19,
+  "name": "",
+  "kind": "residential",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#c6b7a0",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "2-storey beige building with distinctive curved cantilevered dark-brown balconies immediately east of the alley."
+ },
+ {
+  "side": "right",
+  "order": 5,
+  "what": "building",
+  "from_m": 19,
+  "to_m": 24,
+  "name": "",
+  "kind": "commercial",
+  "floors": 3,
+  "floors_sure": true,
+  "colour": "#9e8c7a",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "3-storey commercial front with weathered brown/white grid cladding on 1st and 2nd floors above lower maroon annex sign #25 (duplicate of #29)."
+ },
+ {
+  "side": "right",
+  "order": 6,
+  "what": "building",
+  "from_m": 24,
+  "to_m": 30,
+  "name": "",
+  "kind": "commercial",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#c5c4bc",
+  "osm_way": null,
+  "shops": [
+   29
+  ],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "2-storey light-grey composite-clad showroom (پێشانگای زانا, signs #26 and #29)."
+ },
+ {
+  "side": "right",
+  "order": 7,
+  "what": "building",
+  "from_m": 30,
+  "to_m": 34.5,
+  "name": "",
+  "kind": "commercial",
+  "floors": 2,
+  "floors_sure": false,
+  "colour": "#9a958d",
+  "osm_way": null,
+  "shops": [
+   27
+  ],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "Narrow 2-level front holding FARMAN BARBER / سەرتاشخانەی فەرمان (#27, #30) and an adjacent faded chicken-shop bay (مریشک فرۆشی, name unreadable)."
+ },
+ {
+  "side": "right",
+  "order": 8,
+  "what": "building",
+  "from_m": 34.5,
+  "to_m": 39.5,
+  "name": "",
+  "kind": "commercial",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#cfc6b4",
+  "osm_way": null,
+  "shops": [
+   28
+  ],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "2-storey cream corner building at side street 120-64 holding پێشانگای کرمانج (#28)."
+ },
+ {
+  "side": "right",
+  "order": 9,
+  "what": "gap",
+  "from_m": 39.5,
+  "to_m": 49,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "Side street 120-64 (OSM way 320118385)."
+ },
+ {
+  "side": "right",
+  "order": 10,
+  "what": "building",
+  "from_m": 49,
+  "to_m": 59,
+  "name": "",
+  "kind": "commercial",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#b8b7b0",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01",
+   "right_02"
+  ],
+  "sure": true,
+  "note": "2-storey light-grey corner building on east side of street 120-64; small turquoise ground sign unreadable."
+ },
+ {
+  "side": "right",
+  "order": 11,
+  "what": "building",
+  "from_m": 59,
+  "to_m": 70,
+  "name": "",
+  "kind": "commercial",
+  "floors": 3,
+  "floors_sure": true,
+  "colour": "#cfd2d1",
+  "osm_way": null,
+  "shops": [
+   32
+  ],
+  "extra": [],
+  "photos": [
+   "right_01",
+   "right_02"
+  ],
+  "sure": true,
+  "note": "3-storey light-grey building with rounded windows and dark-teal rooftop sign باز سلێمانی (#32)."
+ },
+ {
+  "side": "right",
+  "order": 12,
+  "what": "building",
+  "from_m": 70,
+  "to_m": 80,
+  "name": "",
+  "kind": "commercial",
+  "floors": 2,
+  "floors_sure": false,
+  "colour": "#9c8876",
+  "osm_way": null,
+  "shops": [
+   31
+  ],
+  "extra": [],
+  "photos": [
+   "right_02"
+  ],
+  "sure": true,
+  "note": "End building before wide open hillside; brown plaster ground floor and lime-green/yellow پێشانگای ڕامان signboard (#31) above."
+ },
+ {
+  "side": "right",
+  "order": 13,
+  "what": "gap",
+  "from_m": 80,
+  "to_m": 153,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_02",
+   "right_03"
+  ],
+  "sure": true,
+  "note": "Wide empty hillside plot with curved ramp street شەقامی بەمۆ 32 (way 454918020) and side streets 120-42 / 120-40."
+ },
+ {
+  "side": "right",
+  "order": 14,
+  "what": "building",
+  "from_m": 153,
+  "to_m": 190,
+  "name": "",
+  "kind": "yes",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#c5b69b",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_03",
+   "right_04"
+  ],
+  "sure": true,
+  "note": "Standalone 2-storey beige curved/semicircular stone complex extending back to c~97 m with thin mast and two angled rooftop Sprite billboards."
+ },
+ {
+  "side": "right",
+  "order": 15,
+  "what": "gap",
+  "from_m": 190,
+  "to_m": 196,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_04"
+  ],
+  "sure": true,
+  "note": "Garden / trees separating the curved complex from the next commercial block."
+ },
+ {
+  "side": "right",
+  "order": 16,
+  "what": "building",
+  "from_m": 196,
+  "to_m": 216,
+  "name": "",
+  "kind": "commercial",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#c3b39a",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_04",
+   "right_05"
+  ],
+  "sure": true,
+  "note": "2-storey light-beige curved-corner building attached to the right of Suli Design, extending back to c~65 m with unreadable black rooftop sign."
+ },
+ {
+  "side": "right",
+  "order": 17,
+  "what": "building",
+  "from_m": 216,
+  "to_m": 232.5,
+  "name": "",
+  "kind": "commercial",
+  "floors": 1,
+  "floors_sure": true,
+  "colour": "#4b5054",
+  "osm_way": null,
+  "shops": [
+   33
+  ],
+  "extra": [],
+  "photos": [
+   "right_04",
+   "right_05"
+  ],
+  "sure": true,
+  "note": "Modern dark-grey glass-fronted showroom (سولی دیزاین / Suli Design, signs #33 and #34), ~10 m deep in front of a separate 6-storey rear building."
+ },
+ {
+  "side": "right",
+  "order": 18,
+  "what": "gap",
+  "from_m": 232.5,
+  "to_m": 240,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_04",
+   "right_05"
+  ],
+  "sure": true,
+  "note": "Open parking alley / driveway with trees between Suli Design and the off-white clad building."
+ },
+ {
+  "side": "right",
+  "order": 19,
+  "what": "building",
+  "from_m": 240,
+  "to_m": 257,
+  "name": "",
+  "kind": "commercial",
+  "floors": 1,
+  "floors_sure": true,
+  "colour": "#dddad1",
+  "osm_way": null,
+  "shops": [],
+  "extra": [
+   {
+    "name": "کۆمپانیای شاری سلێمانی",
+    "tag": "office=estate_agent",
+    "floor": "0",
+    "sure": false
+   }
+  ],
+  "photos": [
+   "right_04",
+   "right_05"
+  ],
+  "sure": true,
+  "note": "Off-white composite-clad commercial building with ground storefronts and upper sign reading عقارات / کۆمپانیای شاری سلێمانی (clear in 994738073675256.jpg)."
+ },
+ {
+  "side": "right",
+  "order": 20,
+  "what": "gap",
+  "from_m": 257,
+  "to_m": 282,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_05"
+  ],
+  "sure": true,
+  "note": "Side street 116-58 (way 320018632) and open gap before the 4-storey construction site."
+ },
+ {
+  "side": "right",
+  "order": 21,
+  "what": "building",
+  "from_m": 282,
+  "to_m": 348,
+  "name": "",
+  "kind": "construction",
+  "floors": 4,
+  "floors_sure": true,
+  "colour": "#a65a46",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_05",
+   "right_06",
+   "right_07"
+  ],
+  "sure": true,
+  "note": "Large unfinished 4-storey 10-bay concrete-frame building with red hollow-brick infill walls (~66 m wide; newer than Mapbox/Esri satellite, appears wider in stitched strip due to parallax duplication)."
+ },
+ {
+  "side": "right",
+  "order": 22,
+  "what": "gap",
+  "from_m": 348,
+  "to_m": 395,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_06",
+   "right_07"
+  ],
+  "sure": true,
+  "note": "Empty plot and side streets 116-62 / 116-55; solar-heater residential house sits set back beyond c~60 m across 116-55."
+ },
+ {
+  "side": "right",
+  "order": 23,
+  "what": "building",
+  "from_m": 395,
+  "to_m": 403,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#c8bca6",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_07",
+   "right_08"
+  ],
+  "sure": true,
+  "note": "2-storey tan/beige residential house with dark maroon vertical side accent wall behind service road 116-71."
+ },
+ {
+  "side": "right",
+  "order": 24,
+  "what": "building",
+  "from_m": 403,
+  "to_m": 410.5,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#b8b0a3",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_07",
+   "right_08"
+  ],
+  "sure": true,
+  "note": "2-storey beige-grey residential house with rooftop stair room and cylindrical water tank."
+ },
+ {
+  "side": "right",
+  "order": 25,
+  "what": "building",
+  "from_m": 410.5,
+  "to_m": 418,
+  "name": "",
+  "kind": "commercial",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#c2b8a8",
+  "osm_way": null,
+  "shops": [
+   43
+  ],
+  "extra": [],
+  "photos": [
+   "right_07",
+   "right_08"
+  ],
+  "sure": true,
+  "note": "2-storey beige building carrying the triple rooftop board علی مستەفا (#43)."
+ },
+ {
+  "side": "right",
+  "order": 26,
+  "what": "building",
+  "from_m": 418,
+  "to_m": 425,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": false,
+  "colour": "#8f6255",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_08"
+  ],
+  "sure": false,
+  "note": "House/building with projecting curved reddish-brown cornice immediately left of #43; ground floor obscured by trees."
+ },
+ {
+  "side": "right",
+  "order": 27,
+  "what": "building",
+  "from_m": 425,
+  "to_m": 428.5,
+  "name": "",
+  "kind": "residential",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#d6cebe",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_08"
+  ],
+  "sure": true,
+  "note": "Ornate 2-storey cream corner building with classical columns and exterior staircase west of street 116-64."
+ },
+ {
+  "side": "right",
+  "order": 28,
+  "what": "gap",
+  "from_m": 428.5,
+  "to_m": 444,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_08"
+  ],
+  "sure": true,
+  "note": "Side street 116-64 (way 320018195)."
+ },
+ {
+  "side": "right",
+  "order": 29,
+  "what": "building",
+  "from_m": 444,
+  "to_m": 466.5,
+  "name": "تەلاری شەهلا",
+  "kind": "commercial",
+  "floors": 3,
+  "floors_sure": true,
+  "colour": "#d2c8b0",
+  "osm_way": null,
+  "shops": [
+   39,
+   42
+  ],
+  "extra": [],
+  "photos": [
+   "right_08"
+  ],
+  "sure": true,
+  "note": "3-storey cream commercial building (تەلاری شەهلا) with bright teal balcony bands east of street 116-64; holds NextNet (#35, #37-#39) and بۆکس لایت / BoxLighT (#42, #45)."
+ },
+ {
+  "side": "right",
+  "order": 30,
+  "what": "building",
+  "from_m": 466.5,
+  "to_m": 482,
+  "name": "",
+  "kind": "commercial",
+  "floors": 3,
+  "floors_sure": false,
+  "colour": "#2c2d2e",
+  "osm_way": null,
+  "shops": [
+   48
+  ],
+  "extra": [],
+  "photos": [
+   "right_08",
+   "right_09"
+  ],
+  "sure": true,
+  "note": "Black-clad commercial building with bronze diamond-lattice left wing and yellow براین پۆست / B-post rooftop signs (#36, #40, #41, #44, #46-#50). Ground floor obscured by pine trees."
+ },
+ {
+  "side": "right",
+  "order": 31,
+  "what": "gap",
+  "from_m": 482,
+  "to_m": 530,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_08",
+   "right_09"
+  ],
+  "sure": true,
+  "note": "Wooded park / green strip with retaining wall and dense pine trees; side street 116-66 ends behind trees."
+ },
+ {
+  "side": "right",
+  "order": 32,
+  "what": "gap",
+  "from_m": 530,
+  "to_m": 556,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_09",
+   "right_10"
+  ],
+  "sure": true,
+  "note": "Elevated walled telecom tower compound with lattice mast and red Asiacell billboard (#51, brand ad, not a shop); side streets 116-68 and 116-74 behind."
+ },
+ {
+  "side": "right",
+  "order": 33,
+  "what": "building",
+  "from_m": 556,
+  "to_m": 563,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": false,
+  "colour": "#b5b1a8",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_09",
+   "right_10"
+  ],
+  "sure": true,
+  "note": "2-storey grey-beige residential house set back at c~51-64 m immediately east of the telecom tower compound."
+ },
+ {
+  "side": "right",
+  "order": 34,
+  "what": "building",
+  "from_m": 563,
+  "to_m": 570,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": false,
+  "colour": "#a87662",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_10"
+  ],
+  "sure": true,
+  "note": "2-storey terracotta-cornice residential house set back at c~48-62 m between order 33 and the projecting 3-storey tan house."
+ },
+ {
+  "side": "right",
+  "order": 35,
+  "what": "building",
+  "from_m": 570,
+  "to_m": 583.5,
+  "name": "",
+  "kind": "house",
+  "floors": 3,
+  "floors_sure": false,
+  "colour": "#c7b99e",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_10",
+   "right_11"
+  ],
+  "sure": true,
+  "note": "3-storey modern tan-and-dark-brown residential house projecting ~5 m closer to service road 116-71 (c~43-60 m), ending cleanly at side street 116-76."
+ },
+ {
+  "side": "right",
+  "order": 36,
+  "what": "gap",
+  "from_m": 583.5,
+  "to_m": 631,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_10",
+   "right_11"
+  ],
+  "sure": true,
+  "note": "Side street 116-76 (588 m), landscaped park and parking along service road 116-71, and side street 116-78 (631 m) at the end of section 551. Signs #52-#64 stand past 631 m on section 588 buildings already in OSM (ways 1598867372 and 1598867373)."
+ }
+]
