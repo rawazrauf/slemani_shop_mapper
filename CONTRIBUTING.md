@@ -54,7 +54,7 @@ For photos in which the signs can be read:
 The claim map is counted again from time to time, and then your street changes colour. 360 cameras are welcome as a trial; nobody has tried one here yet.
 
 ## 2. Preparers
-Every shop street is cut into numbered sections: both sides of the street, 500 m or less.
+Every shop street is cut into numbered sections: both sides of the street, usually about 500 m, from side street to side street.
 
 1. **Claim a section** on the [claim map](https://rawazrauf.github.io/slemani_shop_mapper/claim.html). Blue ones are ready and amber ones usable; red ones need [photos](#1-street-photographers) first. The button opens a short form. One section per person at a time. If nothing has happened for two weeks, it's free again.
 2. **Wait for the comment** on your claim. Once you get a yes, the photos and signs are fetched for you, and the comment says when they're there. You need no Mapillary account and no token.
