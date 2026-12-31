@@ -22,12 +22,13 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;pad
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
 #pics img{display:block;width:100%;border-radius:10px;margin-bottom:8px}
 #pics iframe{width:100%;aspect-ratio:4/3;border:0;border-radius:10px;margin-bottom:8px;background:#0d0e11}
-#map{height:300px;border-radius:10px;background:#0d0e11;margin-top:10px}
+#map{isolation:isolate;height:300px;border-radius:10px;background:#0d0e11;margin-top:10px}
 .note{padding:7px 10px;border-left:3px solid var(--warn);background:var(--panel);margin:0 0 8px}.note.in{border-left-color:var(--ok)}
 .f{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:7px}.f>span{color:var(--mut);font-size:14px}
 input:not([type=checkbox]),textarea,.f select{font:inherit;color:inherit;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px}
 #acts{display:flex;gap:8px;margin:10px 0;position:sticky;bottom:0;background:var(--bg);padding:8px 0 max(8px,env(safe-area-inset-bottom));z-index:999}#acts .ok{flex:1}
 .mut{color:var(--mut);font-size:14px}pre{font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mut)}
+.ask .prow{margin:8px 0 0}.ask .b{flex:1 1 130px;text-align:start}.ask small{display:block;color:var(--mut);font-size:13px;font-weight:400}#phones .b{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center;gap:8px}#phones bdi{white-space:nowrap}#phones img{display:block;max-width:100%;max-height:170px;border-radius:8px;margin-top:8px}.note.done{border-left-color:var(--line)}
 .pin{width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--acc);border:2px solid #fff}
 .pin.up,.pin.q{background:var(--ok)}.pin.look{background:var(--warn)}.pin.no{background:#666}
 .pin.sel{width:26px;height:26px;margin:-13px 0 0 -13px;border:4px solid var(--sel);box-shadow:0 0 0 2px #000}
@@ -92,12 +93,19 @@ function merged(was, s) {
   if (MAIN.some((k) => t[k])) for (const k of MAIN) if (!t[k]) delete out[k];
   // never lose the only Kurdish or Arabic name a point has
   const lost = /[\u0600-\u06ff]/.test(was.name || "") && ![t.name, t["name:ckb"], t["name:ar"]].some((x) => /[\u0600-\u06ff]/.test(x || "")) ? was.name : "";
-  const alt = [...new Set([was.alt_name, t.alt_name, lost].flatMap((x) => (x || "").split(";")).map((x) => x.trim()).filter(Boolean))].join(";"), mine = D[s.id] || {}, digits = (x) => MATCH.digits(x).replace(/\D/g, "").replace(/^(00)?964/, "").replace(/^0/, "");
+  const alt = [...new Set([was.alt_name, t.alt_name, lost].flatMap((x) => (x || "").split(";")).map((x) => x.trim()).filter(Boolean))].join(";"), mine = D[s.id] || {};
   if (alt && alt.length <= 255) t.alt_name = alt; else if (was.alt_name) t.alt_name = was.alt_name;
   // as on the Jamal Erfan page: another number, or a newer date with its photo, stays unless the mapper chose ours here
-  if (was.phone && t.phone && mine.phone === undefined && digits(was.phone) !== digits(t.phone)) delete t.phone;
+  if (was.phone && t.phone && mine.phone === undefined && !holds(t.phone, was.phone)) delete t.phone;
   if (was.check_date > t.check_date) { delete t.check_date; if (was.mapillary && !mine.mapillary) delete t.mapillary; }
   return { ...out, ...t };
+}
+// another number in the older OSM point than on our list: the mapper chooses, because the sign can be newer or misread. Not asked if one side only has more numbers: then the longer list stays
+const numbers = (x) => phone(x || "").split(";").map((y) => MATCH.digits(y).replace(/\D/g, "").replace(/^(00)?964/, "").replace(/^0/, "")).filter(Boolean), holds = (a, b) => numbers(b).every((n) => numbers(a).includes(n));
+function twoPhones(s) {
+  const was = older(s), osmHas = was && was.tags.phone, ours = phone(s.phone || ""); if (!osmHas || !ours || holds(ours, osmHas) || holds(osmHas, ours)) return null;
+  const now = (D[s.id] || {}).phone, both = [...new Set([...phone(osmHas).split(";"), ...ours.split(";")])].join(";");
+  return { open: now === undefined, now, ways: [["From the photo", ours], ["In OSM now", phone(osmHas)], ["Keep both", both]] };
 }
 // a: a point or an area of OSM, b: a shop
 const away = (a, b) => (a.ring ? MATCH.toRing(b, a.ring) : MATCH.away(a, b)), osmId = (e) => (e.way ? "way/" + e.way : "node/" + e.id), called = (e) => e.tags.name || e.tags["name:en"] || e.tags["name:ckb"] || e.tags["name:ar"] || "no name";
@@ -176,23 +184,32 @@ function panel(s) {
   let h = "";
   if (up) h += `<div class="note in">In OSM ✓${e ? ` (point ${e.id})` : ""}</div>`;
   else {
-    if (d.held) h += `<div class="note">${esc(d.held)}${d.far && was ? `<br><button class="b" id="apart" style="margin-top:6px">It's another shop: add a new point</button>` : ""}</div>`;
+    const ask = asks(s), look = (path, text) => `<a class="b" href="${CONFIG.OSM_URL}/${esc(path)}" target="_blank" rel="noopener">${text}</a>`;
+    if (d.held) h += `<div class="note${ask ? " ask" : ""}">${esc(d.held)}${ask ? `<div class="prow"><button class="b" id="${d.far ? "again" : "same"}">Same shop<small>${d.far ? "update it where it is now" : "leave ours out"}</small></button><button class="b" id="${d.far ? "apart" : "other"}">Another shop<small>${d.far ? "add a new point" : "upload ours too"}</small></button>${look(d.ask, "Look in OSM ↗")}</div>` : d.part && was ? `<div class="prow">${look("edit?node=" + was.id, "Open in iD ↗")}</div>` : ""}</div>`;
     if (s.why) h += `<div class="note">${esc(s.why)}</div>`;
-    if (was) { const now = merged(was.tags, s); h += `<div class="note">Updates an older OSM point, no second one:<br>${[...new Set([...Object.keys(was.tags), ...MAIN])].filter((k) => was.tags[k] && was.tags[k] !== now[k] && !k.startsWith("addr:")).map((k) => `${esc(k)}: <bdi>${esc(was.tags[k])}</bdi> → <bdi>${esc(now[k] || "removed")}</bdi>`).join("<br>") || "only new tags are added"}</div>`; }
+    if (was) { const now = merged(was.tags, s); h += `<div class="note">Updates an older OSM point, no second one:<br>${[...new Set([...Object.keys(was.tags), ...MAIN])].filter((k) => was.tags[k] && was.tags[k] !== now[k] && !k.startsWith("addr:")).map((k) => `${esc(k)}: <bdi>${esc(was.tags[k])}</bdi> → <bdi>${esc(now[k] || "removed")}</bdi>`).join("<br>") || "only new tags are added"}${was.tags.check_date > d.check_date ? `<br>OSM's date is newer, so it stays: last seen ${esc(was.tags.check_date)}` : ""}</div>`; }
     else if (s.existing_node && !d.apart && osm.nodes.length) h += `<div class="note">The older point ${s.existing_node} is gone from OSM, so a new one is added.</div>`;
-    const near = [...osm.nodes.filter((o) => isShop(o.tags) && !S.some((q) => q.existing_node === o.id)), ...osm.areas.filter((o) => o.tags.building)].filter((o) => away(o, d) < 15).sort((a, b) => away(a, d) - away(b, d));
+    const near = [...osm.nodes.filter((o) => isShop(o.tags) && !S.some((q) => q.existing_node === o.id)), ...osm.areas.filter((o) => o.tags.building)].filter((o) => away(o, d) < 15 && !(ask && osmId(o) === d.ask)).sort((a, b) => away(a, d) - away(b, d));
     if (near.length) h += `<div class="note">Already in OSM within 15 m (check it isn't the same place):<br>${near.slice(0, 4).map((o) => `<a href="${CONFIG.OSM_URL}/${osmId(o)}" target="_blank" rel="noopener" style="color:var(--acc)"><bdi>${esc(called(o))}</bdi></a> · ${esc(MAIN.filter((k) => o.tags[k]).map((k) => k + "=" + o.tags[k]).join(" "))} · ${Math.round(away(o, d))} m`).join("<br>")}</div>`;
   }
   h += `<div class="mut" style="margin-bottom:8px">${esc(s.note)}<br>Seen ${esc(d.check_date)} · ${esc(s.side)} side</div>`;
-  $("info").innerHTML = h; if ($("apart")) $("apart").onclick = () => { set(s, { apart: 1, held: "", v: "" }); draw(); };
+  $("info").innerHTML = h;
+  for (const [id, o] of [["again", {}], ["other", {}], ["apart", { apart: 1 }], ["same", { v: "no", allow: (d.allow || []).filter((x) => x !== d.ask) }]]) if ($(id)) $(id).onclick = () => { set(s, { v: "", ...o, held: "", ask: "", far: 0 }); if (o.v) return onward(); draw(); tick(); };
   const dis = up ? "disabled" : "", ti = typeOf(d.tag), g = {}; TYPES.forEach((t, n) => (g[t.g] = g[t.g] || []).push([n, t]));
   const input = (k, more = "") => `<input data-k="${k}" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(d[k])}" ${dis} ${more}>`;
   const FIELD = { tag: () => `<label class="f"><span>Type</span><select id="fType" ${dis}><option value="">Choose a type…</option>${Object.entries(g).map(([k, v]) => `<optgroup label="${esc(k)}">${v.map(([n, t]) => `<option value="${n}">${esc(t.l)}</option>`).join("")}</optgroup>`).join("")}<option value="x">Other tag…</option></select></label><label class="f" id="oRow"><span></span>${input("tag", 'placeholder="key=value" aria-label="Other tag"')}</label>`,
     check_date: () => `<label class="f"><span>${LABEL.check_date}</span><input type="date" id="fSeen" min="2015-01-01" value="${esc(d.check_date)}" ${dis}></label>`, mapillary: () => `<label class="f"><span>${LABEL.mapillary}</span><input id="fPic" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="paste a Mapillary link or number" value="${esc(used(s))}"></label>`,
     level: () => `<div class="f"><span>Floor</span><div id="lv" role="group" aria-label="Floor"></div></div>`, more: () => `<label class="f"><span>${LABEL.more}</span><textarea data-k="more" rows="1" autocapitalize="off" spellcheck="false" placeholder="one key=value per line" ${dis}>${esc(d.more)}</textarea></label>` };
-  $("form").innerHTML = FIELDS.map((k) => (FIELD[k] ? FIELD[k]() : `<label class="f"><span>${LABEL[k]}</span>${input(k)}</label>`)).join("");
+  const two = !up && twoPhones(s);
+  $("form").innerHTML = FIELDS.map((k) => (FIELD[k] ? FIELD[k]() : `<label class="f"><span>${LABEL[k]}</span>${input(k)}</label>`) + (k === "phone" && two ? `<div class="note ask" id="phones" role="group" aria-label="Which phone number?"></div>` : "")).join("");
   const put = (o) => { set(s, { ...o, v: "" }); $("bOk").textContent = "Right: tick, next"; pre(s); count(); }, other = (on) => ($("oRow").style.display = on ? "" : "none");
-  for (const x of $("form").querySelectorAll("[data-k]")) x.oninput = () => put({ [x.dataset.k]: x.value });
+  const phones = () => { const q = twoPhones(s), P = $("phones"); if (!P || !q) return; P.classList.toggle("done", !q.open);
+    P.innerHTML = `${q.open ? "OSM has another number. Which one is on the sign?" : "OSM has another number. Your choice:"}<div id="sign"></div><div class="prow">${q.ways.map(([l, n], j) => `<button class="b${n === q.now ? " on" : ""}" data-w="${j}" aria-pressed="${n === q.now}"><small>${l}</small><bdi dir="ltr">${n.split(";").map(esc).join("<br>")}</bdi></button>`).join("")}</div>`;
+    const im = $("pics").querySelector(":scope > img"), up1 = () => scrollTo({ top: 0, behavior: "smooth" });   // the sign beside the question; without a cut-out, the way to the photo
+    const way = () => P.querySelector(".prow").append(button("See the photo ↑", up1));
+    if (im) { const c = im.cloneNode(); c.onclick = up1; c.onerror = () => { c.remove(); way(); }; $("sign").append(c); } else way();
+    P.querySelectorAll("[data-w]").forEach((b) => (b.onclick = () => { const n = q.ways[b.dataset.w][1]; $("form").querySelector("[data-k=phone]").value = n; put({ phone: n }); if (cur(s).held && !asks(s) && !cur(s).part) { set(s, { held: "" }); draw(); } else phones(); })); }; phones();
+  for (const x of $("form").querySelectorAll("[data-k]")) x.oninput = () => { put({ [x.dataset.k]: x.value }); if (x.dataset.k === "phone") phones(); };
   $("fSeen").onchange = (e) => put({ check_date: e.target.value || s.check_date });
   $("fPic").onfocus = (e) => e.target.select(); $("fPic").onchange = (e) => { const v = e.target.value.trim(), id = v ? PHOTO.id(v) : (state(s) === "up" && osmPic(s)) || s.mapillary; if (!id) { e.target.value = used(s); return toast("That isn't a link to a Mapillary photo"); } if (id !== used(s)) { link(s, id); photos(s); } draw(); };
   const T = $("fType"), O = $("oRow").querySelector("input"); T.value = ti >= 0 ? ti : d.tag ? "x" : ""; other(T.value === "x");
@@ -202,7 +219,7 @@ function panel(s) {
   $("bOk").textContent = d.v === "q" ? "Ticked ✓ next" : "Right: tick, next";
   pre(s);
 }
-const pre = (s) => ($("pre").textContent = Object.entries({ ...tagsOf(s), mapillary: used(s) }).map(([k, v]) => k + "=" + v).join("\n"));
+const pre = (s) => ($("pre").textContent = Object.entries(older(s) && state(s) !== "up" ? merged(older(s).tags, s) : { ...tagsOf(s), mapillary: used(s) }).map(([k, v]) => k + "=" + v).join("\n"));
 function count() {
   const q = S.filter((s) => state(s) === "q").length, up = S.filter((s) => state(s) === "up").length, left = S.filter((s) => ["", "look"].includes(state(s))).length;
   $("bUp").textContent = q ? `Upload ${q}` : "Upload"; $("bUp").disabled = !q || uploading; $("prog").textContent = `${left} to check${up ? `, ${up} in OSM` : ""}`;
@@ -212,7 +229,17 @@ function count() {
 function draw() { panel(S[i]); count(); drawMap(); }
 function go(n) { i = Math.max(0, Math.min(S.length - 1, n)); $("pick").value = i; store(KEY + "_at", i); photos(S[i]); draw(); map.setView([cur(S[i]).lat, cur(S[i]).lon], Math.max(map.getZoom(), 19.5), { animate: false }); scrollTo(0, 0); }
 $("prev").onclick = () => go(i - 1); $("next").onclick = () => go(i + 1); $("pick").onchange = (e) => go(+e.target.value);
-$("bOk").onclick = () => { const s = S[i]; if (!okType(cur(s).tag)) return toast(cur(s).tag.trim() ? "The other tag must look like shop=clothes" : "Choose a type first"); if (!pairs(cur(s).more).every(okTag)) return toast("More tags: one key=value per line"); set(s, { v: "q", held: "" }); const left = (q) => ["", "look"].includes(state(q)), n = S.findIndex((q, k) => k > i && left(q)), m = n < 0 ? S.findIndex(left) : n; if (m >= 0) return go(m); draw(); toast("All checked. Upload sends the ticked ones to OSM."); };
+// a shop with an open question can't be ticked: the page shows the question instead
+const asks = (s) => !!(cur(s).held && cur(s).ask);
+function onward() { const left = (q) => ["", "look"].includes(state(q)), n = S.findIndex((q, k) => k > i && left(q)), m = n < 0 ? S.findIndex(left) : n; if (m >= 0) return go(m); draw(); toast("All checked. Upload sends the ticked ones to OSM."); }
+function tick() {
+  const s = S[i], two = twoPhones(s), show = (e, m) => { e.scrollIntoView({ block: "center" }); toast(m); };
+  if (asks(s)) return show($("info").querySelector(".ask"), "First answer: is it the same shop?");
+  if (two && two.open) { draw(); return show($("phones"), "First choose the phone number"); }
+  if (!okType(cur(s).tag)) return toast(cur(s).tag.trim() ? "The other tag must look like shop=clothes" : "Choose a type first"); if (!pairs(cur(s).more).every(okTag)) return toast("More tags: one key=value per line");
+  set(s, { v: "q", held: "" }); onward();
+}
+$("bOk").onclick = tick;
 $("bNo").onclick = () => { const s = S[i]; set(s, { v: cur(s).v === "no" ? "" : "no" }); draw(); };
 
 // ---------- OSM ----------
@@ -237,22 +264,23 @@ async function login() {   // OAuth 2 with PKCE; index.html receives the answer 
 }
 $("login").onclick = () => (load(CONFIG.TOKEN_KEY, null) ? toast("You're logged in to OSM") : login());
 function dialog(h, ok) { const d = $("dlg"); d.innerHTML = h + `<div class="row"><button class="b" id="dx">${ok ? "Cancel" : "Close"}</button>${ok ? '<button class="b ok" id="dok">Upload to OSM</button>' : ""}</div>`; d.showModal(); d.scrollTop = 0; $("dx").onclick = () => d.close(); if (ok) $("dok").onclick = () => { d.close(); ok(); }; }
-// read OSM again and hold back anything that now looks mapped, or a point that is part of a line. Ticking a held shop again allows that one reason (allow), not the next
+// read OSM again and hold back anything that now looks mapped, or a point that is part of a line. The mapper's answer on the card allows that one place (allow), not the next
 const FAR = 60;   // metres: an older point further away than this was moved by somebody
 async function check(list) {
   await readOsm(); const ok = [];
   for (const s of list) {
     if (inOsm(s)) continue;
     const d = cur(s), t = tagsOf(s), was = older(s), allow = Array.isArray(d.allow) ? d.allow : [];
-    let why = "", key = "", far = 0;
+    let why = "", key = "", far = 0, part = 0;
     if (was) {
-      if ((await getJson(`node/${was.id}/ways.json`)).elements.length) why = "The older point is part of a line or outline. In iD, select it and choose Extract first.";
-      else if (away(was, d) > FAR && !allow.includes(osmId(was))) { far = 1; key = osmId(was); why = `The older point ${was.id} (“${called(was)}”) is now ${Math.round(away(was, d))} m away. If it's the same shop, tick this one again: it's updated where it is now.`; }   // an earlier drag of the pin doesn't count: it was before the move
+      if ((await getJson(`node/${was.id}/ways.json`)).elements.length) { why = "The older point is part of a line or outline. In iD, select it and choose Extract first."; part = 1; }
+      else if (away(was, d) > FAR && !allow.includes(osmId(was))) { far = 1; key = osmId(was); why = `The older point ${was.id} (“\u2068${called(was)}\u2069”) is now ${Math.round(away(was, d))} m away. Is it the same shop?`; }   // an earlier drag of the pin doesn't count: it was before the move
     } else {
       const twin = [...osm.nodes.filter((e) => isShop(e.tags)), ...osm.areas].filter((e) => away(e, d) < FAR && !allow.includes(osmId(e)) && (MATCH.like(e.tags, t) || (away(e, d) < 15 && e.tags.mapillary === d.mapillary && !MATCH.names(e.tags).length && !MATCH.names(t).length))).sort((a, b) => away(a, d) - away(b, d))[0];
-      if (twin) { key = osmId(twin); why = `OSM already has “${called(twin)}” ${Math.round(away(twin, d))} m away (${twin.way ? "outline " + twin.way : "point " + twin.id}). If it's another shop, tick this one again.`; }
+      if (twin) { key = osmId(twin); why = `OSM already has “\u2068${called(twin)}\u2069” ${Math.round(away(twin, d))} m away (${twin.way ? "outline " + twin.way : "point " + twin.id}). Is it the same shop?`; }
     }
-    if (why) set(s, { v: "", held: why, far, allow: key ? [...allow, key] : allow, ...(far && { moved: 0 }) }); else ok.push(s);
+    const two = twoPhones(s); if (!why && two && two.open) why = "OSM has another phone number. Choose one next to the phone.";   // ticked before OSM was read
+    if (why) set(s, { v: "", held: why, far, part, ask: key, allow: key ? [...allow, key] : allow, ...(far && { moved: 0 }) }); else ok.push(s);
   }
   return ok;
 }
