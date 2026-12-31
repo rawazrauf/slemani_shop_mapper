@@ -1,0 +1,3747 @@
+{
+"section": "603",
+"made": "2026-12-31",
+"photos": [
+{
+"id": "1009383514747403",
+"side": "left",
+"s": 409.6,
+"off": 5.8,
+"day": "2026-11-03",
+"captured_at": 1793701243100,
+"sequence": "5MkeozbDlESCL0OcKQmrTG",
+"compass_angle": 230.16004219441,
+"computed_compass_angle": 252.93518479406,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.44011583,
+35.57103717
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440150517348,
+35.571020416841
+]
+},
+"computed_rotation": [
+1.0225798519685,
+1.2721927105597,
+-1.5678264806116
+],
+"camera_parameters": [
+0.57124635064303,
+-0.25387343721189,
+0.049895593417947
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.644,
+"atomic_scale": 0.96642957494984,
+"merge_cc": 1365583304,
+"exif_orientation": 1,
+"cluster": "2031294804202472"
+},
+{
+"id": "2252088455368524",
+"side": "left",
+"s": 409.6,
+"off": 7.6,
+"day": "2026-11-03",
+"captured_at": 1793701243733,
+"sequence": "5MkeozbDlESCL0OcKQmrTG",
+"compass_angle": 230.16004219441,
+"computed_compass_angle": 237.8620620314,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.44008942,
+35.571019246667
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440128766752,
+35.571013277109
+]
+},
+"computed_rotation": [
+0.89977632264009,
+1.4534663804136,
+-1.7736294824232
+],
+"camera_parameters": [
+0.57124635064303,
+-0.25387343721189,
+0.049895593417947
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.664,
+"atomic_scale": 0.96637123288504,
+"merge_cc": 1365583304,
+"exif_orientation": 1,
+"cluster": "2031294804202472"
+},
+{
+"id": "1152802210595672",
+"side": "left",
+"s": 409.6,
+"off": 9.3,
+"day": "2026-11-03",
+"captured_at": 1793701244366,
+"sequence": "5MkeozbDlESCL0OcKQmrTG",
+"compass_angle": 215.00595566461,
+"computed_compass_angle": 224.79914482711,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440066713333,
+35.570998243333
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440112840242,
+35.571003911602
+]
+},
+"computed_rotation": [
+0.77044041236467,
+1.6006932530623,
+-1.9530727594619
+],
+"camera_parameters": [
+0.57124635064303,
+-0.25387343721189,
+0.049895593417947
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.662,
+"atomic_scale": 0.96633060064143,
+"merge_cc": 1365583304,
+"exif_orientation": 1,
+"cluster": "2031294804202472"
+},
+{
+"id": "2340161623484153",
+"side": "left",
+"s": 409.6,
+"off": 11.0,
+"day": "2026-11-03",
+"captured_at": 1793701245000,
+"sequence": "5MkeozbDlESCL0OcKQmrTG",
+"compass_angle": 215.00595566461,
+"computed_compass_angle": 216.64899874014,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.4400467,
+35.570975
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440104745951,
+35.570989978426
+]
+},
+"computed_rotation": [
+0.67471704771185,
+1.6885490047097,
+-2.0611097517336
+],
+"camera_parameters": [
+0.57124635064303,
+-0.25387343721189,
+0.049895593417947
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.69,
+"atomic_scale": 0.96630048330666,
+"merge_cc": 1365583304,
+"exif_orientation": 1,
+"cluster": "2031294804202472"
+},
+{
+"id": "1056378684118948",
+"side": "left",
+"s": 409.6,
+"off": 12.4,
+"day": "2026-11-03",
+"captured_at": 1793701245566,
+"sequence": "5MkeozbDlESCL0OcKQmrTG",
+"compass_angle": 204.3175776458,
+"computed_compass_angle": 211.27174311076,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440032533333,
+35.5709495
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440099202866,
+35.57097726447
+]
+},
+"computed_rotation": [
+0.60040602908542,
+1.7363152902643,
+-2.1351875431994
+],
+"camera_parameters": [
+0.57124635064303,
+-0.25387343721189,
+0.049895593417947
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.71,
+"atomic_scale": 0.96626980656213,
+"merge_cc": 1365583304,
+"exif_orientation": 1,
+"cluster": "2031294804202472"
+},
+{
+"id": "1455624916542859",
+"side": "left",
+"s": 409.6,
+"off": 13.8,
+"day": "2026-11-03",
+"captured_at": 1793701246133,
+"sequence": "5MkeozbDlESCL0OcKQmrTG",
+"compass_angle": 194.29770161,
+"computed_compass_angle": 206.99787421919,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440019473333,
+35.570922893333
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440095029975,
+35.570964526234
+]
+},
+"computed_rotation": [
+0.53326108063262,
+1.7846902361658,
+-2.1774818795532
+],
+"camera_parameters": [
+0.57124635064303,
+-0.25387343721189,
+0.049895593417947
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.707,
+"atomic_scale": 0.96624285708961,
+"merge_cc": 1365583304,
+"exif_orientation": 1,
+"cluster": "2031294804202472"
+},
+{
+"id": "1472165638435067",
+"side": "left",
+"s": 409.6,
+"off": 15.0,
+"day": "2026-11-03",
+"captured_at": 1793701246633,
+"sequence": "5MkeozbDlESCL0OcKQmrTG",
+"compass_angle": 194.29770161,
+"computed_compass_angle": 204.14185217132,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440011123333,
+35.570896243333
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440091862347,
+35.570953061382
+]
+},
+"computed_rotation": [
+0.48919675046787,
+1.8224028109414,
+-2.2010413638328
+],
+"camera_parameters": [
+0.57124635064303,
+-0.25387343721189,
+0.049895593417947
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.717,
+"atomic_scale": 0.96621876907761,
+"merge_cc": 1365583304,
+"exif_orientation": 1,
+"cluster": "2031294804202472"
+},
+{
+"id": "964654156719494",
+"side": "left",
+"s": 409.5,
+"off": 16.2,
+"day": "2026-11-03",
+"captured_at": 1793701247133,
+"sequence": "5MkeozbDlESCL0OcKQmrTG",
+"compass_angle": 193.27858047616,
+"computed_compass_angle": 202.72519034444,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440003,
+35.570869806667
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440088432891,
+35.570941003374
+]
+},
+"computed_rotation": [
+0.45963533617801,
+1.8328961215361,
+-2.2146133047233
+],
+"camera_parameters": [
+0.57124635064303,
+-0.25387343721189,
+0.049895593417947
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.703,
+"atomic_scale": 0.9661881725688,
+"merge_cc": 1365583304,
+"exif_orientation": 1,
+"cluster": "2031294804202472"
+},
+{
+"id": "2203132730271707",
+"side": "left",
+"s": 408.9,
+"off": 17.5,
+"day": "2026-11-03",
+"captured_at": 1793701247666,
+"sequence": "5MkeozbDlESCL0OcKQmrTG",
+"compass_angle": 193.27858047616,
+"computed_compass_angle": 202.15312095197,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.439995,
+35.570842233333
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440085180864,
+35.570928422945
+]
+},
+"computed_rotation": [
+0.45281652376385,
+1.8371993579508,
+-2.2240760562637
+],
+"camera_parameters": [
+0.57124635064303,
+-0.25387343721189,
+0.049895593417947
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.703,
+"atomic_scale": 0.96615929002528,
+"merge_cc": 1365583304,
+"exif_orientation": 1,
+"cluster": "2031294804202472"
+},
+{
+"id": "2071804770125877",
+"side": "left",
+"s": 408.3,
+"off": 18.6,
+"day": "2026-11-03",
+"captured_at": 1793701248166,
+"sequence": "5MkeozbDlESCL0OcKQmrTG",
+"compass_angle": 194.32278569735,
+"computed_compass_angle": 202.25189436257,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.43998695,
+35.570815283333
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440082530837,
+35.570917417032
+]
+},
+"computed_rotation": [
+0.45660749972332,
+1.8388520669169,
+-2.2222169847588
+],
+"camera_parameters": [
+0.57124635064303,
+-0.25387343721189,
+0.049895593417947
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.704,
+"atomic_scale": 0.96614018860562,
+"merge_cc": 1365583304,
+"exif_orientation": 1,
+"cluster": "2031294804202472"
+},
+{
+"id": "1124106583929720",
+"side": "left",
+"s": 407.8,
+"off": 19.9,
+"day": "2026-11-03",
+"captured_at": 1793701248633,
+"sequence": "5MkeozbDlESCL0OcKQmrTG",
+"compass_angle": 194.32278569735,
+"computed_compass_angle": 202.64506863083,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.43997841,
+35.570788076667
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440079311899,
+35.570905631371
+]
+},
+"computed_rotation": [
+0.46782042296317,
+1.8347515110702,
+-2.2220096335494
+],
+"camera_parameters": [
+0.57124635064303,
+-0.25387343721189,
+0.049895593417947
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.734,
+"atomic_scale": 0.96612387587871,
+"merge_cc": 1365583304,
+"exif_orientation": 1,
+"cluster": "2031294804202472"
+},
+{
+"id": "1058724247180390",
+"side": "left",
+"s": 403.1,
+"off": 30.4,
+"day": "2026-11-03",
+"captured_at": 1793701250000,
+"sequence": "lLAYPxaf0vHZNizWpXh2sc",
+"compass_angle": 193.11577792281,
+"computed_compass_angle": 203.8905330322,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.4399567,
+35.570715
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440049312506,
+35.570804401888
+]
+},
+"computed_rotation": [
+0.47967197009046,
+1.819570030634,
+-2.2046636019796
+],
+"camera_parameters": [
+0.52486042124301,
+-0.20638731653806,
+0.032186877074506
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.708,
+"atomic_scale": 0.91137993998847,
+"merge_cc": 1365583304,
+"exif_orientation": 1,
+"cluster": "2307382430084162"
+},
+{
+"id": "1127898670102138",
+"side": "left",
+"s": 401.6,
+"off": 33.5,
+"day": "2026-11-03",
+"captured_at": 1793701250466,
+"sequence": "lLAYPxaf0vHZNizWpXh2sc",
+"compass_angle": 193.11577792281,
+"computed_compass_angle": 203.76403926475,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.439948906667,
+35.570687793333
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440041694388,
+35.570773890997
+]
+},
+"computed_rotation": [
+0.47392452629045,
+1.823703584721,
+-2.2003057241153
+],
+"camera_parameters": [
+0.52486042124301,
+-0.20638731653806,
+0.032186877074506
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.727,
+"atomic_scale": 0.91140675765977,
+"merge_cc": 1365583304,
+"exif_orientation": 1,
+"cluster": "2307382430084162"
+},
+{
+"id": "1667574405010420",
+"side": "left",
+"s": 400.1,
+"off": 36.7,
+"day": "2026-11-03",
+"captured_at": 1793701250933,
+"sequence": "lLAYPxaf0vHZNizWpXh2sc",
+"compass_angle": 193.11577792281,
+"computed_compass_angle": 203.62966917133,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.439941113333,
+35.570660586667
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440033455627,
+35.570743060236
+]
+},
+"computed_rotation": [
+0.4754877932911,
+1.8246882985053,
+-2.2050576561583
+],
+"camera_parameters": [
+0.52486042124301,
+-0.20638731653806,
+0.032186877074506
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.721,
+"atomic_scale": 0.91142218358069,
+"merge_cc": 982596454,
+"exif_orientation": 1,
+"cluster": "2307382430084162"
+},
+{
+"id": "1886982269395346",
+"side": "left",
+"s": 398.5,
+"off": 40.1,
+"day": "2026-11-03",
+"captured_at": 1793701251400,
+"sequence": "lLAYPxaf0vHZNizWpXh2sc",
+"compass_angle": 192.14401219831,
+"computed_compass_angle": 203.5298880795,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.439934,
+35.57063402
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440024894369,
+35.570709592267
+]
+},
+"computed_rotation": [
+0.47638079311364,
+1.8235523060929,
+-2.210190889294
+],
+"camera_parameters": [
+0.52486042124301,
+-0.20638731653806,
+0.032186877074506
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.712,
+"atomic_scale": 0.91142693650332,
+"merge_cc": 982596454,
+"exif_orientation": 1,
+"cluster": "2307382430084162"
+},
+{
+"id": "1752090895856638",
+"side": "left",
+"s": 397.0,
+"off": 43.3,
+"day": "2026-11-03",
+"captured_at": 1793701251866,
+"sequence": "lLAYPxaf0vHZNizWpXh2sc",
+"compass_angle": 192.14401219831,
+"computed_compass_angle": 203.44227687991,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.439927,
+35.57060756
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440017024653,
+35.570678957909
+]
+},
+"computed_rotation": [
+0.47695981599769,
+1.8325161595847,
+-2.2048358734473
+],
+"camera_parameters": [
+0.52486042124301,
+-0.20638731653806,
+0.032186877074506
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.687,
+"atomic_scale": 0.91141840054644,
+"merge_cc": 982596454,
+"exif_orientation": 1,
+"cluster": "2307382430084162"
+},
+{
+"id": "1394373543766753",
+"side": "left",
+"s": 395.6,
+"off": 46.2,
+"day": "2026-11-03",
+"captured_at": 1793701252333,
+"sequence": "lLAYPxaf0vHZNizWpXh2sc",
+"compass_angle": 194.70969274962,
+"computed_compass_angle": 203.43480532927,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.4399189,
+35.5705811
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440009815685,
+35.570650577851
+]
+},
+"computed_rotation": [
+0.48073665393473,
+1.8303664001426,
+-2.2101548193723
+],
+"camera_parameters": [
+0.52486042124301,
+-0.20638731653806,
+0.032186877074506
+],
+"camera_type": "perspective",
+"width": 3840,
+"height": 2160,
+"quality_score": 0.689,
+"atomic_scale": 0.91141102760131,
+"merge_cc": 982596454,
+"exif_orientation": 1,
+"cluster": "2307382430084162"
+},
+{
+"id": "1127453256329670",
+"side": "right",
+"s": 0.0,
+"off": 8.0,
+"day": "2026-11-03",
+"captured_at": 1793690347044,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 314.26702880859,
+"computed_compass_angle": 49.834155862298,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.444185360213,
+35.568307027515
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.444080456493,
+35.568315704122
+]
+},
+"computed_rotation": [
+1.2470585123415,
+-0.55277028794537,
+0.76552456103215
+],
+"camera_parameters": [
+0.58722131510289,
+0.0030616019199735,
+0.0032264273569217
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.643,
+"atomic_scale": 0.94956030232195,
+"merge_cc": 1787252385,
+"exif_orientation": 1,
+"cluster": "1100068179529888"
+},
+{
+"id": "1449986539921129",
+"side": "right",
+"s": 0.0,
+"off": 7.2,
+"day": "2026-11-03",
+"captured_at": 1793690348045,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 315.28689575195,
+"computed_compass_angle": 52.109810254525,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.444138768888,
+35.568347195238
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.444040334756,
+35.568359293262
+]
+},
+"computed_rotation": [
+1.2368847287184,
+-0.57718623095726,
+0.80025537350541
+],
+"camera_parameters": [
+0.58722131510289,
+0.0030616019199735,
+0.0032264273569217
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.705,
+"atomic_scale": 0.94955673719277,
+"merge_cc": 1787252385,
+"exif_orientation": 1,
+"cluster": "1100068179529888"
+},
+{
+"id": "1223183637047302",
+"side": "right",
+"s": 0.0,
+"off": 6.3,
+"day": "2026-11-03",
+"captured_at": 1793690349043,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 315.28689575195,
+"computed_compass_angle": 52.801467203862,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.444089818226,
+35.568391808977
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443995658138,
+35.568408239204
+]
+},
+"computed_rotation": [
+1.2314709570585,
+-0.58689533014674,
+0.80719948150188
+],
+"camera_parameters": [
+0.58722131510289,
+0.0030616019199735,
+0.0032264273569217
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.631,
+"atomic_scale": 0.94951839461314,
+"merge_cc": 1787252385,
+"exif_orientation": 1,
+"cluster": "1100068179529888"
+},
+{
+"id": "3674723099332402",
+"side": "right",
+"s": 0.0,
+"off": 4.2,
+"day": "2026-11-03",
+"captured_at": 1793690352047,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 315.28689575195,
+"computed_compass_angle": 51.409219852103,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443964645253,
+35.568508872859
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443883066304,
+35.568529845583
+]
+},
+"computed_rotation": [
+1.2441442638114,
+-0.57532722675922,
+0.78395167407233
+],
+"camera_parameters": [
+0.58722131510289,
+0.0030616019199735,
+0.0032264273569217
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.702,
+"atomic_scale": 0.94946519065586,
+"merge_cc": 1787252385,
+"exif_orientation": 1,
+"cluster": "1100068179529888"
+},
+{
+"id": "1450467237190351",
+"side": "right",
+"s": 0.0,
+"off": 0.3,
+"day": "2026-11-03",
+"captured_at": 1793690353050,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 314.28378295898,
+"computed_compass_angle": 38.827924413088,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443920260333,
+35.568548652156
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443920086024,
+35.568548937965
+]
+},
+"computed_rotation": [
+1.5049403383575,
+-0.53038540213605,
+0.53038540213605
+],
+"camera_parameters": [
+0.85,
+0,
+0
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.68,
+"atomic_scale": 1,
+"merge_cc": 1873211411,
+"exif_orientation": 1,
+"cluster": "3259853960878668"
+},
+{
+"id": "954641897446269",
+"side": "right",
+"s": 0.0,
+"off": 0.9,
+"day": "2026-11-03",
+"captured_at": 1793690354041,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 314.28378295898,
+"computed_compass_angle": 37.445216025309,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443872445483,
+35.568581333736
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443872272157,
+35.568581624222
+]
+},
+"computed_rotation": [
+1.5095683090479,
+-0.51162466678371,
+0.51162466678371
+],
+"camera_parameters": [
+0.85,
+0,
+0
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.737,
+"atomic_scale": 1,
+"merge_cc": 854056816,
+"exif_orientation": 1,
+"cluster": "1662059451990765"
+},
+{
+"id": "1107822392054680",
+"side": "right",
+"s": 0.0,
+"off": 1.6,
+"day": "2026-11-03",
+"captured_at": 1793690355042,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 314.28378295898,
+"computed_compass_angle": 45.908862787206,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443826133237,
+35.568611467792
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443825960787,
+35.568611762842
+]
+},
+"computed_rotation": [
+1.47854960826,
+-0.62621974139262,
+0.62621974139262
+],
+"camera_parameters": [
+0.85,
+0,
+0
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.664,
+"atomic_scale": 1,
+"merge_cc": 504441240,
+"exif_orientation": 1,
+"cluster": "2867014453698847"
+},
+{
+"id": "1132089296343597",
+"side": "right",
+"s": 0.0,
+"off": 1.5,
+"day": "2026-11-03",
+"captured_at": 1793690356043,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 314.28378295898,
+"computed_compass_angle": 36.039209414455,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443785176623,
+35.568647344874
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443785005664,
+35.568647643991
+]
+},
+"computed_rotation": [
+1.5140991137909,
+-0.49253345666679,
+0.4925334566668
+],
+"camera_parameters": [
+0.85,
+0,
+0
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.455,
+"atomic_scale": 1,
+"merge_cc": 685780425,
+"exif_orientation": 1,
+"cluster": "1833660081097901"
+},
+{
+"id": "4612751588999678",
+"side": "right",
+"s": 0.0,
+"off": 2.1,
+"day": "2026-11-03",
+"captured_at": 1793690357043,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 314.28378295898,
+"computed_compass_angle": 40.544730709358,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443745738647,
+35.56867173969
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443745568397,
+35.568672042748
+]
+},
+"computed_rotation": [
+1.4989559046573,
+-0.55365887560801,
+0.55365887560801
+],
+"camera_parameters": [
+0.85,
+0,
+0
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.686,
+"atomic_scale": 1,
+"merge_cc": 1774597878,
+"exif_orientation": 1,
+"cluster": "1138851378719111"
+},
+{
+"id": "2702566813533514",
+"side": "right",
+"s": 15.7,
+"off": 10.5,
+"day": "2026-11-03",
+"captured_at": 1793690359042,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 314.28378295898,
+"computed_compass_angle": 50.998846305668,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443703990672,
+35.568702055875
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443500750267,
+35.568768620695
+]
+},
+"computed_rotation": [
+1.0387301909407,
+-0.50962873048315,
+0.77235490543168
+],
+"camera_parameters": [
+1.1082963192249,
+0.004252616182387,
+0.00079961179081607
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.738,
+"atomic_scale": 1.6852035456645,
+"merge_cc": 213126043,
+"exif_orientation": 1,
+"cluster": "1022512310886520"
+},
+{
+"id": "1094237596770689",
+"side": "right",
+"s": 15.7,
+"off": 10.5,
+"day": "2026-11-03",
+"captured_at": 1793690361043,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 313.27597045898,
+"computed_compass_angle": 46.636267477747,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443676159682,
+35.568722035676
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.44350121524,
+35.568768725741
+]
+},
+"computed_rotation": [
+1.0566160627178,
+-0.44961515534646,
+0.73368061311665
+],
+"camera_parameters": [
+1.1082963192249,
+0.004252616182387,
+0.00079961179081607
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.606,
+"atomic_scale": 1.6852035456645,
+"merge_cc": 213126043,
+"exif_orientation": 1,
+"cluster": "1022512310886520"
+},
+{
+"id": "4103022023334375",
+"side": "right",
+"s": 15.7,
+"off": 10.5,
+"day": "2026-11-03",
+"captured_at": 1793690363040,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 313.27597045898,
+"computed_compass_angle": 41.493946096776,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443641242065,
+35.568746291275
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443501616819,
+35.568768956858
+]
+},
+"computed_rotation": [
+1.080113029355,
+-0.37861051374004,
+0.69011877224307
+],
+"camera_parameters": [
+1.1082963192249,
+0.004252616182387,
+0.00079961179081607
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.67,
+"atomic_scale": 1.685202627327,
+"merge_cc": 213126043,
+"exif_orientation": 1,
+"cluster": "1022512310886520"
+},
+{
+"id": "1446646566896660",
+"side": "right",
+"s": 15.6,
+"off": 10.5,
+"day": "2026-11-03",
+"captured_at": 1793690365041,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 312.27072143555,
+"computed_compass_angle": 36.230220471067,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443606722833,
+35.568769809206
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443502197891,
+35.568768468318
+]
+},
+"computed_rotation": [
+1.1037841308743,
+-0.30722447365585,
+0.64296330463145
+],
+"camera_parameters": [
+1.1082963192249,
+0.004252616182387,
+0.00079961179081607
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.562,
+"atomic_scale": 1.6852034930504,
+"merge_cc": 213126043,
+"exif_orientation": 1,
+"cluster": "1022512310886520"
+},
+{
+"id": "1619729265942546",
+"side": "right",
+"s": 15.5,
+"off": 10.6,
+"day": "2026-11-03",
+"captured_at": 1793690367043,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 313.28231811523,
+"computed_compass_angle": 26.570458747402,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443549831091,
+35.568815623352
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.44350175325,
+35.568766683308
+]
+},
+"computed_rotation": [
+1.1373393105238,
+-0.17427534764631,
+0.55432110116437
+],
+"camera_parameters": [
+1.1082963192249,
+0.004252616182387,
+0.00079961179081607
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.745,
+"atomic_scale": 1.68521269319,
+"merge_cc": 213126043,
+"exif_orientation": 1,
+"cluster": "1022512310886520"
+},
+{
+"id": "1005120921885831",
+"side": "right",
+"s": 19.2,
+"off": 11.7,
+"day": "2026-11-03",
+"captured_at": 1793690368044,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 313.28231811523,
+"computed_compass_angle": 26.869199639199,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443510355715,
+35.568845129616
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.4434646366,
+35.568783961681
+]
+},
+"computed_rotation": [
+1.1372777753902,
+-0.17870883099005,
+0.55674455269418
+],
+"camera_parameters": [
+1.1082963192249,
+0.004252616182387,
+0.00079961179081607
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.718,
+"atomic_scale": 1.6852112939786,
+"merge_cc": 213126043,
+"exif_orientation": 1,
+"cluster": "1022512310886520"
+},
+{
+"id": "28978500465141880",
+"side": "right",
+"s": 23.3,
+"off": 12.8,
+"day": "2026-11-03",
+"captured_at": 1793690369047,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 313.28231811523,
+"computed_compass_angle": 27.59663096364,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443470647865,
+35.568879766959
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443424547295,
+35.568803527695
+]
+},
+"computed_rotation": [
+1.1278015242937,
+-0.1897380018705,
+0.56104694888847
+],
+"camera_parameters": [
+1.1082963192249,
+0.004252616182387,
+0.00079961179081607
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.646,
+"atomic_scale": 1.6852094162173,
+"merge_cc": 213126043,
+"exif_orientation": 1,
+"cluster": "1022512310886520"
+},
+{
+"id": "1151596120536918",
+"side": "right",
+"s": 28.8,
+"off": 13.6,
+"day": "2026-11-03",
+"captured_at": 1793690370045,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 313.28231811523,
+"computed_compass_angle": 28.558955409489,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443425435556,
+35.568917868
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443379963062,
+35.568827550079
+]
+},
+"computed_rotation": [
+1.133752525132,
+-0.19540878167473,
+0.58306880959971
+],
+"camera_parameters": [
+1.1082963192249,
+0.004252616182387,
+0.00079961179081607
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.695,
+"atomic_scale": 1.685204859217,
+"merge_cc": 213126043,
+"exif_orientation": 1,
+"cluster": "1022512310886520"
+},
+{
+"id": "1558796489348157",
+"side": "right",
+"s": 34.1,
+"off": 14.0,
+"day": "2026-11-03",
+"captured_at": 1793690371047,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 314.28616333008,
+"computed_compass_angle": 29.660309090906,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443367498354,
+35.568958941125
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443333784417,
+35.568857154563
+]
+},
+"computed_rotation": [
+1.1226200041166,
+-0.2172234629435,
+0.58176361221824
+],
+"camera_parameters": [
+1.1082963192249,
+0.004252616182387,
+0.00079961179081607
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.677,
+"atomic_scale": 1.6851974198077,
+"merge_cc": 213126043,
+"exif_orientation": 1,
+"cluster": "1022512310886520"
+},
+{
+"id": "3705928169560570",
+"side": "right",
+"s": 40.4,
+"off": 15.0,
+"day": "2026-11-03",
+"captured_at": 1793690372043,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 314.28616333008,
+"computed_compass_angle": 30.579983817175,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443302797806,
+35.569011959252
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443275235179,
+35.568888437069
+]
+},
+"computed_rotation": [
+1.1200886033582,
+-0.22596313286538,
+0.59640974894436
+],
+"camera_parameters": [
+1.1082963192249,
+0.004252616182387,
+0.00079961179081607
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.691,
+"atomic_scale": 1.6851964330686,
+"merge_cc": 213126043,
+"exif_orientation": 1,
+"cluster": "1022512310886520"
+},
+{
+"id": "1096142003201171",
+"side": "right",
+"s": 47.1,
+"off": 15.2,
+"day": "2026-11-03",
+"captured_at": 1793690373045,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 313.26931762695,
+"computed_compass_angle": 31.274691693098,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443237707844,
+35.569068135779
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443218837932,
+35.568927386905
+]
+},
+"computed_rotation": [
+1.1133934997942,
+-0.23831497335713,
+0.59752478323414
+],
+"camera_parameters": [
+1.1082963192249,
+0.004252616182387,
+0.00079961179081607
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.535,
+"atomic_scale": 1.6851927491103,
+"merge_cc": 213126043,
+"exif_orientation": 1,
+"cluster": "1022512310886520"
+},
+{
+"id": "1435737121420137",
+"side": "right",
+"s": 64.9,
+"off": 2.2,
+"day": "2026-11-03",
+"captured_at": 1793690374045,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 312.23754882812,
+"computed_compass_angle": 38.26625696753,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443170819516,
+35.569121904336
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.44317067009,
+35.569122267793
+]
+},
+"computed_rotation": [
+1.5068408794939,
+-0.52276636343436,
+0.52276636343436
+],
+"camera_parameters": [
+0.85,
+0,
+0
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.604,
+"atomic_scale": 1,
+"merge_cc": 2107214554,
+"exif_orientation": 1,
+"cluster": "1606935657785447"
+},
+{
+"id": "3045810182477644",
+"side": "right",
+"s": 52.6,
+"off": 18.9,
+"day": "2026-11-03",
+"captured_at": 1793690375041,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 311.23077392578,
+"computed_compass_angle": 29.008088876735,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443098704805,
+35.569170221505
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.44314646348,
+35.568936839807
+]
+},
+"computed_rotation": [
+1.1375217861546,
+-0.20899420490219,
+0.57659631280256
+],
+"camera_parameters": [
+1.1082963192249,
+0.004252616182387,
+0.00079961179081607
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.753,
+"atomic_scale": 1.6851927491103,
+"merge_cc": 213126043,
+"exif_orientation": 1,
+"cluster": "1022512310886520"
+},
+{
+"id": "1697124908639652",
+"side": "right",
+"s": 82.4,
+"off": 1.9,
+"day": "2026-11-03",
+"captured_at": 1793690376045,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 311.23077392578,
+"computed_compass_angle": 33.431383099405,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.443023041227,
+35.569221745385
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.443026983347,
+35.569227310235
+]
+},
+"computed_rotation": [
+1.5235771735059,
+-0.45348715705091,
+0.46087959287339
+],
+"camera_parameters": [
+0.84998587473843,
+-9.14436113981e-05,
+-0.00013149957903646
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.65,
+"atomic_scale": 1.0106088146881,
+"merge_cc": 1354694319,
+"exif_orientation": 1,
+"cluster": "1045711088529348"
+},
+{
+"id": "1475746387825610",
+"side": "right",
+"s": 91.6,
+"off": 3.0,
+"day": "2026-11-03",
+"captured_at": 1793690377045,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 310.22915649414,
+"computed_compass_angle": 31.987855127984,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.442945734988,
+35.569277015057
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.442941506458,
+35.569272217685
+]
+},
+"computed_rotation": [
+1.525648292736,
+-0.43927838067396,
+0.43555288724705
+],
+"camera_parameters": [
+0.84998587473843,
+-9.14436113981e-05,
+-0.00013149957903646
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.674,
+"atomic_scale": 1.010608814262,
+"merge_cc": 1354694319,
+"exif_orientation": 1,
+"cluster": "1045711088529348"
+},
+{
+"id": "1450068010416505",
+"side": "right",
+"s": 101.0,
+"off": 2.1,
+"day": "2026-11-03",
+"captured_at": 1793690378047,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 309.22644042969,
+"computed_compass_angle": 38.043713032074,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.4428674256,
+35.569332448235
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.442867287429,
+35.569332845776
+]
+},
+"computed_rotation": [
+1.5075861056162,
+-0.51974689048272,
+0.51974689048272
+],
+"camera_parameters": [
+0.85,
+0,
+0
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.637,
+"atomic_scale": 1,
+"merge_cc": 721635146,
+"exif_orientation": 1,
+"cluster": "2028303771166697"
+},
+{
+"id": "1116704014495665",
+"side": "right",
+"s": 110.5,
+"off": 1.5,
+"day": "2026-11-03",
+"captured_at": 1793690379038,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 309.22644042969,
+"computed_compass_angle": 31.97373358935,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.442786886514,
+35.569385983888
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.442790613018,
+35.569391270999
+]
+},
+"computed_rotation": [
+1.5262105974413,
+-0.43674851658664,
+0.43776159111848
+],
+"camera_parameters": [
+0.84166676942104,
+0.0014752692183947,
+0.00093379073633926
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.683,
+"atomic_scale": 1.0076013700883,
+"merge_cc": 426011828,
+"exif_orientation": 1,
+"cluster": "2419206155513902"
+},
+{
+"id": "1466508158919979",
+"side": "right",
+"s": 120.7,
+"off": 2.7,
+"day": "2026-11-03",
+"captured_at": 1793690380046,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 309.22644042969,
+"computed_compass_angle": 39.127579265396,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.442699359641,
+35.569446030686
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.442695364468,
+35.569441562935
+]
+},
+"computed_rotation": [
+1.5043266230623,
+-0.53419273107065,
+0.53476665590368
+],
+"camera_parameters": [
+0.84166676942104,
+0.0014752692183947,
+0.00093379073633926
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.635,
+"atomic_scale": 1.0076013700394,
+"merge_cc": 426011828,
+"exif_orientation": 1,
+"cluster": "2419206155513902"
+},
+{
+"id": "2011475630019591",
+"side": "right",
+"s": 138.7,
+"off": 13.9,
+"day": "2026-11-03",
+"captured_at": 1793690381049,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 309.22644042969,
+"computed_compass_angle": 51.217280149068,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.442611240635,
+35.569501911612
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.442463514398,
+35.569466903099
+]
+},
+"computed_rotation": [
+1.0666750900464,
+-0.51877080559881,
+0.78032800692133
+],
+"camera_parameters": [
+0.8522599016824,
+-0.00063975833009963,
+-0.00052921262417215
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.692,
+"atomic_scale": 1.2331547876052,
+"merge_cc": 213126043,
+"exif_orientation": 1,
+"cluster": "1138280545658677"
+},
+{
+"id": "2754191048367551",
+"side": "right",
+"s": 147.1,
+"off": 12.2,
+"day": "2026-11-03",
+"captured_at": 1793690382039,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 309.22644042969,
+"computed_compass_angle": 50.908996527813,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.442524147597,
+35.569568307847
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.442404559544,
+35.569526805662
+]
+},
+"computed_rotation": [
+1.0685585018094,
+-0.51301868864527,
+0.77989643979715
+],
+"camera_parameters": [
+0.8522599016824,
+-0.00063975833009963,
+-0.00052921262417215
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.7,
+"atomic_scale": 1.2331549008514,
+"merge_cc": 213126043,
+"exif_orientation": 1,
+"cluster": "1138280545658677"
+},
+{
+"id": "2119058115387260",
+"side": "right",
+"s": 155.9,
+"off": 10.3,
+"day": "2026-11-03",
+"captured_at": 1793690383056,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 308.22418212891,
+"computed_compass_angle": 50.483813159238,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.442437157311,
+35.569632869988
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.442342157537,
+35.569590986082
+]
+},
+"computed_rotation": [
+1.0716020309325,
+-0.50742239413913,
+0.77616759366913
+],
+"camera_parameters": [
+0.8522599016824,
+-0.00063975833009963,
+-0.00052921262417215
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.647,
+"atomic_scale": 1.2333266770652,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1138280545658677"
+},
+{
+"id": "2898437627191401",
+"side": "right",
+"s": 164.0,
+"off": 8.8,
+"day": "2026-11-03",
+"captured_at": 1793690384036,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 308.22418212891,
+"computed_compass_angle": 49.363405175128,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.442347453067,
+35.569693840553
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.442284699416,
+35.56964773633
+]
+},
+"computed_rotation": [
+1.0778090267644,
+-0.49259761695669,
+0.76555448135846
+],
+"camera_parameters": [
+0.8522599016824,
+-0.00063975833009963,
+-0.00052921262417215
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.672,
+"atomic_scale": 1.2333266185059,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1138280545658677"
+},
+{
+"id": "1345491785321930",
+"side": "right",
+"s": 174.1,
+"off": 0.4,
+"day": "2026-11-03",
+"captured_at": 1793690385037,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 308.22418212891,
+"computed_compass_angle": 32.16133944578,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.442254571907,
+35.569759212687
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.442257872359,
+35.569764158897
+]
+},
+"computed_rotation": [
+1.5262848183911,
+-0.438061930889,
+0.44162724984841
+],
+"camera_parameters": [
+0.85443496270977,
+-0.0019305982934156,
+-0.0003811224600069
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.687,
+"atomic_scale": 1.006260973897,
+"merge_cc": 1537839949,
+"exif_orientation": 1,
+"cluster": "1390700299561314"
+},
+{
+"id": "1185461220820487",
+"side": "right",
+"s": 184.9,
+"off": 1.8,
+"day": "2026-11-03",
+"captured_at": 1793690386041,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 307.22244262695,
+"computed_compass_angle": 29.712825204407,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.442159021589,
+35.569820486094
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.44215550484,
+35.569816494648
+]
+},
+"computed_rotation": [
+1.5336077010786,
+-0.40473481497626,
+0.40834502252665
+],
+"camera_parameters": [
+0.85443496270977,
+-0.0019305982934156,
+-0.0003811224600069
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.691,
+"atomic_scale": 1.0062609739993,
+"merge_cc": 1537839949,
+"exif_orientation": 1,
+"cluster": "1390700299561314"
+},
+{
+"id": "2552341941900896",
+"side": "right",
+"s": 195.9,
+"off": 1.2,
+"day": "2026-11-03",
+"captured_at": 1793690387044,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 307.22244262695,
+"computed_compass_angle": 36.023928592206,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.442064592032,
+35.569881248169
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.442064490499,
+35.569881743272
+]
+},
+"computed_rotation": [
+1.5141473868376,
+-0.49232589133049,
+0.49232589133049
+],
+"camera_parameters": [
+0.85,
+0,
+0
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.758,
+"atomic_scale": 1,
+"merge_cc": 1065591744,
+"exif_orientation": 1,
+"cluster": "1024546964006374"
+},
+{
+"id": "1650066553261999",
+"side": "right",
+"s": 206.7,
+"off": 1.2,
+"day": "2026-11-03",
+"captured_at": 1793690388043,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 307.22244262695,
+"computed_compass_angle": 35.98575258448,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441969882015,
+35.569939798774
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441969784924,
+35.569940306091
+]
+},
+"computed_rotation": [
+1.5142678961928,
+-0.49180732463816,
+0.49180732463816
+],
+"camera_parameters": [
+0.85,
+0,
+0
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.768,
+"atomic_scale": 1,
+"merge_cc": 143464162,
+"exif_orientation": 1,
+"cluster": "1448019477515733"
+},
+{
+"id": "1089529980568013",
+"side": "right",
+"s": 217.0,
+"off": 1.2,
+"day": "2026-11-03",
+"captured_at": 1793690389036,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.17736816406,
+"computed_compass_angle": 35.596362414259,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441879284047,
+35.56999572981
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441879191326,
+35.56999624895
+]
+},
+"computed_rotation": [
+1.5154896551203,
+-0.48651743137297,
+0.48651743137297
+],
+"camera_parameters": [
+0.85,
+0,
+0
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.638,
+"atomic_scale": 1,
+"merge_cc": 590054249,
+"exif_orientation": 1,
+"cluster": "2277877136397105"
+},
+{
+"id": "3016310358707520",
+"side": "right",
+"s": 226.4,
+"off": 1.3,
+"day": "2026-11-03",
+"captured_at": 1793690390038,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.17736816406,
+"computed_compass_angle": 36.486559994833,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.44179621025,
+35.570046295669
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441796121575,
+35.570046825771
+]
+},
+"computed_rotation": [
+1.5126766780274,
+-0.49860926236728,
+0.49860926236728
+],
+"camera_parameters": [
+0.85,
+0,
+0
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.671,
+"atomic_scale": 1,
+"merge_cc": 1078217670,
+"exif_orientation": 1,
+"cluster": "1670793271336625"
+},
+{
+"id": "1446312290202440",
+"side": "right",
+"s": 234.7,
+"off": 1.3,
+"day": "2026-11-03",
+"captured_at": 1793690391054,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.17736816406,
+"computed_compass_angle": 37.278634327618,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441723643697,
+35.570091913466
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441723558788,
+35.570092453237
+]
+},
+"computed_rotation": [
+1.5101143282079,
+-0.50936351191338,
+0.50936351191338
+],
+"camera_parameters": [
+0.85,
+0,
+0
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.637,
+"atomic_scale": 1,
+"merge_cc": 78787632,
+"exif_orientation": 1,
+"cluster": "3142021969335155"
+},
+{
+"id": "1623424286133303",
+"side": "right",
+"s": 242.6,
+"off": 1.2,
+"day": "2026-11-03",
+"captured_at": 1793690392039,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.17736816406,
+"computed_compass_angle": 37.497693978974,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441655027171,
+35.570136293937
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441654946023,
+35.57013684293
+]
+},
+"computed_rotation": [
+1.5093957840623,
+-0.51233695255149,
+0.51233695255149
+],
+"camera_parameters": [
+0.85,
+0,
+0
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.586,
+"atomic_scale": 1,
+"merge_cc": 1433099530,
+"exif_orientation": 1,
+"cluster": "995698626915897"
+},
+{
+"id": "1428802959407149",
+"side": "right",
+"s": 247.8,
+"off": 9.1,
+"day": "2026-11-03",
+"captured_at": 1793690393043,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.17736816406,
+"computed_compass_angle": 50.226386640311,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441598185142,
+35.570173348194
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441555868117,
+35.570107965801
+]
+},
+"computed_rotation": [
+1.183076636512,
+-0.54543259328288,
+0.7644363476926
+],
+"camera_parameters": [
+0.70124556129549,
+-0.0020301231749443,
+-0.012840873569198
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.645,
+"atomic_scale": 0.92894223257395,
+"merge_cc": 982596454,
+"exif_orientation": 1,
+"cluster": "2154938372060906"
+},
+{
+"id": "1657215279403454",
+"side": "right",
+"s": 253.2,
+"off": 7.9,
+"day": "2026-11-03",
+"captured_at": 1793690394038,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.17736816406,
+"computed_compass_angle": 50.071196709972,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441550916958,
+35.570203006622
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441516337845,
+35.570146131059
+]
+},
+"computed_rotation": [
+1.1820893791655,
+-0.5388639563322,
+0.76788042979684
+],
+"camera_parameters": [
+0.70124556129549,
+-0.0020301231749443,
+-0.012840873569198
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.475,
+"atomic_scale": 0.9289526384368,
+"merge_cc": 982596454,
+"exif_orientation": 1,
+"cluster": "2154938372060906"
+},
+{
+"id": "1642956443896614",
+"side": "right",
+"s": 257.7,
+"off": 6.8,
+"day": "2026-11-03",
+"captured_at": 1793690395041,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.17736816406,
+"computed_compass_angle": 50.629497547306,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.44151291928,
+35.570225671619
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441484107367,
+35.57017927272
+]
+},
+"computed_rotation": [
+1.1772140240113,
+-0.54655057019122,
+0.77299492956524
+],
+"camera_parameters": [
+0.70124556129549,
+-0.0020301231749443,
+-0.012840873569198
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.619,
+"atomic_scale": 0.92895889033486,
+"merge_cc": 982596454,
+"exif_orientation": 1,
+"cluster": "2154938372060906"
+},
+{
+"id": "4855440231402783",
+"side": "right",
+"s": 261.7,
+"off": 5.8,
+"day": "2026-11-03",
+"captured_at": 1793690396034,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.17736816406,
+"computed_compass_angle": 50.862143793967,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441476814378,
+35.570245506884
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.44145585153,
+35.570208221729
+]
+},
+"computed_rotation": [
+1.1759467151168,
+-0.54865288373307,
+0.77684587943778
+],
+"camera_parameters": [
+0.70124556129549,
+-0.0020301231749443,
+-0.012840873569198
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.671,
+"atomic_scale": 0.92896240014299,
+"merge_cc": 982596454,
+"exif_orientation": 1,
+"cluster": "2154938372060906"
+},
+{
+"id": "1637982637826743",
+"side": "right",
+"s": 267.1,
+"off": 4.4,
+"day": "2026-11-03",
+"captured_at": 1793690398036,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 307.18460083008,
+"computed_compass_angle": 50.566251677906,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441434694409,
+35.5702730519
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441417680926,
+35.570247185394
+]
+},
+"computed_rotation": [
+1.1840086859383,
+-0.54253027193218,
+0.77887808895918
+],
+"camera_parameters": [
+0.70124556129549,
+-0.0020301231749443,
+-0.012840873569198
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.559,
+"atomic_scale": 0.92896240014299,
+"merge_cc": 982596454,
+"exif_orientation": 1,
+"cluster": "2154938372060906"
+},
+{
+"id": "1678042720679934",
+"side": "right",
+"s": 271.2,
+"off": 3.5,
+"day": "2026-11-03",
+"captured_at": 1793690418040,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 307.18460083008,
+"computed_compass_angle": 49.035599300108,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441401020137,
+35.570288468449
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441387840916,
+35.570276784111
+]
+},
+"computed_rotation": [
+1.1865816418505,
+-0.52226736810206,
+0.75971957073133
+],
+"camera_parameters": [
+0.82516974495656,
+-0.0054201633707364,
+-0.007881830115286
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.625,
+"atomic_scale": 0.95985424022568,
+"merge_cc": 982596454,
+"exif_orientation": 1,
+"cluster": "2060259965361018"
+},
+{
+"id": "1126977793674653",
+"side": "right",
+"s": 276.4,
+"off": 2.3,
+"day": "2026-11-03",
+"captured_at": 1793690420038,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 307.18460083008,
+"computed_compass_angle": 48.936573781437,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441357932167,
+35.570313183583
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441349894099,
+35.570313572207
+]
+},
+"computed_rotation": [
+1.186975185745,
+-0.519408649339,
+0.76059414518522
+],
+"camera_parameters": [
+0.82516974495656,
+-0.0054201633707364,
+-0.007881830115286
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.614,
+"atomic_scale": 0.95985436980659,
+"merge_cc": 982596454,
+"exif_orientation": 1,
+"cluster": "2060259965361018"
+},
+{
+"id": "1674249244044594",
+"side": "right",
+"s": 280.7,
+"off": 1.4,
+"day": "2026-11-03",
+"captured_at": 1793690421052,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 307.18460083008,
+"computed_compass_angle": 48.814041028297,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441312692779,
+35.570334582557
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441318640281,
+35.570343885766
+]
+},
+"computed_rotation": [
+1.1870719952801,
+-0.52223044503948,
+0.75321048490472
+],
+"camera_parameters": [
+0.82516974495656,
+-0.0054201633707364,
+-0.007881830115286
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.651,
+"atomic_scale": 0.95985399916068,
+"merge_cc": 982596454,
+"exif_orientation": 1,
+"cluster": "2060259965361018"
+},
+{
+"id": "1141608044985085",
+"side": "right",
+"s": 285.5,
+"off": 0.3,
+"day": "2026-11-03",
+"captured_at": 1793690422045,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 307.18460083008,
+"computed_compass_angle": 48.49797244476,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441270380214,
+35.570358459022
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441283888929,
+35.570377664286
+]
+},
+"computed_rotation": [
+1.1903513391467,
+-0.51327500523551,
+0.75650134376424
+],
+"camera_parameters": [
+0.82516974495656,
+-0.0054201633707364,
+-0.007881830115286
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.643,
+"atomic_scale": 0.95985308211781,
+"merge_cc": 982596454,
+"exif_orientation": 1,
+"cluster": "2060259965361018"
+},
+{
+"id": "2214172866163002",
+"side": "right",
+"s": 291.5,
+"off": -1.0,
+"day": "2026-11-03",
+"captured_at": 1793690423044,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 307.18460083008,
+"computed_compass_angle": 48.159127981422,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441220411152,
+35.570388296714
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441239960398,
+35.570420105182
+]
+},
+"computed_rotation": [
+1.1917482353791,
+-0.5085657216974,
+0.75286815736252
+],
+"camera_parameters": [
+0.82516974495656,
+-0.0054201633707364,
+-0.007881830115286
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.573,
+"atomic_scale": 0.95985167037641,
+"merge_cc": 982596454,
+"exif_orientation": 1,
+"cluster": "2060259965361018"
+},
+{
+"id": "3397651517089585",
+"side": "right",
+"s": 302.8,
+"off": 3.3,
+"day": "2026-11-03",
+"captured_at": 1793690424044,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 307.18460083008,
+"computed_compass_angle": 42.26453574825,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441162858426,
+35.570422500442
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441111955818,
+35.570450142708
+]
+},
+"computed_rotation": [
+1.3231074061444,
+-0.50637486965847,
+0.61861988038535
+],
+"camera_parameters": [
+0.84447273908382,
+5.301840224986e-05,
+-0.00049785149121575
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.637,
+"atomic_scale": 1.0737731781565,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1661752585543823"
+},
+{
+"id": "2290098991839512",
+"side": "right",
+"s": 309.8,
+"off": 2.6,
+"day": "2026-11-03",
+"captured_at": 1793690425038,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.18115234375,
+"computed_compass_angle": 41.681878504267,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441098173364,
+35.570466802431
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.441055484061,
+35.570493914788
+]
+},
+"computed_rotation": [
+1.329780500426,
+-0.4988060368942,
+0.61207082575017
+],
+"camera_parameters": [
+0.84447273908382,
+5.301840224986e-05,
+-0.00049785149121575
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.676,
+"atomic_scale": 1.0737714999205,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1661752585543823"
+},
+{
+"id": "1009219418201808",
+"side": "right",
+"s": 317.3,
+"off": 1.9,
+"day": "2026-11-03",
+"captured_at": 1793690426036,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.18115234375,
+"computed_compass_angle": 41.946121244708,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.441034590457,
+35.570514760345
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440994023432,
+35.570539590882
+]
+},
+"computed_rotation": [
+1.3244568911032,
+-0.50693621270576,
+0.60897374021804
+],
+"camera_parameters": [
+0.84447273908382,
+5.301840224986e-05,
+-0.00049785149121575
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.706,
+"atomic_scale": 1.0738242905693,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1661752585543823"
+},
+{
+"id": "1860136142081178",
+"side": "right",
+"s": 331.9,
+"off": 2.0,
+"day": "2026-11-03",
+"captured_at": 1793690428044,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.18115234375,
+"computed_compass_angle": 40.771448098635,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440905632308,
+35.570605740986
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440865183646,
+35.570619250968
+]
+},
+"computed_rotation": [
+1.2886784596172,
+-0.46612618322944,
+0.61405416221882
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.696,
+"atomic_scale": 1.1245781711677,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "1114473881303440",
+"side": "right",
+"s": 339.1,
+"off": 1.5,
+"day": "2026-11-03",
+"captured_at": 1793690429041,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.18115234375,
+"computed_compass_angle": 40.609692866667,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440844732632,
+35.5706494279
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.44080532237,
+35.570661554833
+]
+},
+"computed_rotation": [
+1.2823331821236,
+-0.46613491015094,
+0.60757903232516
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.65,
+"atomic_scale": 1.1245778073695,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "1795304841519752",
+"side": "right",
+"s": 346.0,
+"off": 1.1,
+"day": "2026-11-03",
+"captured_at": 1793690430043,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.18115234375,
+"computed_compass_angle": 39.936327310073,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440780974362,
+35.57068971038
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440746972209,
+35.570702534402
+]
+},
+"computed_rotation": [
+1.2967457559139,
+-0.45747862942251,
+0.60192259414454
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.69,
+"atomic_scale": 1.1245832374561,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "4630701353922974",
+"side": "right",
+"s": 352.9,
+"off": 0.8,
+"day": "2026-11-03",
+"captured_at": 1793690431039,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.18115234375,
+"computed_compass_angle": 40.059504049333,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.44071972604,
+35.570731261106
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440688759559,
+35.570742535117
+]
+},
+"computed_rotation": [
+1.2999993943038,
+-0.45739007300693,
+0.60648100316362
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.673,
+"atomic_scale": 1.1245893591372,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "2266310410768504",
+"side": "right",
+"s": 359.7,
+"off": 0.4,
+"day": "2026-11-03",
+"captured_at": 1793690432047,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.18115234375,
+"computed_compass_angle": 40.723745718587,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.44066219672,
+35.570772246267
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.44063220224,
+35.570782223466
+]
+},
+"computed_rotation": [
+1.3004694055602,
+-0.46771093932228,
+0.61370203033023
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.678,
+"atomic_scale": 1.1245931574837,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "2746542975743982",
+"side": "right",
+"s": 366.5,
+"off": -0.1,
+"day": "2026-11-03",
+"captured_at": 1793690433040,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.18115234375,
+"computed_compass_angle": 41.791694171227,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440604009915,
+35.570817564219
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440576075227,
+35.570823128336
+]
+},
+"computed_rotation": [
+1.2891244033902,
+-0.47479220485463,
+0.63382808290645
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.664,
+"atomic_scale": 1.1245866300599,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "874809075682541",
+"side": "right",
+"s": 372.7,
+"off": -0.6,
+"day": "2026-11-03",
+"captured_at": 1793690434041,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.18115234375,
+"computed_compass_angle": 41.807595762932,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440546921878,
+35.570856279911
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440523968144,
+35.570860313871
+]
+},
+"computed_rotation": [
+1.300625759096,
+-0.48026063867044,
+0.63059241285066
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.708,
+"atomic_scale": 1.1244467722157,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "1846126606533524",
+"side": "right",
+"s": 378.2,
+"off": -1.0,
+"day": "2026-11-03",
+"captured_at": 1793690435039,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.18115234375,
+"computed_compass_angle": 42.035253066484,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440498856735,
+35.570889654662
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440478892917,
+35.570893671996
+]
+},
+"computed_rotation": [
+1.2841584214768,
+-0.48170137858716,
+0.63129346108212
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.712,
+"atomic_scale": 1.1244266579415,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "4720437231522496",
+"side": "right",
+"s": 383.1,
+"off": -1.5,
+"day": "2026-11-03",
+"captured_at": 1793690436040,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.18115234375,
+"computed_compass_angle": 41.874900619966,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440457458723,
+35.570919690464
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440439016433,
+35.570923262937
+]
+},
+"computed_rotation": [
+1.2817462312528,
+-0.48696294884889,
+0.61944540558446
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.683,
+"atomic_scale": 1.1244178370841,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "2311997609623349",
+"side": "right",
+"s": 387.3,
+"off": -1.8,
+"day": "2026-11-03",
+"captured_at": 1793690437043,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.18115234375,
+"computed_compass_angle": 41.497246991162,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.44042036294,
+35.570942961289
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440403950757,
+35.570949117913
+]
+},
+"computed_rotation": [
+1.2907115115905,
+-0.48057101867127,
+0.61846538806473
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.696,
+"atomic_scale": 1.1244013531363,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "1772387143992243",
+"side": "right",
+"s": 391.2,
+"off": -2.1,
+"day": "2026-11-03",
+"captured_at": 1793690438044,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.18115234375,
+"computed_compass_angle": 41.452389394919,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440386839574,
+35.570962779321
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440372011705,
+35.570972410491
+]
+},
+"computed_rotation": [
+1.2856178273943,
+-0.49316789650052,
+0.60045558510044
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.687,
+"atomic_scale": 1.1243838570914,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "1562109332605056",
+"side": "right",
+"s": 394.9,
+"off": -2.4,
+"day": "2026-11-03",
+"captured_at": 1793690439043,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 306.18115234375,
+"computed_compass_angle": 40.893807963361,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440356062262,
+35.570984596816
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440341467269,
+35.570994240721
+]
+},
+"computed_rotation": [
+1.2877210043242,
+-0.47965400609417,
+0.60090509727305
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.673,
+"atomic_scale": 1.1243778065237,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "2213870876220676",
+"side": "right",
+"s": 398.3,
+"off": -2.5,
+"day": "2026-11-03",
+"captured_at": 1793690440045,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 304.17263793945,
+"computed_compass_angle": 39.029876464802,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440328175585,
+35.571004398349
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.44031221979,
+35.571013989942
+]
+},
+"computed_rotation": [
+1.2865880440479,
+-0.4531654694126,
+0.57774904249132
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.683,
+"atomic_scale": 1.1243789924801,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "2083750345676717",
+"side": "right",
+"s": 401.7,
+"off": -2.3,
+"day": "2026-11-03",
+"captured_at": 1793690441048,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 298.80380249023,
+"computed_compass_angle": 32.465484124375,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440297761958,
+35.571019032745
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440280887521,
+35.571031403098
+]
+},
+"computed_rotation": [
+1.2929815090796,
+-0.37486516922669,
+0.48156202376097
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.663,
+"atomic_scale": 1.1243709907391,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "1361410315929925",
+"side": "right",
+"s": 404.7,
+"off": -1.8,
+"day": "2026-11-03",
+"captured_at": 1793690441841,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 288.63232421875,
+"computed_compass_angle": 20.850228426423,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440297761958,
+35.571019032745
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440250938029,
+35.571044037337
+]
+},
+"computed_rotation": [
+1.3171888482689,
+-0.23146157201018,
+0.32191125603145
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.713,
+"atomic_scale": 1.1519829644288,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "2279277219638166",
+"side": "right",
+"s": 405.7,
+"off": -1.3,
+"day": "2026-11-03",
+"captured_at": 1793690442130,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 284.05862426758,
+"computed_compass_angle": 16.483876126466,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440260471229,
+35.571034154562
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440239031647,
+35.571046470521
+]
+},
+"computed_rotation": [
+1.3188219241488,
+-0.17849873118299,
+0.25992918528028
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.74,
+"atomic_scale": 1.1519870052581,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "1980298640042940",
+"side": "right",
+"s": 408.0,
+"off": -0.1,
+"day": "2026-11-03",
+"captured_at": 1793690442725,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 273.09005737305,
+"computed_compass_angle": 5.7428192849834,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440260471229,
+35.571034154562
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.440210742413,
+35.571049573108
+]
+},
+"computed_rotation": [
+1.3332732201991,
+-0.050593970492579,
+0.10556021825384
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.793,
+"atomic_scale": 1.1520595677354,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+},
+{
+"id": "1030155456785041",
+"side": "right",
+"s": 409.2,
+"off": 0.8,
+"day": "2026-11-03",
+"captured_at": 1793690443041,
+"sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+"compass_angle": 267.28402709961,
+"computed_compass_angle": 359.39693347242,
+"geometry": {
+"type": "Point",
+"coordinates": [
+45.440211785935,
+35.571041550711
+]
+},
+"computed_geometry": {
+"type": "Point",
+"coordinates": [
+45.4401943798,
+35.571049606937
+]
+},
+"computed_rotation": [
+1.3343917454819,
+0.022587847932325,
+0.010841830491118
+],
+"camera_parameters": [
+0.40676186381087,
+-0.00088888204919515,
+0.0010117117784183
+],
+"camera_type": "perspective",
+"width": 4032,
+"height": 3024,
+"quality_score": 0.805,
+"atomic_scale": 1.1520978501438,
+"merge_cc": 1050202928,
+"exif_orientation": 1,
+"cluster": "1782600476345874"
+}
+]
+}
