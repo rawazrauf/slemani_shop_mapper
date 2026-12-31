@@ -52,6 +52,7 @@ for B in O["own"]:
     if not pts: todo.append(f"{side} {i}: corners not read yet"); continue
     d = lean(side, pts[0][0], L[side, i]["floors"]); put(side, i, [G.out(side, *q) for q in pts], [G.out(side, s + d[0], c + d[1]) for s, c in pts], B.get("note", ""))
 
+out.sort(key=lambda q: (q["side"], q["order"]))           # rows and single buildings in the order in which they stand
 for q in out:                                              # where a neighbour's corner sits on this wall, the wall gets a point there, so that both share it in OSM
     c = list(q["p"].exterior.coords)[:-1]
     for r in out:
