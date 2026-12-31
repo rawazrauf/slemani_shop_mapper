@@ -33,3 +33,7 @@
 - #22 (گاردن سیتی / GARDEN CITY, and duplicates #18–#21): residential complex entrance gate arch, not a shop.
 - #51: red Asiacell brand billboard on a cellular tower compound wall, not a shop.
 - #58 (MALIK PHARMACY), #59 (سەنتەری جوانکاری ئەی ئێم), #60 (کلینکی د. عمر بەرزنجی), #61 (د.کەیوان تۆفیق), #62 (چاندنەوەی موو), #64 (دەرمانخانەی شێخان), and their duplicates (#52–#57, #63): stand past 631 m in neighbouring section 588 and are already mapped in OpenStreetMap (ways 1598867372 / 1598867373, nodes 14536309472–14536309479).
+
+## After the check (Claude, 31 Dec 2026)
+- s551_L03 کۆمپانیای خۆری بازیان added: it is readable in cut-outs 11_1611832280599359 and 11_1636130141405299.
+- s551_R04 پێشانگای کرمانج moved across side street 120-64, into R10. All other points follow the corrected outlines.

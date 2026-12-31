@@ -5,6 +5,10 @@ Writes the check picture data/<section>/front_<side>_check.jpg with the walls of
 data/<section>/pins.json lines the picture up with the map; read it off the check picture, where every front should fill its yellow box:
   "move": {"r3/2": 6.5}      metres to move one solved piece along the road (the names are printed), where something shows twice or is missing
   "depth": {"r2/0": -8}      how far the fronts are from where the map has them, for one piece, where the script's own guess (printed as "fronts at") jumps about and signs show twice; try a few and take the one with clean joins
+  "lane": {"r2/0": -3}       where the car really drove, metres from the section's line towards this side (minus: beyond the line). For pieces whose photos Mapillary puts beside the road: buildings then come out too wide, too narrow or twice. Read it off the satellite picture (which carriageway?)
+  "skip": ["l1/1"]           pieces, or numbers of single photos, that spoil the picture: windscreen, sky, a lorry
+  "place": {"1888521292528910": [23.5, -1.3, 12]}      a single photo put where it was taken: metres along, metres from the line towards this side, and how far it is turned from straight across (degrees, anticlockwise). Found by fitting four or more walls that show in it and on the satellite picture. Works for photos of a skipped piece too
+  "front_at": {"left": [[318, 53], [346, 51]]}      metres along, metres from the line: where a front stands that has no outline, such as a gate
   "left": [[61.5, 62], [140, 142.5]]      metres in the picture, metres on the map, for walls that are certain on the satellite picture. In between it is stretched evenly.
 Use few pins, 30 m or more apart: a wall you didn't pin that still fits is a real confirmation."""
 import glob, json, math, os, sys
@@ -23,6 +27,7 @@ def fronts():                                              # c of the building f
     pts = []
     for f in F:
         q = [G.sc(xy(*p))[1:] for p in f["geometry"]["coordinates"][0][:-1]]; e = min(((a, b) for a, b in zip(q, q[1:] + q[:1]) if abs(a[0] - b[0]) > 4), key=lambda e: e[0][1] + e[1][1]); a, b = sorted(e); pts += [(a[0] + .05, a[1]), (b[0] - .05, b[1])]; f["w"] = (a[0], b[0])
+    pts += [tuple(p) for p in PIN.get("front_at", {}).get(side, [])]
     if side in PIN.get("front", {}) or not pts: return np.full(len(S), float(PIN.get("front", {}).get(side, 35)))
     pts.sort(); return np.interp(S, [p[0] for p in pts], [p[1] for p in pts])
 CF = fronts(); FR = np.array([G.out(side, s, c) for s, c in zip(S, CF)])                                                  # the picture surface on the map, metres
@@ -43,13 +48,17 @@ def depth(V, n):                                           # how far the fronts 
             m = P[0][1] & P[1][1]; x, y = P[0][0][m], P[1][0][m]; sc_.append((x * y).sum() / np.sqrt((x * x).sum() * (y * y).sum() + 1) if m.sum() > 3000 else 0)
         tot += np.array(sc_); cnt += 1
     tot = gaussian_filter1d(tot / max(cnt, 1), .8); return float(E[tot.argmax()]), float(tot.max() - np.median(tot))
-RAW, KEY = WD + f"raw_{side}.npz", json.dumps([PIN.get("move", {}), PIN.get("depth", {}), PIN.get("front", {}), CF.round(2).tolist()[::300], CAMS]); old = np.load(RAW) if os.path.exists(RAW) else None; again = old is not None and str(old["key"]) == KEY      # only pins of walls changed: the picture itself is kept
+RAW, KEY = WD + f"raw_{side}.npz", json.dumps([PIN.get("move", {}), PIN.get("depth", {}), PIN.get("front", {}), PIN.get("lane", {}), PIN.get("skip", []), PIN.get("place", {}), PIN.get("front_at", {}), CF.round(2).tolist()[::300], CAMS]); old = np.load(RAW) if os.path.exists(RAW) else None; again = old is not None and str(old["key"]) == KEY      # only pins of walls changed: the picture itself is kept
 CAM = []
 for w in [] if again else sorted(k for k in CAMS if k[0] == side[0]):
     for m in sorted(CAMS[w]):
+        PLACE = PIN.get("place", {}); out_ = os.path.basename(w) + "/" + os.path.basename(m) in PIN.get("skip", [])
+        if out_ and not any(i[0] in PLACE for i in CAMS[w][m]["photos"]): continue
         I = CAMS[w][m]["photos"]; ids = [i[0] for i in I]; R = np.array([i[1] for i in I]).reshape(-1, 3, 3); T = np.array([i[2] for i in I]); C = -np.einsum("nji,nj->ni", R, T)
         up = np.einsum("nji,j->ni", R, UPC).mean(0); up /= np.linalg.norm(up); e1 = C[-1] - C[0]; e1 -= up * (e1 @ up); e1 /= np.linalg.norm(e1); B = np.stack([e1, np.cross(up, e1), up])
-        P = (C @ B.T)[:, :2]; Q = np.array([xy(*VIEW[i]["computed_geometry"]["coordinates"]) for i in ids]); keep = np.ones(len(P), bool)
+        P = (C @ B.T)[:, :2]; Q = np.array([xy(*VIEW[i]["computed_geometry"]["coordinates"]) for i in ids]); lane = PIN.get("lane", {}).get(os.path.basename(w) + "/" + os.path.basename(m))
+        if lane is not None: Q = np.array([G.out(side, G.sc(q)[1], float(lane)) for q in Q])      # Mapillary's positions can lie 30 m beside the road; the car was in its lane
+        keep = np.ones(len(P), bool)
         sg = np.array([G.sc(q)[1] for q in Q]); med = np.array([np.median(sg[max(0, i - 4):i + 5]) for i in range(len(sg))]); keep = np.abs(sg - med) < 12; pc, qc = P @ [1, 1j], Q @ [1, 1j]; km = np.abs(np.r_[0, np.cumsum(np.abs(np.diff(pc)))])
         run = np.abs(np.r_[0, np.cumsum(np.abs(np.diff(np.array([np.median(qc[max(0, i - 2):i + 3].real) + 1j * np.median(qc[max(0, i - 2):i + 3].imag) for i in range(len(qc))]))))]); km = km * (run[-1] / max(km[-1], 1e-9)); pin = PIN.get("move", {}).get(os.path.basename(w) + "/" + os.path.basename(m), 0); fit = []
         if km[-1] < 12: print(os.path.basename(w), os.path.basename(m), len(I), "photos: the car hardly moved, left out"); continue
@@ -58,16 +67,22 @@ for w in [] if again else sorted(k for k in CAMS if k[0] == side[0]):
             for _ in range(5): g_ = g / g.sum(); pm, qm = g_ @ pc, g_ @ qc; a = (g_ * np.conj(pc - pm)) @ (qc - qm) / (g_ @ np.abs(pc - pm) ** 2); err = np.abs(a * (pc - pm) + qm - qc); e0 = np.median(err[g > .1]) + .3; g = np.exp(-((km - km[i]) / 50) ** 2 / 2) * keep / (1 + (err / (2 * e0)) ** 2) ** 2
             fit.append((a, qm - a * pm, err[i]))
         n_err = np.median([f[2] for f in fit]); zc = np.median([abs(f[0]) for f in fit]) * np.array([(B @ c)[2] for c in C]); V = []; cam = np.array(CAMS[w][m]["lens"])
-        if n_err > 6: print(os.path.basename(w), os.path.basename(m), len(I), "photos: doesn't fit the map, left out"); continue
+        if not n_err <= 6: print(os.path.basename(w), os.path.basename(m), len(I), "photos: doesn't fit the map, left out"); continue
         for i, id_ in enumerate(ids):
             a, b, _ = fit[i]; rot = a / abs(a); A = np.array([[rot.real, -rot.imag, 0], [rot.imag, rot.real, 0], [0, 0, 1]]) @ B; q = a * pc[i] + b; s0 = G.sc((q.real, q.imag))[1]; _, _, u = G._at(s0); V.append(dict(id=id_, R=R[i] @ A.T, C=np.array([q.real + u[0] * pin, q.imag + u[1] * pin, zc[i]]), f=cam, s=s0 + pin, drive=os.path.basename(w), file=f"{PH}/{id_}.jpg"))
+        V = [v for v in V if v["id"] in PLACE or not (out_ or v["id"] in PIN.get("skip", []))]
+        if not V: continue
+        for v in V:                                        # single photos put where they were taken
+            if v["id"] in PLACE:
+                s0, c0, h0 = PLACE[v["id"]]; u = np.array(G.out(side, s0, 1)) - np.array(G.out(side, s0, 0)); d = v["R"][2, :2]; t = math.atan2(u[1], u[0]) + math.radians(h0) - math.atan2(d[1], d[0]); v["R"] = v["R"] @ np.array([[math.cos(t), -math.sin(t), 0], [math.sin(t), math.cos(t), 0], [0, 0, 1]]).T; v["C"][:2] = G.out(side, s0, c0); v["s"] = s0
         lo, hi = min(v["s"] for v in V), max(v["s"] for v in V); mids = np.linspace(lo, hi, max(1, round((hi - lo) / 30)) + 1)[:-1] + (hi - lo) / max(1, round((hi - lo) / 30)) / 2; got = []
         for x in mids:
             L_ = [v for v in V if abs(v["s"] - x) < 24]; n_ = np.array(G.out(side, x, 1)) - np.array(G.out(side, x, 0)); got.append((x, *depth(L_, n_)))
         w_ = np.array([max(1e-3, g[2] - .015) for g in got]); D_ = np.array([g[1] for g in got])
         far = PIN.get("depth", {}).get(os.path.basename(w) + "/" + os.path.basename(m))
+        if far is None and lane is not None: far = 0      # with the car in its lane the fronts are where the outlines have them
         if far is not None: D_ = np.full(len(got), float(far)); w_ = np.ones(len(got))
-        for v in V: q = w_ * np.exp(-((mids - v["s"]) / 18) ** 2 / 2); dc = float(q @ D_ / q.sum()); n_ = np.array(G.out(side, v["s"], 1)) - np.array(G.out(side, v["s"], 0)); v["C"][:2] -= n_ * dc
+        for v in [v for v in V if v["id"] not in PLACE]: q = w_ * np.exp(-((mids - v["s"]) / 18) ** 2 / 2); dc = float(q @ D_ / q.sum()); n_ = np.array(G.out(side, v["s"], 1)) - np.array(G.out(side, v["s"], 0)); v["C"][:2] -= n_ * dc
         print(os.path.basename(w), os.path.basename(m), len(I), "photos,", round(lo), "to", round(hi), "m, off the map by", round(float(n_err), 1), "m, pin", pin, "| fronts at:", " ".join(f"{x:.0f}:{d:+.1f}({c:.2f})" for x, d, c in got)); CAM += V
 CAM.sort(key=lambda c: c["s"]); print(*([len(CAM), "photos on the map,", side] if not again else ["only the pins of walls changed", side])); n = len(S)
 def make():

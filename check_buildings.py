@@ -16,7 +16,7 @@ for side in ("left", "right"):
         if set(b) != KEYS: bad.append(f"{t}: fields differ: {sorted(set(b) ^ KEYS)}"); continue
         if not all(isinstance(b[k], (int, float)) for k in ("from_m", "to_m")) or b["to_m"] <= b["from_m"]: bad.append(f"{t}: from_m has to be smaller than to_m"); continue
         if end is None:
-            if not -30 <= b["from_m"] <= 6: bad.append(f"{t}: the first entry starts at about 0 m, or before it (down to -30) if a building with one of our signs stands there")
+            if not -50 <= b["from_m"] <= 6: bad.append(f"{t}: the first entry starts at about 0 m, or before it (down to -50) if a building with one of our signs stands there")
         elif abs(b["from_m"] - end) > 6: bad.append(f"{t}: starts at {b['from_m']} m, but the one before ends at {end} m")
         end = b["to_m"]
         if b["what"] not in ("building", "gap"): bad.append(f"{t}: what is building or gap")

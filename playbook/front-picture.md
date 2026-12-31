@@ -61,6 +61,10 @@ Stop when every front fills its box within 1.5 m, or when you can't do better. B
 
 **A black stretch?** Say so in the report, with the metres. Then look in `views.json` for photos of other days that look at that side there. `front_gap.py` puts single photos into the picture; `data/s291/front_gap_right.json` is an example. A section with a black stretch isn't ready for the mapper.
 
+**Buildings too wide, too narrow or twice, along a whole drive?** Then the car isn't where Mapillary says (section 551: up to 30 m beside the road). Read off the satellite picture in which lane it drove and write `"lane": {"r2/0": -3}`: metres from the section's line towards this side, minus if beyond it. To test it: a corner that shows in three photos has to come out where its roof is. Also there: `skip` (pieces or photos that show windscreen or sky), `front_at` (a front without an outline, such as a gate), `place` (one photo put in by hand, when a lorry hides the row). `front_strip.py` explains each at its top.
+
+**Count the buildings from both ends before you trust a match.** In 551 the row began one building too far east, and every check said "complete". A building's width in several photos gives it away.
+
 ## 4. Report: `data/s198/front_report.md`
 1. **Pins:** for each one, the numbers and what you saw there ("left 142.5: wall between the white hotel and the brown house").
 2. **Walls that look wrong in the outlines:** which two buildings, where the wall is now, where you see it, how sure you are.
