@@ -8,6 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="mapbox.js?v=3"></script>
 <script src="photo.js?v=1"></script>
+<script src="match.js?v=1"></script>
 <style>
 :root{--bg:#17191e;--panel:#1f2229;--line:#363b46;--fg:#f1f2f4;--mut:#a3a9b5;--acc:#3f86f5;--ok:#1f9d55;--warn:#f0b429;--sel:#ffe14d}
 *{box-sizing:border-box;min-width:0}
@@ -32,7 +33,7 @@ input:not([type=checkbox]),textarea,.f select{font:inherit;color:inherit;width:1
 .pin.sel{width:26px;height:26px;margin:-13px 0 0 -13px;border:4px solid var(--sel);box-shadow:0 0 0 2px #000}
 #toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#000e;border:1px solid var(--line);padding:10px 14px;border-radius:10px;display:none;z-index:3000;width:max-content;max-width:92vw}
 dialog{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:16px;width:min(560px,94vw);max-height:88dvh;overflow:auto}dialog::backdrop{background:#000a}
-#sum{list-style:none;padding:0}#sum li{border-top:1px solid var(--line);padding:6px 0}#sum small{display:block;color:var(--mut);overflow-wrap:anywhere}
+#sum{list-style:none;padding:0}#sum li{border-top:1px solid var(--line);padding:6px 0}#held{list-style:none;padding:0}#held li{margin-bottom:6px}#held .b{width:100%;text-align:start}#sum small,#held small{display:block;color:var(--mut);overflow-wrap:anywhere}
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
 #lv{display:flex;gap:6px;flex-wrap:wrap}#lv button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 0;flex:1 1 38px;max-width:64px}#lv .on{border-color:var(--sel);color:var(--sel);font-weight:600}textarea{resize:vertical;display:block}
 .views{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px;padding:2px}.views button{flex:0 0 112px;padding:0;background:var(--panel);border:2px solid var(--line);border-radius:9px;overflow:hidden;font-size:12px;line-height:1.35;color:var(--mut)}#pics .views img{height:94px;object-fit:cover;border-radius:0;margin:0}.views .none{height:94px;display:grid;place-items:center;padding:6px}.views b{display:block;color:var(--fg);font-weight:600;min-height:1.35em}.views .on{border-color:var(--sel)}.views .on b{color:var(--sel)}.views .big{outline:2px solid var(--acc)}
@@ -61,10 +62,10 @@ const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 function toast(m, ms = 4000) { const t = $("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => (t.style.display = "none"), ms); }
 const sid = new URLSearchParams(location.search).get("s") || "s198", KEY = "ssm_shops_" + sid;
 const MAIN = ["shop", "amenity", "office", "tourism", "leisure", "healthcare", "craft"], FIELDS = ["name", "name:ckb", "name:ar", "name:en", "tag", "level", "phone", "check_date", "mapillary", "more"];
-let TYPES = [], VIEWS = null, S = [], D = load(KEY, {}), i = 0, osm = { nodes: [], ways: [], N: new Map() }, uploading = false;
+let TYPES = [], VIEWS = null, S = [], D = load(KEY, {}), i = 0, osm = { at: 0, nodes: [], ways: [], areas: [], N: new Map() }, reads = 0, uploading = false;
 
 // ---------- a shop: the checked list plus his changes ----------
-const cur = (s) => { const d = { ...Object.fromEntries(FIELDS.map((k) => [k, s[k] || ""])), lat: s.lat, lon: s.lon, v: "", ...D[s.id] };
+const cur = (s) => { const d = { ...Object.fromEntries(FIELDS.map((k) => [k, s[k] || ""])), lat: s.lat, lon: s.lon, node: s.node, v: "", ...D[s.id] };
   if (d.tag === "shop=hairdresser" && !(D[s.id] || {}).tag && /barber|سەرتاش/i.test(d.name)) d.tag = "shop=hairdresser; hairdresser=barber";
   if (/^amenity=(pharmacy|dentist|doctors|clinic)$/.test(d.tag)) d.tag += "; healthcare=" + d.tag.slice(8).replace("doctors", "doctor"); return d; };
 // a type is one tag or several: "amenity=fast_food; cuisine=kebab;pizza". types.json is the same list as on the Jamal Erfan page, plus what the sections needed
@@ -72,7 +73,10 @@ const pairs = (x) => x.split(/[;\n]\s*(?=[\w:-]+\s*=)/).map((p) => { const n = p
 const typeOf = (tag) => { const p = pairs(tag); return TYPES.findIndex((x) => Object.keys(x.t).length === p.length && p.every(([k, v]) => x.t[k] === v)); };
 const okTag = ([k, v]) => /^[a-z][\w:-]*$/.test(k) && v !== "", okType = (tag) => { const p = pairs(tag); return p.length > 0 && p.every(okTag) && p.some(([k]) => MAIN.includes(k)); };
 const set = (s, o) => { D[s.id] = { ...D[s.id], ...o }; store(KEY, D); };
-const phone = (p) => p.split(";").map((x) => x.trim()).filter(Boolean).map((x) => { const d = x.replace(/[^\d+]/g, ""); return /^07\d{9}$/.test(d) ? `+964 ${d.slice(1, 4)} ${d.slice(4, 7)} ${d.slice(7)}` : x; }).join(";");
+// one Iraqi number as OSM wants it: a mobile, or a landline of Slemani (053). "" if it is neither
+const iraqi = (x) => { let d = MATCH.digits(x).replace(/\p{Cf}/gu, ""); if (!/^[\d\s+().\-–]+$/.test(d)) return ""; d = d.replace(/\D/g, ""); if (/^(00)?964/.test(d)) d = d.replace(/^(00)?9640?/, "0"); return /^07\d{9}$/.test(d) ? `+964 ${d.slice(1, 4)} ${d.slice(4, 7)} ${d.slice(7)}` : /^053\d{7}$/.test(d) ? `+964 53 ${d.slice(3, 6)} ${d.slice(6)}` : ""; };
+// several: with ; between them. A comma or slash separates only whole numbers, because "0770 123 4567/8" is something else
+const phone = (p) => p.split(/[;؛]/).map((x) => x.trim()).filter(Boolean).flatMap((x) => { const q = x.split(/[,،/\n]/).filter((y) => y.trim()).map(iraqi); return q.length && q.every(Boolean) ? q : [x]; }).join(";");
 function tagsOf(s) {
   const d = cur(s), t = {};
   for (const k of ["name", "name:ckb", "name:ar", "name:en"]) if (d[k].trim()) t[k] = d[k].trim();
@@ -87,18 +91,22 @@ function merged(was, s) {
   const t = tagsOf(s), out = { ...was };
   if (MAIN.some((k) => t[k])) for (const k of MAIN) if (!t[k]) delete out[k];
   // never lose the only Kurdish or Arabic name a point has
-  if (/[\u0600-\u06ff]/.test(was.name || "") && ![t.name, t["name:ckb"], t["name:ar"]].some((x) => /[\u0600-\u06ff]/.test(x || ""))) out.alt_name = was.name;
+  const lost = /[\u0600-\u06ff]/.test(was.name || "") && ![t.name, t["name:ckb"], t["name:ar"]].some((x) => /[\u0600-\u06ff]/.test(x || "")) ? was.name : "";
+  const alt = [...new Set([was.alt_name, t.alt_name, lost].flatMap((x) => (x || "").split(";")).map((x) => x.trim()).filter(Boolean))].join(";"), mine = D[s.id] || {}, digits = (x) => MATCH.digits(x).replace(/\D/g, "").replace(/^(00)?964/, "").replace(/^0/, "");
+  if (alt && alt.length <= 255) t.alt_name = alt; else if (was.alt_name) t.alt_name = was.alt_name;
+  // as on the Jamal Erfan page: another number, or a newer date with its photo, stays unless the mapper chose ours here
+  if (was.phone && t.phone && mine.phone === undefined && digits(was.phone) !== digits(t.phone)) delete t.phone;
+  if (was.check_date > t.check_date) { delete t.check_date; if (was.mapillary && !mine.mapillary) delete t.mapillary; }
   return { ...out, ...t };
 }
-const away = (a, b) => Math.hypot((a.lat - b.lat) * 111195, (a.lon - b.lon) * 90400);
-const norm = (x) => String(x || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
-const names = (t) => ["name", "name:en", "name:ckb", "name:ar"].map((k) => norm(t[k])).filter(Boolean);
-const alike = (a, b) => names(a).some((x) => names(b).some((y) => x === y || (Math.min(x.length, y.length) >= 4 && (x.includes(y) || y.includes(x)))));
+// a: a point or an area of OSM, b: a shop
+const away = (a, b) => (a.ring ? MATCH.toRing(b, a.ring) : MATCH.away(a, b)), osmId = (e) => (e.way ? "way/" + e.way : "node/" + e.id), called = (e) => e.tags.name || e.tags["name:en"] || e.tags["name:ckb"] || e.tags["name:ar"] || "no name";
+const older = (s) => (s.existing_node && !cur(s).apart && osm.N.get(s.existing_node)) || null;   // the older OSM point this shop updates, unless the mapper said it is another shop
 const isShop = (t) => MAIN.some((k) => t[k]) && !["place_of_worship", "parking", "bench", "waste_basket"].includes(t.amenity);
-// already in OSM: uploaded from here, or a point with this photo, or a checked point of the same name right there
+// already in OSM: uploaded from here, or a checked point that is this shop (match.js)
 function inOsm(s) {
-  const t = tagsOf(s), d = cur(s);
-  return osm.nodes.find((e) => e.id === d.node) || osm.nodes.find((e) => e.tags.check_date && isShop(e.tags) && ((e.tags.mapillary === d.mapillary && e.tags.name === t.name) || (away(e, d) < 15 && alike(e.tags, t))));
+  const d = cur(s);
+  return osm.nodes.find((e) => e.id === d.node) || osm.nodes.find((e) => e.tags.check_date && isShop(e.tags) && MATCH.isIn(e, d));
 }
 // the photo in use: for a shop in OSM the one noted for it, else the one OSM has
 const nodeOf = (s) => (inOsm(s) || {}).id || cur(s).node || 0, osmPic = (s) => ((inOsm(s) || { tags: {} }).tags.mapillary) || "";
@@ -164,19 +172,19 @@ function link(s, id, on) { const d = cur(s), day = on || takenOn(id);
   set(s, { mapillary: id, check_date: newer(d.check_date, day), v: "" }); toast(day ? `Photo of ${dayName(day)} linked` : "Photo linked. If it's newer than “Last seen”, change that date too.", 5000); }
 const LABEL = { name: "name=", "name:ckb": "Kurdish", "name:ar": "Arabic", "name:en": "English", tag: "Type", level: "Floor", phone: "Phone", more: "More tags", check_date: "Last seen", mapillary: "Photo" };
 function panel(s) {
-  const d = cur(s), e = inOsm(s), up = state(s) === "up", was = s.existing_node && osm.N.get(s.existing_node);
+  const d = cur(s), e = inOsm(s), up = state(s) === "up", was = older(s);
   let h = "";
   if (up) h += `<div class="note in">In OSM ✓${e ? ` (point ${e.id})` : ""}</div>`;
   else {
-    if (d.held) h += `<div class="note">${esc(d.held)}</div>`;
+    if (d.held) h += `<div class="note">${esc(d.held)}${d.far && was ? `<br><button class="b" id="apart" style="margin-top:6px">It's another shop: add a new point</button>` : ""}</div>`;
     if (s.why) h += `<div class="note">${esc(s.why)}</div>`;
     if (was) { const now = merged(was.tags, s); h += `<div class="note">Updates an older OSM point, no second one:<br>${[...new Set([...Object.keys(was.tags), ...MAIN])].filter((k) => was.tags[k] && was.tags[k] !== now[k] && !k.startsWith("addr:")).map((k) => `${esc(k)}: <bdi>${esc(was.tags[k])}</bdi> → <bdi>${esc(now[k] || "removed")}</bdi>`).join("<br>") || "only new tags are added"}</div>`; }
-    else if (s.existing_node && osm.nodes.length) h += `<div class="note">The older point ${s.existing_node} is gone from OSM, so a new one is added.</div>`;
-    const near = osm.nodes.filter((o) => isShop(o.tags) && !S.some((q) => q.existing_node === o.id) && away(o, d) < 15);
-    if (near.length) h += `<div class="note">Already in OSM within 15 m (check it isn't the same place):<br>${near.slice(0, 4).map((o) => `<a href="${CONFIG.OSM_URL}/node/${o.id}" target="_blank" rel="noopener" style="color:var(--acc)"><bdi>${esc(o.tags.name || o.tags["name:en"] || "no name")}</bdi></a> · ${esc(MAIN.filter((k) => o.tags[k]).map((k) => k + "=" + o.tags[k]).join(" "))} · ${Math.round(away(o, d))} m`).join("<br>")}</div>`;
+    else if (s.existing_node && !d.apart && osm.nodes.length) h += `<div class="note">The older point ${s.existing_node} is gone from OSM, so a new one is added.</div>`;
+    const near = [...osm.nodes.filter((o) => isShop(o.tags) && !S.some((q) => q.existing_node === o.id)), ...osm.areas.filter((o) => o.tags.building)].filter((o) => away(o, d) < 15).sort((a, b) => away(a, d) - away(b, d));
+    if (near.length) h += `<div class="note">Already in OSM within 15 m (check it isn't the same place):<br>${near.slice(0, 4).map((o) => `<a href="${CONFIG.OSM_URL}/${osmId(o)}" target="_blank" rel="noopener" style="color:var(--acc)"><bdi>${esc(called(o))}</bdi></a> · ${esc(MAIN.filter((k) => o.tags[k]).map((k) => k + "=" + o.tags[k]).join(" "))} · ${Math.round(away(o, d))} m`).join("<br>")}</div>`;
   }
   h += `<div class="mut" style="margin-bottom:8px">${esc(s.note)}<br>Seen ${esc(d.check_date)} · ${esc(s.side)} side</div>`;
-  $("info").innerHTML = h;
+  $("info").innerHTML = h; if ($("apart")) $("apart").onclick = () => { set(s, { apart: 1, held: "", v: "" }); draw(); };
   const dis = up ? "disabled" : "", ti = typeOf(d.tag), g = {}; TYPES.forEach((t, n) => (g[t.g] = g[t.g] || []).push([n, t]));
   const input = (k, more = "") => `<input data-k="${k}" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(d[k])}" ${dis} ${more}>`;
   const FIELD = { tag: () => `<label class="f"><span>Type</span><select id="fType" ${dis}><option value="">Choose a type…</option>${Object.entries(g).map(([k, v]) => `<optgroup label="${esc(k)}">${v.map(([n, t]) => `<option value="${n}">${esc(t.l)}</option>`).join("")}</optgroup>`).join("")}<option value="x">Other tag…</option></select></label><label class="f" id="oRow"><span></span>${input("tag", 'placeholder="key=value" aria-label="Other tag"')}</label>`,
@@ -204,16 +212,19 @@ function count() {
 function draw() { panel(S[i]); count(); drawMap(); }
 function go(n) { i = Math.max(0, Math.min(S.length - 1, n)); $("pick").value = i; store(KEY + "_at", i); photos(S[i]); draw(); map.setView([cur(S[i]).lat, cur(S[i]).lon], Math.max(map.getZoom(), 19.5), { animate: false }); scrollTo(0, 0); }
 $("prev").onclick = () => go(i - 1); $("next").onclick = () => go(i + 1); $("pick").onchange = (e) => go(+e.target.value);
-$("bOk").onclick = () => { const s = S[i]; if (!okType(cur(s).tag)) return toast(cur(s).tag.trim() ? "The other tag must look like shop=clothes" : "Choose a type first"); if (!pairs(cur(s).more).every(okTag)) return toast("More tags: one key=value per line"); set(s, { v: "q", held: "" }); go(i + 1); };
+$("bOk").onclick = () => { const s = S[i]; if (!okType(cur(s).tag)) return toast(cur(s).tag.trim() ? "The other tag must look like shop=clothes" : "Choose a type first"); if (!pairs(cur(s).more).every(okTag)) return toast("More tags: one key=value per line"); set(s, { v: "q", held: "" }); const left = (q) => ["", "look"].includes(state(q)), n = S.findIndex((q, k) => k > i && left(q)), m = n < 0 ? S.findIndex(left) : n; if (m >= 0) return go(m); draw(); toast("All checked. Upload sends the ticked ones to OSM."); };
 $("bNo").onclick = () => { const s = S[i]; set(s, { v: cur(s).v === "no" ? "" : "no" }); draw(); };
 
 // ---------- OSM ----------
-async function getJson(path) { const r = await fetch(`${CONFIG.API_URL}/api/0.6/${path}`, { cache: "no-store" }); if (!r.ok) throw new Error("OSM answered " + r.status); return r.json(); }
+async function getJson(path, mayBeGone) { const r = await fetch(`${CONFIG.API_URL}/api/0.6/${path}`, { cache: "no-store" }); if (mayBeGone && (r.status === 410 || r.status === 404)) return null; if (!r.ok) throw new Error("OSM answered " + r.status); return r.json(); }
 async function readOsm() {
-  const la = S.map((s) => cur(s).lat), lo = S.map((s) => cur(s).lon), p = .0005;
+  const at = ++reads, la = S.map((s) => cur(s).lat), lo = S.map((s) => cur(s).lon), p = .0005;
   const E = (await getJson(`map.json?bbox=${Math.min(...lo) - p},${Math.min(...la) - p},${Math.max(...lo) + p},${Math.max(...la) + p}`)).elements;
-  const N = new Map(E.filter((e) => e.type === "node").map((e) => [e.id, { ...e, tags: e.tags || {} }]));
-  osm = { N, nodes: [...N.values()].filter((e) => Object.keys(e.tags).length), ways: E.filter((w) => w.type === "way" && w.tags && w.tags.building).map((w) => w.nodes.map((n) => N.get(n)).filter(Boolean).map((n) => [n.lat, n.lon])) };
+  const N = new Map(E.filter((e) => e.type === "node").map((e) => [e.id, { ...e, tags: e.tags || {} }])), nodes = [...N.values()].filter((e) => Object.keys(e.tags).length);
+  const W = E.filter((w) => w.type === "way" && w.tags).map((w) => ({ way: w.id, tags: w.tags, ring: w.nodes.map((n) => N.get(n)).filter(Boolean).map((n) => [n.lat, n.lon]) }));
+  // an older point that isn't in the box: moved away, or deleted?
+  for (const id of S.map((s) => s.existing_node).filter((id) => id && !N.has(id))) { const e = await getJson(`node/${id}.json`, true); if (e && e.elements[0].visible !== false) N.set(id, { ...e.elements[0], tags: e.elements[0].tags || {} }); }
+  if (at > osm.at) osm = { at, N, nodes, ways: W.filter((w) => w.tags.building).map((w) => w.ring), areas: W.filter((w) => w.ring.length > 2 && isShop(w.tags)) };   // a slower, older answer never replaces a newer one
 }
 
 // ---------- login and upload ----------
@@ -226,24 +237,30 @@ async function login() {   // OAuth 2 with PKCE; index.html receives the answer 
 }
 $("login").onclick = () => (load(CONFIG.TOKEN_KEY, null) ? toast("You're logged in to OSM") : login());
 function dialog(h, ok) { const d = $("dlg"); d.innerHTML = h + `<div class="row"><button class="b" id="dx">${ok ? "Cancel" : "Close"}</button>${ok ? '<button class="b ok" id="dok">Upload to OSM</button>' : ""}</div>`; d.showModal(); d.scrollTop = 0; $("dx").onclick = () => d.close(); if (ok) $("dok").onclick = () => { d.close(); ok(); }; }
-// read OSM again and hold back anything that now looks mapped, or a point that is part of a line
+// read OSM again and hold back anything that now looks mapped, or a point that is part of a line. Ticking a held shop again allows that one reason (allow), not the next
+const FAR = 60;   // metres: an older point further away than this was moved by somebody
 async function check(list) {
   await readOsm(); const ok = [];
   for (const s of list) {
     if (inOsm(s)) continue;
-    const d = cur(s), t = tagsOf(s), was = s.existing_node && osm.N.get(s.existing_node);
-    let why = "";
-    if (was) { if ((await getJson(`node/${was.id}/ways.json`)).elements.length) why = "The older point is part of a line or outline. In iD, select it and choose Extract first."; }
-    else { const twin = osm.nodes.find((e) => isShop(e.tags) && away(e, d) < 60 && alike(e.tags, t)); if (twin && !d.allow) why = `OSM already has “${twin.tags.name || twin.tags["name:en"]}” ${Math.round(away(twin, d))} m away (point ${twin.id}). If it's another shop, tick this one again.`; }
-    if (why) set(s, { v: "", held: why, allow: !was }); else ok.push(s);
+    const d = cur(s), t = tagsOf(s), was = older(s), allow = Array.isArray(d.allow) ? d.allow : [];
+    let why = "", key = "", far = 0;
+    if (was) {
+      if ((await getJson(`node/${was.id}/ways.json`)).elements.length) why = "The older point is part of a line or outline. In iD, select it and choose Extract first.";
+      else if (away(was, d) > FAR && !allow.includes(osmId(was))) { far = 1; key = osmId(was); why = `The older point ${was.id} (“${called(was)}”) is now ${Math.round(away(was, d))} m away. If it's the same shop, tick this one again: it's updated where it is now.`; }   // an earlier drag of the pin doesn't count: it was before the move
+    } else {
+      const twin = [...osm.nodes.filter((e) => isShop(e.tags)), ...osm.areas].filter((e) => away(e, d) < FAR && !allow.includes(osmId(e)) && (MATCH.like(e.tags, t) || (away(e, d) < 15 && e.tags.mapillary === d.mapillary && !MATCH.names(e.tags).length && !MATCH.names(t).length))).sort((a, b) => away(a, d) - away(b, d))[0];
+      if (twin) { key = osmId(twin); why = `OSM already has “${called(twin)}” ${Math.round(away(twin, d))} m away (${twin.way ? "outline " + twin.way : "point " + twin.id}). If it's another shop, tick this one again.`; }
+    }
+    if (why) set(s, { v: "", held: why, far, allow: key ? [...allow, key] : allow, ...(far && { moved: 0 }) }); else ok.push(s);
   }
   return ok;
 }
 const xml = (t) => Object.entries(t).map(([k, v]) => `<tag k="${esc(k)}" v="${esc(v)}"/>`).join("");
 function change(list, cs) {
   let create = "", modify = "";
-  list.forEach((s, n) => { const d = cur(s), was = s.existing_node && osm.N.get(s.existing_node);
-    if (was) { const move = d.moved || away(was, d) >= 8; modify += `<node id="${was.id}" version="${was.version}" changeset="${cs}" lat="${move ? d.lat : was.lat}" lon="${move ? d.lon : was.lon}">${xml(merged(was.tags, s))}</node>`; }
+  list.forEach((s, n) => { const d = cur(s), was = older(s);
+    if (was) { const m = away(was, d), move = d.moved || (m >= 8 && m <= FAR); modify += `<node id="${was.id}" version="${was.version}" changeset="${cs}" lat="${move ? d.lat : was.lat}" lon="${move ? d.lon : was.lon}">${xml(merged(was.tags, s))}</node>`; }
     else create += `<node id="${-(n + 1)}" changeset="${cs}" lat="${d.lat}" lon="${d.lon}">${xml(tagsOf(s))}</node>`; });
   return `<osmChange version="0.6" generator="Slemani Shop Mapper"><create>${create}</create><modify>${modify}</modify></osmChange>`;
 }
@@ -252,25 +269,28 @@ async function api(method, path, body) {
   if (!r.ok) { if (r.status === 401) { localStorage.removeItem(CONFIG.TOKEN_KEY); showLogin(); } const e = new Error(`${r.status} ${(await r.text()).slice(0, 200)}`); e.status = r.status; throw e; }
   return r.text();
 }
+const count1 = (n) => `${n} shop${n === 1 ? "" : "s"}`;
+function comment(L) { const old = L.filter(older).length, add = L.length - old, where = L[0]["addr:street:en"] || L[0]["addr:street"] || "section " + sid.slice(1); return `${add ? `Add ${count1(add)}` : ""}${old ? `${add ? ", update " : "Update "}${count1(old)}` : ""} on ${where}, Slemani, from street-level photos`; }
 $("bUp").onclick = async () => {
   if (!load(CONFIG.TOKEN_KEY, null)) return login();
   const all = S.filter((s) => state(s) === "q"), batch = all.slice(0, CONFIG.BATCH_MAX); toast("Reading OSM again…", 20000);
   let ok; try { ok = await check(batch); } catch (e) { return toast("Couldn't check OSM, so nothing was uploaded: " + e.message, 8000); }
   $("toast").style.display = "none"; draw();
-  const held = batch.length - ok.length;
-  if (!ok.length) return dialog(`<h2>Nothing to upload</h2><p>${held} held back or already in OSM. The shop's card says why.</p>`);
-  const updates = ok.filter((s) => s.existing_node && osm.N.get(s.existing_node)).length, com = `Add ${ok.length} shops on ${ok[0]["addr:street:en"] || ok[0]["addr:street"] || "section " + sid.slice(1)}, Slemani, from street-level photos`;
-  dialog(`<h2>Upload ${ok.length} shops?</h2><p>${ok.length - updates} new, ${updates} older points updated.${held ? ` ${held} held back.` : ""}${all.length > batch.length ? ` ${all.length - batch.length} more go in the next upload.` : ""}</p><ul id="sum">${ok.map((s) => `<li><bdi>${esc(cur(s).name || cur(s).tag)}</bdi><small>${esc(Object.entries(tagsOf(s)).filter(([k]) => !k.startsWith("addr:")).map(([k, v]) => k + "=" + v).join(", "))}</small></li>`).join("")}</ul><label>Changeset comment<input id="fCom" value="${esc(com)}"></label>`, () => send(ok, $("fCom").value.trim() || com));
+  const held = batch.filter((s) => !ok.includes(s) && cur(s).held && state(s) !== "up"), there = batch.length - ok.length - held.length, open = () => $("dlg").querySelectorAll("[data-n]").forEach((b) => (b.onclick = () => { $("dlg").close(); go(+b.dataset.n); }));
+  const back = `${there ? `<p>${there} already in OSM.</p>` : ""}${held.length ? `<p>${held.length} held back. Tap one to look at it:</p><ul id="held">${held.map((s) => `<li><button class="b" data-n="${S.indexOf(s)}"><bdi>${esc(cur(s).name || cur(s).tag)}</bdi><small>${esc(cur(s).held)}</small></button></li>`).join("")}</ul>` : ""}`;
+  if (!ok.length) { dialog(`<h2>Nothing to upload</h2>${back}`); return open(); }
+  const updates = ok.filter(older).length, com = comment(ok);
+  dialog(`<h2>Upload ${count1(ok.length)}?</h2><p>${ok.length - updates} new, ${updates} older points updated.${all.length > batch.length ? ` ${all.length - batch.length} more go in the next upload.` : ""}</p>${back}<ul id="sum">${ok.map((s) => `<li><bdi>${esc(cur(s).name || cur(s).tag)}</bdi><small>${esc(Object.entries(older(s) ? merged(older(s).tags, s) : tagsOf(s)).filter(([k]) => !k.startsWith("addr:")).map(([k, v]) => k + "=" + v).join(", "))}</small></li>`).join("")}</ul><label>Changeset comment<input id="fCom" value="${esc(com)}"></label>`, () => { const c = $("fCom").value.trim(); send(ok, c === com ? "" : c); }); open();
 };
-async function send(ok, comment) {
+async function send(ok, own) {   // own: the mapper's changeset comment, if it was changed
   uploading = true; count(); toast("Uploading…", 30000); let cs = "", sending = false;
   try {
-    ok = await check(ok); if (!ok.length) return toast("Nothing was uploaded: OSM changed just now.");
-    cs = (await api("PUT", "changeset/create", `<osm><changeset>${xml({ created_by: "Slemani Shop Mapper", comment, source: "Mapillary", imagery_used: "Mapillary Images", hashtags: "#SlemaniShopMapper" })}</changeset></osm>`)).trim();
+    const asked = ok.length; ok = await check(ok); if (!ok.length) return toast("Nothing was uploaded: OSM changed just now."); const less = asked - ok.length;
+    cs = (await api("PUT", "changeset/create", `<osm><changeset>${xml({ created_by: "Slemani Shop Mapper", comment: own || comment(ok), source: "Mapillary", imagery_used: "Mapillary Images", hashtags: "#SlemaniShopMapper" })}</changeset></osm>`)).trim();
     sending = true;
     const doc = new DOMParser().parseFromString(await api("POST", `changeset/${cs}/upload`, change(ok, cs)), "text/xml");
-    ok.forEach((s, n) => { const was = s.existing_node && osm.N.get(s.existing_node), made = doc.querySelector(`node[old_id="${-(n + 1)}"]`); set(s, { v: "up", cs, node: was ? was.id : made ? +made.getAttribute("new_id") : 0 }); });
-    toast(`Uploaded ${ok.length} shops. Changeset ${cs}.`, 10000);
+    ok.forEach((s, n) => { const was = older(s), made = doc.querySelector(`node[old_id="${-(n + 1)}"]`); set(s, { v: "up", cs, node: was ? was.id : made ? +made.getAttribute("new_id") : 0 }); });
+    toast(`Uploaded ${count1(ok.length)}. Changeset ${cs}.${less ? ` ${less} left out, because OSM changed just now.` : ""}`, 10000);
   } catch (e) {
     toast(sending && !e.status ? `The connection dropped during changeset ${cs}. Look at your OSM history before uploading again.` : "Upload failed, nothing was changed: " + e.message, 12000);
   } finally {

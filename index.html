@@ -32,6 +32,7 @@ footer{color:var(--mut);padding-top:4px;padding-bottom:max(24px,env(safe-area-in
   <p>Things drop off this list by themselves once they're in OpenStreetMap.</p>
 </footer>
 <div id="toast" role="status"></div>
+<script src="match.js?v=1"></script>
 <script>
 "use strict";
 const CONFIG = { OSM_URL: "https://www.openstreetmap.org", API_URL: "https://api.openstreetmap.org", TOKEN_KEY: "ssm_osm_token", REPO: "rawazrauf/slemani_shop_mapper",
@@ -67,10 +68,8 @@ function covered(d, W) {   // is most of this drafted building on a building tha
   for (let i = .5; i < 12; i++) for (let j = .5; j < 12; j++) { const p = [a + ((b - a) * i) / 12, c + ((e - c) * j) / 12]; if (!inside(p, d)) continue; n++; W.forEach((w, k) => { if (inside(p, w)) hit.set(k, (hit.get(k) || 0) + 1); }); }
   return n > 0 && Math.max(0, ...hit.values()) / n >= .5;
 }
-const away = (a, b) => Math.hypot((a.lat - b.lat) * 111195, (a.lon - b.lon) * 90400), norm = (x) => String(x || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ""), names = (t) => ["name", "name:en", "name:ckb", "name:ar"].map((k) => norm(t[k])).filter(Boolean);
-const alike = (a, b) => names(a).some((x) => names(b).some((y) => x === y || (Math.min(x.length, y.length) >= 4 && (x.includes(y) || y.includes(x)))));
 async function fixed(f) {   // was the thing changed, or taken away, since it was put on the list?
-  if (f.poi) { const d = .0009, E = await osm(`map.json?bbox=${f.lon - d},${f.lat - d},${f.lon + d},${f.lat + d}`); return E.some((e) => e.type === "node" && e.tags && norm(e.tags.name) === norm(f.poi)); }
+  if (f.poi) { const d = .0009, E = await osm(`map.json?bbox=${f.lon - d},${f.lat - d},${f.lon + d},${f.lat + d}`); return E.some((e) => e.type === "node" && e.tags && MATCH.norm(e.tags.name) === MATCH.norm(f.poi)); }
   const E = await osm(f.way ? `way/${f.way}/full.json` : `node/${f.node}.json`); return !E || E.some((e) => e.visible === false || e.timestamp > f.since);
 }
 async function section(id) {
@@ -78,7 +77,7 @@ async function section(id) {
   const la = all.map((p) => p[0]), lo = all.map((p) => p[1]), E = await osm(`map.json?bbox=${Math.min(...lo) - m},${Math.min(...la) - m},${Math.max(...lo) + m},${Math.max(...la) + m}`), N = new Map(E.filter((e) => e.type === "node").map((e) => [e.id, e]));
   const W = E.filter((e) => e.type === "way" && e.tags && e.tags.building).map((w) => w.nodes.map((n) => N.get(n)).filter(Boolean).map((n) => [n.lat, n.lon])), P = [...N.values()].filter((e) => e.tags && e.tags.check_date && MAIN.some((k) => e.tags[k]));
   const mb = (load("ssm_section_" + id, null) || {}).b || {}, ms = load("ssm_shops_" + id, {});   // his ticks on this device
-  const bl = D.filter((d) => (mb[d.id] || {}).st !== "no" && !covered(d.q, W)), sl = (S || []).filter((s) => { const d = { ...s, ...ms[s.id] }; return d.v !== "no" && !P.some((e) => e.id === d.node || (e.tags.mapillary === d.mapillary && e.tags.name === d.name) || (away(e, d) < 15 && alike(e.tags, d))); });
+  const bl = D.filter((d) => (mb[d.id] || {}).st !== "no" && !covered(d.q, W)), sl = (S || []).filter((s) => { const d = { ...s, ...ms[s.id] }; return d.v !== "no" && !P.some((e) => MATCH.isIn(e, d)); });
   return { id, T: T || {}, b: [bl.length, D.length, bl.filter((d) => (mb[d.id] || {}).st === "q").length], s: [sl.length, (S || []).length, sl.filter((s) => (ms[s.id] || {}).v === "q").length] };
 }
 
