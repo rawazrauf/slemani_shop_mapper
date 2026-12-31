@@ -58,7 +58,7 @@ Every shop street is cut into numbered sections: both sides of the street, 500 m
 
 1. **Claim a section** on the [claim map](https://rawazrauf.github.io/slemani_shop_mapper/claim.html). Blue ones are ready and amber ones usable; red ones need [photos](#1-street-photographers) first. The button opens a short form. One section per person at a time. If nothing has happened for two weeks, it's free again.
 2. **Wait for the comment** on your claim. Once you get a yes, the photos and signs are fetched for you, and the comment says when they're there. You need no Mapillary account and no token.
-3. **Copy the repo:** press Fork and **untick "Copy the main branch only"**.
+3. **Copy the repo:** press Fork and **untick "Copy the main branch only"**. Already have a copy? Press **Sync fork** on its `tools` branch instead.
 4. **Start a new chat with your AI** and paste the sentence from the comment. It looks like this, with your name and your number:
    > Open https://github.com/YOUR-NAME/slemani_shop_mapper, branch tools, and read AGENTS.md. Prepare section 291: do the next step.
 5. **Check what it made** (see [below](#how-to-check)) and have mistakes corrected. Then **a new chat with the same sentence** for the next step. There are five: signs, buildings, outlines, the picture of the street fronts, shops. If your AI gives you a file `section_s291.zip` at the end, attach it to the next chat: it holds the work so far.
@@ -86,7 +86,7 @@ You get a section where the outlines, names, types and floors are already filled
 1. **Take a section** marked "To map" on the claim map and say so in its comments, or [write to Rawaz on OpenStreetMap](https://www.openstreetmap.org/user/Rawaz). He makes sure nobody else is on it.
 2. **Buildings first.** Compare each outline with the satellite picture and the street photo. Correct corners, floors and names, or leave a building out.
 3. **Then the shops.** Compare each name, type and floor with the sign. Add shops that are missing.
-4. **Upload in small pieces,** logged in with your own OpenStreetMap account on this site. The page reads OpenStreetMap again first and holds back what already seems to be mapped.
+4. **Upload in small pieces,** logged in with your own OpenStreetMap account on [the Slemani Shop Mapper site](https://rawazrauf.github.io/slemani_shop_mapper/). The page reads OpenStreetMap again first and holds back what already seems to be mapped.
 5. **Look after it.** Answer comments on your changesets. When street checkers have been there, correct what their photos show; [osm.fotoshi.com](https://osm.fotoshi.com) shows the photos inside an OpenStreetMap editor.
 
 Don't tick what you haven't looked at. Keep names in other languages (`name:ar`, `name:en`) when you change a place. Tags follow the OSM wiki; the full list is in the playbook on the `tools` branch.
