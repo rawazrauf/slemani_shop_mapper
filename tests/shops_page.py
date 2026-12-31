@@ -13,6 +13,7 @@ def osm(r):
     if m=='OPTIONS': return T('')
     if 'map.json' in u: return J({'elements':els})
     if 'ways.json' in u: return J({'elements':[]})
+    if re.search(r'/node/\d+\.json',u): return r.fulfill(status=410,headers={'access-control-allow-origin':'*'})   # an older point that isn't in the box: deleted
     if 'changeset/create' in u: up.append(('cs',r.request.post_data)); return T('999')
     if '/upload' in u:
         b=r.request.post_data; up.append(('up',b))

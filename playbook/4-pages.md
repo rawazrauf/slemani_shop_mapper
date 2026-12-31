@@ -7,6 +7,7 @@
 - Publish: commit on `main` and `tools`, `git pull --rebase`, `git push`, wait about 75 s for the Pages run.
 - At most 60 things per upload; the page splits it.
 - A shop with a similar name within 60 m is held back by the page.
+- **When is a shop the same as one in OSM?** One rule for the home page, `section.html` and `shops.html`: `match.js` on `main`. It reads Arabic and Kurdish keyboards alike (ي ی, ك ک, ٢ 2). The shops page also looks at shops on outlines, finds older points that were moved, and asks the mapper when it can't be sure. After a change: `python3 tests/shops_guard.py` and `tests/shops_page.py`.
 
 ## Planned: hand a checked road to another mapper (Rawaz's idea, 26 Dec 2026; not built yet)
 Some helpers check the names but don't upload. Today their corrections go through their Claude into the pull request, because the page keeps ticks and changes only in the helper's own browser.
