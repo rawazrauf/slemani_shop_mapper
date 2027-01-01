@@ -16,7 +16,7 @@ def pts(x):
 def inside(lat, lon): return 35.45 < lat < 35.70 and 45.20 < lon < 45.60
 def split(t): i = t.index("const ROADS = [") + 14; j = t.index("\n];") + 2; return t[:i] + t[j:], json.loads(t[i:j])
 TOOLS = base.endswith("/tools"); secs = set()      # pull requests into tools: one section's data, never a script, because scripts run there with the Mapillary token
-MADE = r"data/(s\d{3})/((read|buildings_read|outline|pins|shops_checked)\.json|outlines(_roofs)?\.geojson|((front|shops)_report|stuck)\.md|front_(left|right)_check\.jpg|front/(left|right)(\.json|_\d+\.webp))"
+MADE = r"data/(s\d{3})/((read|buildings_read|outline|pins|shops_checked)\.json|outlines(_roofs)?\.geojson|((front|shops)_report|stuck|unclear)\.md|log\.jsonl|front_(left|right)_check\.jpg|front/(left|right)(\.json|_\d+\.webp))"
 size = 0
 for l in git("diff", "--name-status", "--no-renames", start, head).decode().splitlines():
     st, p = l.split("\t", 1)
