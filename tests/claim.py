@@ -94,12 +94,16 @@ with sync_playwright() as p:
        "section.html?s=s198" in links
        and any(h == "https://github.com/rawazrauf/slemani_shop_mapper/issues/3" for h in links))
 
-    # Finished ("Done") section without geojson: Mapped by + Fotoshi, no section.html link
+    # Finished section with a closed claim and a recorded mapper: both are named
+    g2 = open_claim(b, [iss(7, "551", "closed", "completed")]); g2.evaluate("pick(by.get('551'))"); g2.wait_for_timeout(250)
+    ok("finished claimed section: preparer and mapper named", "Prepared by @helper7, mapped by Rawaz." in g2.inner_text("#card"))
+
+    # Finished section with no mapper recorded: Prepared by + Fotoshi, no section.html link
     g.evaluate(f"pick(by.get('{ready_free[2]}'))"); g.wait_for_timeout(250)
     txt = g.inner_text("#card")
     links = [a.get_attribute("href") for a in g.locator("#card a").all()]
     ok("finished section (no geojson): Fotoshi link, no section link",
-       "Mapped by" in txt and "Fotoshi" in txt
+       "Prepared by @helper4" in txt and "Mapped by" not in txt and "Fotoshi" in txt
        and not any(h and h.startswith("section.html?s=") for h in links))
 
     e1 = list(g.errs); g.context.close()
