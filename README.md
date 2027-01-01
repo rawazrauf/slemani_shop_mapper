@@ -20,6 +20,14 @@ The street photos are joined into one long picture. Every shop on it has a numbe
 
 <sub>[Street photo](https://www.mapillary.com/app/?pKey=1159543545733801&focus=photo&lat=35.570129651108&lng=45.396294631641&z=17) by rawaz85 on Mapillary, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Mapillary's map and the building outlines: data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Satellite picture © Mapbox © Maxar.</sub>
 
+## Nine days, before and after
+
+![Before and after maps of Jamal Erfan Street and Malik Mahmud Ring Road. On 23 December 2026 few buildings along them are mapped; on 1 January 2027 new buildings and shops line the finished parts.](docs/before-and-after.jpg)
+
+Jamal Erfan Street and Malik Mahmud Ring Road in OpenStreetMap, 23 December 2026 against 1 January 2027: 255 new buildings, 438 new shops and other places, and 58 updated ones, in 56 changesets.
+
+<sub>Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the ODbL.</sub>
+
 ## The first street is on the map
 
 ![OpenStreetMap on 27 December 2026: Jamal Erfan Street with its buildings side by side and a symbol for every shop, on both sides of the road.](docs/road-39-on-osm.jpg)
