@@ -31,7 +31,7 @@ jobs:
         env:            # what people write goes in as text only, never into a command
           TITLE: ${{ github.event.issue.title }}
           USER_ID: ${{ github.event.issue.user.id }}
-          TRUSTED: "16880059 13029655 376418640"      # mhmd-azeez, ArinFaraj, shadzby
+          TRUSTED: "16880059 13029655 376418640 167671797"      # mhmd-azeez, ArinFaraj, shadzby, rawazrauf
         run: python3 .github/auto_claim.py >> "$GITHUB_OUTPUT"
       - if: steps.d.outputs.ok == 'yes'
         run: gh issue edit "$ISSUE" -R "$GITHUB_REPOSITORY" --add-label approved
