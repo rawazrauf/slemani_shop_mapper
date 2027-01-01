@@ -1,0 +1,326 @@
+{
+ "read_by": "Gemini",
+ "lean": {
+  "Mapbox": [
+   1.2,
+   -0.7
+  ]
+ },
+ "lean_note": "Measured from L6 (3 fl, south/east wall strip ~3.6 m E, 2.1 m S), R5 vs R4 (2 fl diff), and confirmed against OSM way 783445444 (R11, 2 fl) and street/sidewalk alignment across R1-R14.",
+ "blocks": [
+  {
+   "side": "right",
+   "buildings": [
+    12,
+    13,
+    14
+   ],
+   "front": [
+    [
+     122,
+     23
+    ],
+    [
+     150,
+     23
+    ]
+   ],
+   "back": [
+    [
+     120,
+     45
+    ],
+    [
+     148,
+     45
+    ]
+   ],
+   "fronts": {
+    "14": 24
+   },
+   "backs": {
+    "12": 34,
+    "14": 42
+   },
+   "walls": [
+    [
+     122,
+     120
+    ],
+    [
+     130,
+     128
+    ],
+    [
+     140,
+     138
+    ],
+    [
+     150,
+     148
+    ]
+   ],
+   "note": "R12 (1-fl shopfront in front of house), R13 (3-fl Genesis), R14 (2-fl corner building before side street 224-57)."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    19,
+    20,
+    21,
+    22
+   ],
+   "front": [
+    [
+     274,
+     47
+    ],
+    [
+     318,
+     47
+    ]
+   ],
+   "back": [
+    [
+     272,
+     62
+    ],
+    [
+     316,
+     62
+    ]
+   ],
+   "fronts": {
+    "19": 49,
+    "20": 46
+   },
+   "backs": {
+    "21": 67
+   },
+   "walls": [
+    [
+     274,
+     272
+    ],
+    [
+     285,
+     283
+    ],
+    [
+     296,
+     294
+    ],
+    [
+     308,
+     306
+    ],
+    [
+     318,
+     316
+    ]
+   ],
+   "note": "Houses set back behind service road and front courtyards (c ~47-62); R19-R20 shared wall partly shadowed by trees, checked against photo widths."
+  }
+ ],
+ "own": [
+  {
+   "side": "left",
+   "building": 4,
+   "points": [
+    [
+     177,
+     63
+    ],
+    [
+     151,
+     76
+    ],
+    [
+     176,
+     118
+    ],
+    [
+     202,
+     105
+    ]
+   ],
+   "note": "Large concrete/brick building shell under construction, angled ~27 deg relative to Malik Mahmud Ring Road; east and south walls excluded from roof reading."
+  },
+  {
+   "side": "left",
+   "building": 6,
+   "points": [
+    [
+     438,
+     66
+    ],
+    [
+     456,
+     65
+    ],
+    [
+     451,
+     81
+    ],
+    [
+     433,
+     82
+    ]
+   ],
+   "note": "3-storey pale-yellow corner commercial building (حنين / سازیار); bright sunlit south wall excluded from roof reading."
+  },
+  {
+   "side": "left",
+   "building": 7,
+   "points": [
+    [
+     433,
+     84
+    ],
+    [
+     450,
+     83
+    ],
+    [
+     446,
+     94
+    ],
+    [
+     429,
+     95
+    ]
+   ],
+   "note": "2-storey tan building immediately east of L6 across a narrow gap, facing the Aram Interchange side street."
+  },
+  {
+   "side": "left",
+   "building": 8,
+   "points": [
+    [
+     428,
+     97
+    ],
+    [
+     445,
+     96
+    ],
+    [
+     442,
+     108
+    ],
+    [
+     425,
+     109
+    ]
+   ],
+   "note": "1-storey cream commercial building immediately east of L7."
+  }
+ ],
+ "later": [
+  {
+   "side": "left",
+   "building": 1,
+   "why": "Not built yet in the Mapbox satellite imagery (empty dirt/construction site in satellite view); 14-storey residential tower shell under construction behind green French Garden hoarding in 2026 street photos. Needs newer imagery or survey to place accurately."
+  }
+ ],
+ "guess": {
+  "left": [
+   7,
+   8
+  ],
+  "right": [
+   19,
+   20
+  ]
+ },
+ "wrong_osm": [
+  466926624,
+  324002260,
+  324002280
+ ],
+ "street": "Malik Mahmud Ring Road",
+ "between": [
+  {
+   "side": "left",
+   "buildings": [
+    1
+   ],
+   "text": "before side street 234-6"
+  },
+  {
+   "side": "left",
+   "buildings": [
+    4
+   ],
+   "text": "after side street 234-6"
+  },
+  {
+   "side": "left",
+   "buildings": [
+    6,
+    7,
+    8
+   ],
+   "text": "after side street 234-6"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    1
+   ],
+   "text": "before side street 224-61"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "text": "before side street 224-61"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    9
+   ],
+   "text": "between side street 224-61 and side street 224-59"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    12,
+    13,
+    14
+   ],
+   "text": "between side street 224-59 and side street 224-44"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    19,
+    20,
+    21,
+    22
+   ],
+   "text": "after side street 224-45"
+  }
+ ],
+ "words": {
+  "left": "south-east side",
+  "right": "north-west side",
+  "from": "north-east"
+ },
+ "remarks": {
+  "L4": "Angled ~27 deg relative to the road; roof read excluding visible east/south walls.",
+  "L6": "Corner building facing Aram Interchange; L7 and L8 continue east along the cross street rather than south along Malik Mahmud.",
+  "R12": "1-storey shopfront in front of a 2-storey house behind it."
+ },
+ "open": [
+  "L1 (14-storey construction tower) is not built yet in Mapbox imagery and is left in later for the mapper.",
+  "OSM side street 234-2 (way 466926624) lies ~10 m east of its asphalt, running across L6.",
+  "OSM side street 224-63 (way 324002260) lies ~4-5 m south-west of its asphalt, clipping the NE edge of R1.",
+  "OSM side street 224-48 (way 324002280) cuts diagonally across R21-R22 instead of following the paved street ~10 m south-west of R22."
+ ]
+}

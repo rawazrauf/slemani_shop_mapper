@@ -1,0 +1,672 @@
+[
+ {
+  "side": "left",
+  "order": 1,
+  "what": "building",
+  "from_m": 0,
+  "to_m": 35,
+  "name": "",
+  "kind": "construction",
+  "floors": 14,
+  "floors_sure": false,
+  "colour": "#c8c2b6",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_01",
+   "left_02"
+  ],
+  "sure": false,
+  "note": "Tall residential tower shell under construction behind green French Garden hoarding; grew from ~11 storeys in Aug 2026 to 14+ storeys (top cut off) in Dec 2026."
+ },
+ {
+  "side": "left",
+  "order": 2,
+  "what": "gap",
+  "from_m": 35,
+  "to_m": 103,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_01",
+   "left_02"
+  ],
+  "sure": true,
+  "note": "Open construction yard behind green French Garden hoarding."
+ },
+ {
+  "side": "left",
+  "order": 3,
+  "what": "gap",
+  "from_m": 103,
+  "to_m": 117,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_02"
+  ],
+  "sure": true,
+  "note": "Side street 234-6."
+ },
+ {
+  "side": "left",
+  "order": 4,
+  "what": "building",
+  "from_m": 117,
+  "to_m": 180,
+  "name": "",
+  "kind": "construction",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#9e5a44",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_02",
+   "left_03",
+   "left_04",
+   "left_05"
+  ],
+  "sure": true,
+  "note": "Wide 2-storey red-brick and concrete building shell under construction behind white hoarding."
+ },
+ {
+  "side": "left",
+  "order": 5,
+  "what": "gap",
+  "from_m": 180,
+  "to_m": 425,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_04",
+   "left_05",
+   "left_06",
+   "left_07"
+  ],
+  "sure": true,
+  "note": "Empty open plot along the upper service road (main road is in the concrete underpass below), ending at the side street before the corner building with sign #8."
+ },
+ {
+  "side": "left",
+  "order": 6,
+  "what": "building",
+  "from_m": 425,
+  "to_m": 448,
+  "name": "",
+  "kind": "commercial",
+  "floors": 3,
+  "floors_sure": true,
+  "colour": "#e4dda8",
+  "osm_way": null,
+  "shops": [
+   8,
+   9
+  ],
+  "extra": [],
+  "photos": [
+   "left_07",
+   "left_08"
+  ],
+  "sure": true,
+  "note": "3-storey pale-yellow/cream corner commercial building with tan stone left corner; ground floor has حنين (#8) and parapet carries سازیار (#9)."
+ },
+ {
+  "side": "left",
+  "order": 7,
+  "what": "building",
+  "from_m": 448,
+  "to_m": 458,
+  "name": "",
+  "kind": "commercial",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#b5a692",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_08"
+  ],
+  "sure": false,
+  "note": "2-storey tan/grey-brown building immediately past the narrow gap right of #8/#9."
+ },
+ {
+  "side": "left",
+  "order": 8,
+  "what": "building",
+  "from_m": 458,
+  "to_m": 472,
+  "name": "",
+  "kind": "commercial",
+  "floors": 1,
+  "floors_sure": true,
+  "colour": "#e8e3cf",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_08"
+  ],
+  "sure": false,
+  "note": "1-storey cream/white commercial building with dark shopfront before the interchange."
+ },
+ {
+  "side": "left",
+  "order": 9,
+  "what": "gap",
+  "from_m": 472,
+  "to_m": 504,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_08",
+   "left_09"
+  ],
+  "sure": true,
+  "note": "Aram Interchange (یەکتربڕی ئارام) traffic-light junction and overpass."
+ },
+ {
+  "side": "right",
+  "order": 1,
+  "what": "gap",
+  "from_m": -6,
+  "to_m": 10,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "Already covered by the end of section 770."
+ },
+ {
+  "side": "right",
+  "order": 2,
+  "what": "gap",
+  "from_m": 10,
+  "to_m": 17,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "Already covered by the end of section 770."
+ },
+ {
+  "side": "right",
+  "order": 3,
+  "what": "gap",
+  "from_m": 17,
+  "to_m": 26,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "Already covered by the end of section 770."
+ },
+ {
+  "side": "right",
+  "order": 4,
+  "what": "gap",
+  "from_m": 26,
+  "to_m": 33,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "Already covered by the end of section 770."
+ },
+ {
+  "side": "right",
+  "order": 5,
+  "what": "gap",
+  "from_m": 33,
+  "to_m": 43,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "Already covered by the end of section 770."
+ },
+ {
+  "side": "right",
+  "order": 6,
+  "what": "gap",
+  "from_m": 43,
+  "to_m": 51,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "Already covered by the end of section 770."
+ },
+ {
+  "side": "right",
+  "order": 7,
+  "what": "gap",
+  "from_m": 51,
+  "to_m": 59,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01",
+   "right_02"
+  ],
+  "sure": true,
+  "note": "Already covered by the end of section 770."
+ },
+ {
+  "side": "right",
+  "order": 8,
+  "what": "gap",
+  "from_m": 59,
+  "to_m": 78,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01",
+   "right_02"
+  ],
+  "sure": true,
+  "note": "Already covered by the end of section 770."
+ },
+ {
+  "side": "right",
+  "order": 9,
+  "what": "gap",
+  "from_m": 78,
+  "to_m": 100,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_02"
+  ],
+  "sure": true,
+  "note": "Already covered by the end of section 770."
+ },
+ {
+  "side": "right",
+  "order": 10,
+  "what": "gap",
+  "from_m": 100,
+  "to_m": 108,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_02"
+  ],
+  "sure": true,
+  "note": "Already covered by the end of section 770."
+ },
+ {
+  "side": "right",
+  "order": 11,
+  "what": "building",
+  "from_m": 108,
+  "to_m": 120,
+  "name": "",
+  "kind": "commercial",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#e2e2de",
+  "osm_way": 783445444,
+  "shops": [
+   24
+  ],
+  "extra": [],
+  "photos": [
+   "right_02",
+   "right_03"
+  ],
+  "sure": true,
+  "note": "2-storey modern white-and-dark-grey showroom carrying سەهەند بۆ دەرگا (#24); matches OSM way 783445444 (Sahand Company)."
+ },
+ {
+  "side": "right",
+  "order": 12,
+  "what": "building",
+  "from_m": 120,
+  "to_m": 128,
+  "name": "",
+  "kind": "retail",
+  "floors": 1,
+  "floors_sure": true,
+  "colour": "#9c7a58",
+  "osm_way": null,
+  "shops": [
+   32
+  ],
+  "extra": [],
+  "photos": [
+   "right_02",
+   "right_03"
+  ],
+  "sure": true,
+  "note": "1-storey wooden-clad front housing پروشە چۆکلێت (#32; sign #32's along-metre of 196 m is from a distant across-highway photo, physically it stands right between #24 and #27); a 2-storey house sits behind it."
+ },
+ {
+  "side": "right",
+  "order": 13,
+  "what": "building",
+  "from_m": 128,
+  "to_m": 139,
+  "name": "",
+  "kind": "commercial",
+  "floors": 3,
+  "floors_sure": true,
+  "colour": "#dcd2bc",
+  "osm_way": null,
+  "shops": [
+   27
+  ],
+  "extra": [],
+  "photos": [
+   "right_03"
+  ],
+  "sure": true,
+  "note": "3-storey cream/beige stone commercial building with Genesis (#27) on the ground floor."
+ },
+ {
+  "side": "right",
+  "order": 14,
+  "what": "building",
+  "from_m": 139,
+  "to_m": 150,
+  "name": "",
+  "kind": "commercial",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#e4e2da",
+  "osm_way": null,
+  "shops": [
+   28
+  ],
+  "extra": [],
+  "photos": [
+   "right_03"
+  ],
+  "sure": true,
+  "note": "2-storey white corner building with black ground-floor office عقارات سەدا موڵك (#28)."
+ },
+ {
+  "side": "right",
+  "order": 15,
+  "what": "gap",
+  "from_m": 150,
+  "to_m": 162,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_03"
+  ],
+  "sure": true,
+  "note": "Side streets 224-44 and 224-57."
+ },
+ {
+  "side": "right",
+  "order": 16,
+  "what": "gap",
+  "from_m": 162,
+  "to_m": 235,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_03",
+   "right_04"
+  ],
+  "sure": true,
+  "note": "Open grassy/treed slope along the service road; residential houses sit set back behind the trees."
+ },
+ {
+  "side": "right",
+  "order": 17,
+  "what": "gap",
+  "from_m": 235,
+  "to_m": 242,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_04",
+   "right_05"
+  ],
+  "sure": true,
+  "note": "Side street 224-45."
+ },
+ {
+  "side": "right",
+  "order": 18,
+  "what": "gap",
+  "from_m": 242,
+  "to_m": 275,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_05"
+  ],
+  "sure": true,
+  "note": "Walled empty plot with billboard (MAHMOOD RICE / MacBook Air) and small metal shed."
+ },
+ {
+  "side": "right",
+  "order": 19,
+  "what": "building",
+  "from_m": 275,
+  "to_m": 288,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#c8c2b4",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_05"
+  ],
+  "sure": true,
+  "note": "2-storey grey-stone/plaster house behind trees and white courtyard wall."
+ },
+ {
+  "side": "right",
+  "order": 20,
+  "what": "building",
+  "from_m": 288,
+  "to_m": 298,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": false,
+  "colour": "#e8e8e4",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_05"
+  ],
+  "sure": false,
+  "note": "2-storey white house with curved balcony; only one frontage photo shows it."
+ },
+ {
+  "side": "right",
+  "order": 21,
+  "what": "building",
+  "from_m": 298,
+  "to_m": 310,
+  "name": "",
+  "kind": "commercial",
+  "floors": 3,
+  "floors_sure": false,
+  "colour": "#e6e6e2",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_05"
+  ],
+  "sure": false,
+  "note": "3-storey white building with an unreadable dark roof sign; only one frontage photo shows it."
+ },
+ {
+  "side": "right",
+  "order": 22,
+  "what": "building",
+  "from_m": 310,
+  "to_m": 322,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": false,
+  "colour": "#e0dfd5",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_05"
+  ],
+  "sure": false,
+  "note": "2-storey white/cream house next to a side street; only one frontage photo shows it."
+ },
+ {
+  "side": "right",
+  "order": 23,
+  "what": "gap",
+  "from_m": 322,
+  "to_m": 504,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_06",
+   "right_07",
+   "right_08",
+   "right_09"
+  ],
+  "sure": false,
+  "note": "Side street at ~322 m, then no service-road frontage photos from 310 to 450 m (only concrete underpass retaining wall); 450 to 504 m is the landscaped Aram Interchange ramp and island (no buildings)."
+ }
+]
