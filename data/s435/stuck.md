@@ -1,0 +1,1 @@
+step 2: the block goes on at the left end; last sheet shows the excavated mound continuing, with no further side street visible or listed. Its extent past the photographed section cannot be confirmed.
