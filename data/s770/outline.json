@@ -1,0 +1,774 @@
+{
+ "read_by": "Gemini, 1 Jan 2027, Mapbox in iD; L7, L8, L9, L11, R4, R17, R24 read again by Claude",
+ "lean": {
+  "Mapbox": [
+   2.3,
+   -1.8
+  ]
+ },
+ "lean_note": "Metres east and north, per floor, from a roof down to its walls. Measured on R1 (Pristine, 6 floors: roof SE at s=-10.5, c=49.5 to ground SE at s=0.5, c=35 -> ~2.3 m E, -1.8 m N per floor) and R4 (BANNA, 5 floors: roof NE at s=66, c=51 to ground NE at s=73, c=38 -> ~2.3 m E, -1.8 m N per floor), and cross-checked against L6-L12 and R19-R21.",
+ "blocks": [
+  {
+   "side": "left",
+   "buildings": [
+    6
+   ],
+   "front": [
+    [
+     170.0,
+     64.0
+    ],
+    [
+     185.5,
+     64.0
+    ]
+   ],
+   "back": [
+    [
+     170.0,
+     86.0
+    ],
+    [
+     185.5,
+     86.0
+    ]
+   ],
+   "walls": [
+    [
+     171.0,
+     170.0
+    ],
+    [
+     185.0,
+     184.0
+    ]
+   ],
+   "note": "KAZIWA MART (1 floor): bright white pitched roof just NE of L7; SW edge partly in L7's shadow. Split from L6-L12 by height because Mapbox lean here is ~2.9 m/floor across the road."
+  },
+  {
+   "side": "left",
+   "buildings": [
+    10
+   ],
+   "front": [
+    [
+     224.0,
+     49.0
+    ],
+    [
+     241.0,
+     49.0
+    ]
+   ],
+   "back": [
+    [
+     224.0,
+     70.0
+    ],
+    [
+     241.0,
+     70.0
+    ]
+   ],
+   "walls": [
+    224.5,
+    240.5
+   ],
+   "note": "HOTEL CORAL (6 floors): the older Mapbox picture shows only a low blue-roofed structure on this plot; ground footprint placed at s~228-244, c~66-87 between L9 and L11 (guess)."
+  },
+  {
+   "side": "left",
+   "buildings": [
+    12
+   ],
+   "front": [
+    [
+     265.5,
+     50.0
+    ],
+    [
+     282.5,
+     50.0
+    ]
+   ],
+   "back": [
+    [
+     263.0,
+     68.0
+    ],
+    [
+     279.0,
+     68.0
+    ]
+   ],
+   "walls": [
+    [
+     266.0,
+     263.5
+    ],
+    [
+     282.0,
+     278.5
+    ]
+   ],
+   "note": "RAWAZ HOTEL (8 floors); roof with white parapet beams sits at c=50-68 with its tall grey SE back wall extending behind to c~89. Split by height for exact lean shift."
+  },
+  {
+   "side": "left",
+   "buildings": [
+    18
+   ],
+   "front": [
+    [
+     494.0,
+     46.0
+    ],
+    [
+     511.0,
+     46.0
+    ]
+   ],
+   "back": [
+    [
+     494.0,
+     62.0
+    ],
+    [
+     511.0,
+     62.0
+    ]
+   ],
+   "walls": [
+    494.5,
+    510.5
+   ],
+   "note": "Empty dirt ground on the Mapbox satellite picture; 2-storey French Garden sales pavilion built before 2026 photos. Walls and depth estimated from side street 234-18, L16's front line, and the photos (guess)."
+  },
+  {
+   "side": "left",
+   "buildings": [
+    19
+   ],
+   "front": [
+    [
+     527.0,
+     13.0
+    ],
+    [
+     555.0,
+     13.0
+    ]
+   ],
+   "back": [
+    [
+     527.0,
+     37.0
+    ],
+    [
+     555.0,
+     37.0
+    ]
+   ],
+   "walls": [
+    528.0,
+    554.0
+   ],
+   "note": "Empty dirt ground on the Mapbox satellite picture; 16-storey French Garden tower under construction in 2026 photos. Ground footprint placed at s~511-537, c~58-82 behind the hoarding (roof coords shifted by 16-floor lean; guess)."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    1
+   ],
+   "front": [
+    [
+     -28.0,
+     49.5
+    ],
+    [
+     -10.0,
+     49.5
+    ]
+   ],
+   "back": [
+    [
+     -28.0,
+     61.5
+    ],
+    [
+     -10.0,
+     61.5
+    ]
+   ],
+   "walls": [
+    -27.5,
+    -10.5
+   ],
+   "note": "Pristine (6 floors); flat roof clearly visible NW of its tall white-and-terracotta east and south facades."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "front": [
+    [
+     403.0,
+     31.0
+    ],
+    [
+     417.0,
+     30.0
+    ],
+    [
+     458.5,
+     30.5
+    ],
+    [
+     472.0,
+     31.5
+    ]
+   ],
+   "back": [
+    [
+     403.0,
+     48.0
+    ],
+    [
+     417.0,
+     56.0
+    ],
+    [
+     432.5,
+     56.0
+    ],
+    [
+     445.0,
+     50.5
+    ],
+    [
+     458.5,
+     51.0
+    ],
+    [
+     472.0,
+     53.0
+    ]
+   ],
+   "backs": {
+    "10": 48.0,
+    "11": 56.0,
+    "12": 50.5,
+    "13": 51.0,
+    "14": 53.0
+   },
+   "walls": [
+    403.5,
+    417.0,
+    432.5,
+    445.0,
+    458.5,
+    471.5
+   ],
+   "note": "Five 2-storey houses above the concrete retaining wall, all roofs and shared walls clearly visible."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    16
+   ],
+   "front": [
+    [
+     491.5,
+     21.5
+    ],
+    [
+     503.0,
+     21.5
+    ]
+   ],
+   "back": [
+    [
+     488.5,
+     33.0
+    ],
+    [
+     500.0,
+     33.0
+    ]
+   ],
+   "walls": [
+    [
+     492.0,
+     489.0
+    ],
+    [
+     502.5,
+     499.5
+    ]
+   ],
+   "note": "1-storey roadside car service garage right at the street edge. Split from R17 (3 floors) for exact lean shift."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    19,
+    20
+   ],
+   "front": [
+    [
+     525.0,
+     29.0
+    ],
+    [
+     538.0,
+     29.0
+    ],
+    [
+     548.0,
+     30.0
+    ]
+   ],
+   "back": [
+    [
+     521.5,
+     42.0
+    ],
+    [
+     534.5,
+     42.0
+    ],
+    [
+     544.5,
+     43.0
+    ]
+   ],
+   "walls": [
+    [
+     525.5,
+     522.0
+    ],
+    [
+     538.0,
+     534.5
+    ],
+    [
+     547.5,
+     544.0
+    ]
+   ],
+   "note": "Two 2-storey buildings (Barzi Awiar corner building and beige house with garage gate) after side street 224-63. Walls slant slightly with 224-63. Split from R21 (4 floors) for exact lean shift."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    21
+   ],
+   "front": [
+    [
+     550.0,
+     34.0
+    ],
+    [
+     560.8,
+     34.0
+    ]
+   ],
+   "back": [
+    [
+     546.3,
+     47.5
+    ],
+    [
+     557.1,
+     47.5
+    ]
+   ],
+   "walls": [
+    [
+     550.5,
+     546.8
+    ],
+    [
+     560.3,
+     556.6
+    ]
+   ],
+   "note": "Masi Paint (4 floors): bright white roof clearly visible. Split from R19-R20 and R22 (2 floors) for exact lean shift."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    22
+   ],
+   "front": [
+    [
+     559.5,
+     24.5
+    ],
+    [
+     566.0,
+     24.5
+    ]
+   ],
+   "back": [
+    [
+     556.5,
+     35.0
+    ],
+    [
+     563.0,
+     35.0
+    ]
+   ],
+   "walls": [
+    [
+     560.0,
+     557.0
+    ],
+    [
+     565.5,
+     562.5
+    ]
+   ],
+   "note": "2-storey tan corner house before side street 224-61."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    25
+   ],
+   "front": [
+    [
+     604.5,
+     25.0
+    ],
+    [
+     615.0,
+     25.0
+    ]
+   ],
+   "back": [
+    [
+     598.3,
+     48.0
+    ],
+    [
+     608.8,
+     48.0
+    ]
+   ],
+   "walls": [
+    [
+     605.0,
+     598.8
+    ],
+    [
+     614.5,
+     608.3
+    ]
+   ],
+   "note": "1-storey corner workshop (خزمەتگوزاری وەستا ئەحمەد) with large teal/grey roof behind the white front bay, ending at side street 224-59."
+  }
+ ],
+ "own": [
+  {
+   "side": "left",
+   "building": 7,
+   "points": [
+    [
+     183.2,
+     51.7
+    ],
+    [
+     196.2,
+     51.7
+    ],
+    [
+     195.7,
+     76.4
+    ],
+    [
+     183.2,
+     75.9
+    ]
+   ],
+   "note": "Roof read again by Claude: it lies 4 m further from the road than drawn."
+  },
+  {
+   "side": "left",
+   "building": 8,
+   "points": [
+    [
+     207.4,
+     55.6
+    ],
+    [
+     217.7,
+     56.2
+    ],
+    [
+     217.6,
+     81.6
+    ],
+    [
+     205.8,
+     82.1
+    ]
+   ],
+   "note": "Front read again by Claude: the roof starts about 4 m nearer the road."
+  },
+  {
+   "side": "left",
+   "building": 9,
+   "points": [
+    [
+     218.7,
+     52.7
+    ],
+    [
+     223.9,
+     52.4
+    ],
+    [
+     225.0,
+     66.1
+    ],
+    [
+     217.8,
+     66.3
+    ],
+    [
+     218.0,
+     56.6
+    ]
+   ],
+   "note": "Front read again by Claude; only the front roof, what stands behind is not clear."
+  },
+  {
+   "side": "left",
+   "building": 11,
+   "points": [
+    [
+     245.8,
+     64.5
+    ],
+    [
+     264.4,
+     65.4
+    ],
+    [
+     265.0,
+     77.8
+    ],
+    [
+     245.5,
+     75.4
+    ]
+   ],
+   "note": "White roof read again by Claude; its south-west wall lies in the shadow of Rawaz Hotel: a guess."
+  },
+  {
+   "side": "right",
+   "building": 4,
+   "points": [
+    [
+     66.2,
+     54.9
+    ],
+    [
+     79.9,
+     53.3
+    ],
+    [
+     92.0,
+     65.1
+    ],
+    [
+     89.6,
+     67.0
+    ],
+    [
+     83.0,
+     67.0
+    ],
+    [
+     73.8,
+     67.2
+    ],
+    [
+     72.7,
+     64.9
+    ],
+    [
+     64.9,
+     65.0
+    ]
+   ],
+   "note": "BANNA: a corner building with two wings. Gemini had drawn one wing only."
+  },
+  {
+   "side": "right",
+   "building": 17,
+   "points": [
+    [
+     505.7,
+     26.6
+    ],
+    [
+     512.6,
+     26.9
+    ],
+    [
+     512.8,
+     31.8
+    ],
+    [
+     511.2,
+     38.4
+    ],
+    [
+     503.5,
+     35.8
+    ]
+   ],
+   "note": "The curved-balcony building reaches the side street."
+  },
+  {
+   "side": "right",
+   "building": 24,
+   "points": [
+    [
+     591.7,
+     23.6
+    ],
+    [
+     604.9,
+     24.5
+    ],
+    [
+     598.7,
+     48.1
+    ],
+    [
+     589.8,
+     46.2
+    ]
+   ],
+   "note": "Original Electronic: not in OSM. Its front edge is a guess, the front was rebuilt after the satellite picture."
+  }
+ ],
+ "later": [],
+ "guess": {
+  "left": [
+   9,
+   10,
+   11,
+   18,
+   19
+  ],
+  "right": [
+   24
+  ]
+ },
+ "street": "Malik Mahmud Ring Road",
+ "between": [
+  {
+   "side": "left",
+   "buildings": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "between an unnamed side street and side street 234-21"
+  },
+  {
+   "side": "left",
+   "buildings": [
+    18,
+    19
+   ],
+   "text": "after side street 234-18"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    1
+   ],
+   "text": "before 50 Mahabad"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    4
+   ],
+   "text": "between 50 Mahabad and side street 224-22"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "text": "between side street 224-65 and side street 224-63"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    16,
+    17
+   ],
+   "text": "between side street 224-65 and side street 224-63"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    19,
+    20,
+    21,
+    22
+   ],
+   "text": "between side street 224-63 and side street 224-61"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    24,
+    25
+   ],
+   "text": "after side street 224-61"
+  }
+ ],
+ "words": {
+  "left": "south-east side",
+  "right": "north-west side",
+  "from": "north-east"
+ },
+ "remarks": {
+  "L9": "Only the front roof is drawn; what stands behind it is not clear.",
+  "L10": "Older Mapbox imagery shows a low blue-roofed structure on this plot; 6-storey Hotel Coral ground footprint placed between L9 and L11.",
+  "L18": "Not yet built on the Mapbox satellite picture (empty dirt ground); placed from 2026 street photos and side street 234-18.",
+  "L19": "Not yet built on the Mapbox satellite picture (empty dirt ground); 16-storey tower under construction placed from 2026 street photos.",
+  "L11": "The wall beside Rawaz Hotel lies in shadow on the satellite picture.",
+  "R24": "Original Electronic. Its front edge is a guess: it was rebuilt after the satellite picture."
+ },
+ "open": [
+  "Mapbox imagery in s770 has strong off-nadir lean ([2.3, -1.8] m/floor, measured on R1 and R4), so mixed-height rows (L6-L12, R16-R17, R19-R22) were split into same-height blocks so every building shifts by its own floor count.",
+  "L10 (Hotel Coral) appears as a low blue-roofed structure on the older Mapbox imagery, and L18-L19 (French Garden) are empty dirt ground; all three were placed from the 2026 street photos and neighbouring walls.",
+  "OSM way 783472240 (kababxanay rozh) lies 12 m north-east of Original Electronic, on a plot that is walled and empty in the photos: delete it if the kebab house is gone."
+ ],
+ "wrong_osm": [
+  783472240
+ ]
+}

@@ -1,0 +1,1008 @@
+[
+ {
+  "side": "left",
+  "order": 1,
+  "what": "gap",
+  "from_m": 0,
+  "to_m": 21,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_01"
+  ],
+  "sure": true,
+  "note": "Goizha City perimeter fence and tree-lined garden; tower way 616769718 stands further back behind the fence."
+ },
+ {
+  "side": "left",
+  "order": 2,
+  "what": "building",
+  "from_m": 21,
+  "to_m": 55,
+  "name": "Goizha City Building",
+  "kind": "apartments",
+  "floors": 12,
+  "floors_sure": false,
+  "colour": "#c45b43",
+  "osm_way": 616769717,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_01",
+   "left_02"
+  ],
+  "sure": true,
+  "note": "Terracotta-red and cream Goizha City apartment tower (B2) set back behind fence/trees; 11 upper floors visible above hedge, ground floor screened (matches OSM 12 floors)."
+ },
+ {
+  "side": "left",
+  "order": 3,
+  "what": "building",
+  "from_m": 55,
+  "to_m": 90,
+  "name": "Goizha City Building",
+  "kind": "apartments",
+  "floors": 12,
+  "floors_sure": false,
+  "colour": "#c45b43",
+  "osm_way": 616766396,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_01",
+   "left_02"
+  ],
+  "sure": true,
+  "note": "Terracotta-red and cream Goizha City apartment tower (B1) set back behind fence/trees; 11 upper floors visible above hedge, ground floor screened (matches OSM 12 floors)."
+ },
+ {
+  "side": "left",
+  "order": 4,
+  "what": "gap",
+  "from_m": 90,
+  "to_m": 125,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_02",
+   "left_03"
+  ],
+  "sure": true,
+  "note": "Goizha City perimeter fence and tree-lined garden extending to the divided side street."
+ },
+ {
+  "side": "left",
+  "order": 5,
+  "what": "gap",
+  "from_m": 125,
+  "to_m": 162,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_03"
+  ],
+  "sure": true,
+  "note": "Wide divided side street going uphill (OSM ways 443654870 at 130 m and 733332507 at 143 m) with planted central median."
+ },
+ {
+  "side": "left",
+  "order": 6,
+  "what": "building",
+  "from_m": 162,
+  "to_m": 180,
+  "name": "",
+  "kind": "retail",
+  "floors": 1,
+  "floors_sure": true,
+  "colour": "#d9c89e",
+  "osm_way": null,
+  "shops": [
+   6
+  ],
+  "extra": [],
+  "photos": [
+   "left_03",
+   "left_04"
+  ],
+  "sure": true,
+  "note": "1-storey corner supermarket building (KAZIWA MART)."
+ },
+ {
+  "side": "left",
+  "order": 7,
+  "what": "building",
+  "from_m": 180,
+  "to_m": 198,
+  "name": "",
+  "kind": "commercial",
+  "floors": 6,
+  "floors_sure": true,
+  "colour": "#e2ded5",
+  "osm_way": null,
+  "shops": [
+   3
+  ],
+  "extra": [],
+  "photos": [
+   "left_03",
+   "left_04"
+  ],
+  "sure": true,
+  "note": "6-storey cream commercial building with dark horizontal window bands."
+ },
+ {
+  "side": "left",
+  "order": 8,
+  "what": "building",
+  "from_m": 198,
+  "to_m": 214,
+  "name": "",
+  "kind": "commercial",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#8c867f",
+  "osm_way": null,
+  "shops": [],
+  "extra": [
+   {
+    "name": "CARS WAY",
+    "tag": "office=company",
+    "floor": "1",
+    "sure": true
+   }
+  ],
+  "photos": [
+   "left_04"
+  ],
+  "sure": true,
+  "note": "2-storey commercial building; ground floor (former ئامادە هۆم, #5/#8) is vacant/for rent, floor 1 has CARS WAY / شركة كارس وي (MISSED on #7)."
+ },
+ {
+  "side": "left",
+  "order": 9,
+  "what": "building",
+  "from_m": 214,
+  "to_m": 224,
+  "name": "",
+  "kind": "commercial",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#c2c0ba",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_04"
+  ],
+  "sure": false,
+  "note": "Narrow 2-storey weathered grey-white plastered building between CARS WAY and Hotel Coral; no readable sign."
+ },
+ {
+  "side": "left",
+  "order": 10,
+  "what": "building",
+  "from_m": 224,
+  "to_m": 242,
+  "name": "HOTEL CORAL",
+  "kind": "hotel",
+  "floors": 6,
+  "floors_sure": true,
+  "colour": "#b8a386",
+  "osm_way": null,
+  "shops": [
+   10
+  ],
+  "extra": [
+   {
+    "name": "TINA SPORT",
+    "tag": "shop=sports",
+    "floor": "1",
+    "sure": true
+   }
+  ],
+  "photos": [
+   "left_04",
+   "left_05"
+  ],
+  "sure": true,
+  "note": "6-storey beige stone hotel with هۆتێل کۆراڵ entrance on ground floor and TINA SPORT on floor 1 (MISSED on #10)."
+ },
+ {
+  "side": "left",
+  "order": 11,
+  "what": "building",
+  "from_m": 242,
+  "to_m": 264,
+  "name": "",
+  "kind": "commercial",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#c89a6e",
+  "osm_way": null,
+  "shops": [],
+  "extra": [
+   {
+    "name": "JAAM",
+    "tag": "",
+    "floor": "0",
+    "sure": false
+   }
+  ],
+  "photos": [
+   "left_04",
+   "left_05"
+  ],
+  "sure": true,
+  "note": "2-storey tan/brown commercial building between Hotel Coral and Rawaz Hotel with large JAAM banner on ground/lower front (MISSED on #12); business type unclear."
+ },
+ {
+  "side": "left",
+  "order": 12,
+  "what": "building",
+  "from_m": 264,
+  "to_m": 285,
+  "name": "RAWAZ HOTEL",
+  "kind": "hotel",
+  "floors": 8,
+  "floors_sure": false,
+  "colour": "#b5b8b4",
+  "osm_way": null,
+  "shops": [
+   12
+  ],
+  "extra": [],
+  "photos": [
+   "left_04",
+   "left_05",
+   "left_06"
+  ],
+  "sure": true,
+  "note": "Tall light-grey clad hotel with vertical RAWAZ HOTEL OPEN sign; 7 upper window rows clearly visible above entrance/trees, ground floor partly screened by cypress trees."
+ },
+ {
+  "side": "left",
+  "order": 13,
+  "what": "gap",
+  "from_m": 285,
+  "to_m": 353,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_05",
+   "left_06"
+  ],
+  "sure": true,
+  "note": "Side street 234-21 (way 325663919 at 287 m), long tree-lined parking area/setback with residential buildings far behind the trees, and side street 234-19 (way 325663940 at 353-359 m)."
+ },
+ {
+  "side": "left",
+  "order": 14,
+  "what": "building",
+  "from_m": 353,
+  "to_m": 405,
+  "name": "نەخۆشخانەی هەرێم",
+  "kind": "yes",
+  "floors": 6,
+  "floors_sure": true,
+  "colour": "#5d6166",
+  "osm_way": 1339486651,
+  "shops": [
+   16,
+   19,
+   20,
+   22
+  ],
+  "extra": [],
+  "photos": [
+   "left_06",
+   "left_07",
+   "left_08"
+  ],
+  "sure": true,
+  "note": "Harem Hospital (building=hospital in OSM); curved dark-grey and cream building, 6 floors on main right block (5 on left wing)."
+ },
+ {
+  "side": "left",
+  "order": 15,
+  "what": "building",
+  "from_m": 405,
+  "to_m": 450,
+  "name": "بەڕێوەبەرایەتی تۆمارکردنی خانووبەرەی دووەمی سلێمانی",
+  "kind": "office",
+  "floors": 3,
+  "floors_sure": true,
+  "colour": "#9e988c",
+  "osm_way": 1167479067,
+  "shops": [
+   24,
+   25
+  ],
+  "extra": [],
+  "photos": [
+   "left_07",
+   "left_08"
+  ],
+  "sure": true,
+  "note": "3-storey stone-and-glass government office set back behind parking forecourt."
+ },
+ {
+  "side": "left",
+  "order": 16,
+  "what": "building",
+  "from_m": 450,
+  "to_m": 480,
+  "name": "",
+  "kind": "commercial",
+  "floors": 3,
+  "floors_sure": true,
+  "colour": "#7d8c94",
+  "osm_way": 1339486653,
+  "shops": [
+   27,
+   28
+  ],
+  "extra": [],
+  "photos": [
+   "left_08",
+   "left_09"
+  ],
+  "sure": true,
+  "note": "3-storey blue-glass and silver-grey commercial building with curved central rotunda."
+ },
+ {
+  "side": "left",
+  "order": 17,
+  "what": "gap",
+  "from_m": 480,
+  "to_m": 486,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_08",
+   "left_09"
+  ],
+  "sure": true,
+  "note": "Side street 234-18 (way 325663916 at 480-485 m)."
+ },
+ {
+  "side": "left",
+  "order": 18,
+  "what": "building",
+  "from_m": 486,
+  "to_m": 506,
+  "name": "",
+  "kind": "office",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#5a5248",
+  "osm_way": null,
+  "shops": [
+   31
+  ],
+  "extra": [],
+  "photos": [
+   "left_09"
+  ],
+  "sure": true,
+  "note": "2-storey dark brown/charcoal glass pavilion housing the French Garden (باخچەی فەرەنسی) sales center."
+ },
+ {
+  "side": "left",
+  "order": 19,
+  "what": "building",
+  "from_m": 506,
+  "to_m": 536,
+  "name": "",
+  "kind": "construction",
+  "floors": 16,
+  "floors_sure": false,
+  "colour": "#9e9c96",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_09",
+   "left_10",
+   "left_11"
+  ],
+  "sure": true,
+  "note": "High-rise residential tower under construction (French Garden); grew from ~10 floors in July 2026 to ~16 floors in Dec 2026."
+ },
+ {
+  "side": "left",
+  "order": 20,
+  "what": "gap",
+  "from_m": 536,
+  "to_m": 619,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "left_09",
+   "left_10",
+   "left_11"
+  ],
+  "sure": true,
+  "note": "French Garden construction site behind green hoarding, ending at the side street at the end of the section (~619 m)."
+ },
+ {
+  "side": "right",
+  "order": 1,
+  "what": "building",
+  "from_m": -20,
+  "to_m": 0,
+  "name": "Pristine",
+  "kind": "commercial",
+  "floors": 6,
+  "floors_sure": true,
+  "colour": "#dedad2",
+  "osm_way": null,
+  "shops": [
+   1,
+   44
+  ],
+  "extra": [
+   {
+    "name": "ISAAQ CO.",
+    "tag": "office=company",
+    "floor": "0",
+    "sure": true
+   }
+  ],
+  "photos": [
+   "right_01",
+   "right_02"
+  ],
+  "sure": true,
+  "note": "6-storey white-and-terracotta corner building just before 50 Mahabad street; carries Pristine smile center / Pristine (#44), VINLAND KITCHEN (#1, misprojected to left 13.9 m in signs.json), and ISAAQ CO. on ground floor."
+ },
+ {
+  "side": "right",
+  "order": 2,
+  "what": "gap",
+  "from_m": 0,
+  "to_m": 20,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "Side street 50 Mahabad (OSM ways 462094612 at 0-2 m and 1453548842 at 8-11 m)."
+ },
+ {
+  "side": "right",
+  "order": 3,
+  "what": "gap",
+  "from_m": 20,
+  "to_m": 56,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_01"
+  ],
+  "sure": true,
+  "note": "Walled empty plot (blue painted block wall) and tree-planted open yard."
+ },
+ {
+  "side": "right",
+  "order": 4,
+  "what": "building",
+  "from_m": 56,
+  "to_m": 74,
+  "name": "",
+  "kind": "commercial",
+  "floors": 5,
+  "floors_sure": true,
+  "colour": "#a85f42",
+  "osm_way": null,
+  "shops": [
+   41
+  ],
+  "extra": [],
+  "photos": [
+   "right_01",
+   "right_02"
+  ],
+  "sure": true,
+  "note": "5-storey terracotta-brown and cream commercial building (BANNA / پێشانگای بەننا)."
+ },
+ {
+  "side": "right",
+  "order": 5,
+  "what": "gap",
+  "from_m": 74,
+  "to_m": 156,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_02",
+   "right_03"
+  ],
+  "sure": true,
+  "note": "Side streets 224-22, 224-35, 224-24 (74-111 m) and large unpaved dirt lot used for truck parking."
+ },
+ {
+  "side": "right",
+  "order": 6,
+  "what": "building",
+  "from_m": 156,
+  "to_m": 185,
+  "name": "مزگەوتی حاجی محمد حاجی کریم پێنجوێنی",
+  "kind": "yes",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#e4dfb8",
+  "osm_way": 1162777985,
+  "shops": [
+   46
+  ],
+  "extra": [],
+  "photos": [
+   "right_03",
+   "right_04"
+  ],
+  "sure": true,
+  "note": "2-storey pale cream/yellow mosque with green-topped minarets, set back behind the open parking lot."
+ },
+ {
+  "side": "right",
+  "order": 7,
+  "what": "gap",
+  "from_m": 185,
+  "to_m": 253,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_04",
+   "right_05"
+  ],
+  "sure": true,
+  "note": "Unpaved dirt truck-parking lot and wide side street 72 Najmadin Mala (way 799417486 at 230-253 m)."
+ },
+ {
+  "side": "right",
+  "order": 8,
+  "what": "gap",
+  "from_m": 253,
+  "to_m": 363,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_05",
+   "right_06"
+  ],
+  "sure": true,
+  "note": "Grassy roadside hillside/embankment with parked semi-trailers on top; no buildings."
+ },
+ {
+  "side": "right",
+  "order": 9,
+  "what": "gap",
+  "from_m": 363,
+  "to_m": 392,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_07"
+  ],
+  "sure": true,
+  "note": "Uphill side streets 224-60 and 224-65 (ways 324002262 at 363 m and 462094605 at 363-380 m)."
+ },
+ {
+  "side": "right",
+  "order": 10,
+  "what": "building",
+  "from_m": 392,
+  "to_m": 412,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#d5be9e",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_07"
+  ],
+  "sure": true,
+  "note": "2-storey cream/tan house with terracotta-orange roof overhang above concrete retaining wall."
+ },
+ {
+  "side": "right",
+  "order": 11,
+  "what": "building",
+  "from_m": 412,
+  "to_m": 428,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#d4b494",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_07",
+   "right_08"
+  ],
+  "sure": true,
+  "note": "2-storey peach/tan house with balcony above concrete retaining wall."
+ },
+ {
+  "side": "right",
+  "order": 12,
+  "what": "building",
+  "from_m": 428,
+  "to_m": 442,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#dec4a2",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_08"
+  ],
+  "sure": true,
+  "note": "2-storey light tan/peach house above concrete retaining wall."
+ },
+ {
+  "side": "right",
+  "order": 13,
+  "what": "building",
+  "from_m": 442,
+  "to_m": 455,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#d8d8d0",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_08"
+  ],
+  "sure": true,
+  "note": "2-storey white/light-grey house above concrete retaining wall."
+ },
+ {
+  "side": "right",
+  "order": 14,
+  "what": "building",
+  "from_m": 455,
+  "to_m": 472,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#dcd2b4",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_08",
+   "right_09"
+  ],
+  "sure": true,
+  "note": "2-storey cream/beige house with hip roof above concrete retaining wall."
+ },
+ {
+  "side": "right",
+  "order": 15,
+  "what": "gap",
+  "from_m": 472,
+  "to_m": 492,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_08",
+   "right_09"
+  ],
+  "sure": true,
+  "note": "Concrete retaining wall with greenery/yard behind it (carries CCTV ad banner #48); no building fronting street."
+ },
+ {
+  "side": "right",
+  "order": 16,
+  "what": "building",
+  "from_m": 492,
+  "to_m": 503,
+  "name": "",
+  "kind": "commercial",
+  "floors": 1,
+  "floors_sure": true,
+  "colour": "#d5d6d2",
+  "osm_way": null,
+  "shops": [
+   51
+  ],
+  "extra": [],
+  "photos": [
+   "right_09"
+  ],
+  "sure": true,
+  "note": "1-storey white/grey roadside car service garage (سێرڤسی وەستا شاخەوان)."
+ },
+ {
+  "side": "right",
+  "order": 17,
+  "what": "building",
+  "from_m": 503,
+  "to_m": 516,
+  "name": "",
+  "kind": "commercial",
+  "floors": 3,
+  "floors_sure": true,
+  "colour": "#c8b496",
+  "osm_way": null,
+  "shops": [
+   49,
+   54
+  ],
+  "extra": [],
+  "photos": [
+   "right_09"
+  ],
+  "sure": true,
+  "note": "3-storey tan/beige residential-over-commercial building with curved balconies on floors 1 and 2; ground-floor auto workshops (#49, #54)."
+ },
+ {
+  "side": "right",
+  "order": 18,
+  "what": "gap",
+  "from_m": 516,
+  "to_m": 522,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_09"
+  ],
+  "sure": true,
+  "note": "Uphill side street 224-63 (way 324002260 at 516 m)."
+ },
+ {
+  "side": "right",
+  "order": 19,
+  "what": "building",
+  "from_m": 522,
+  "to_m": 536,
+  "name": "",
+  "kind": "commercial",
+  "floors": 3,
+  "floors_sure": true,
+  "colour": "#dedede",
+  "osm_way": null,
+  "shops": [
+   55,
+   56
+  ],
+  "extra": [],
+  "photos": [
+   "right_09",
+   "right_10"
+  ],
+  "sure": true,
+  "note": "2-storey white corner commercial building; BARZI AWIAR CO. (#56) on ground floor, TOP MODERN CARGO COMPANY (#55) on floor 1. Three floors: two rows of windows above the shop (photo 1535222231234771)."
+ },
+ {
+  "side": "right",
+  "order": 20,
+  "what": "building",
+  "from_m": 536,
+  "to_m": 545,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#bfa98c",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_09",
+   "right_10"
+  ],
+  "sure": true,
+  "note": "2-storey beige/tan house with brown metal garage gate on ground floor between Barzi Awiar and Masi Paint."
+ },
+ {
+  "side": "right",
+  "order": 21,
+  "what": "building",
+  "from_m": 545,
+  "to_m": 558,
+  "name": "",
+  "kind": "commercial",
+  "floors": 4,
+  "floors_sure": true,
+  "colour": "#e8e8e6",
+  "osm_way": null,
+  "shops": [
+   57
+  ],
+  "extra": [],
+  "photos": [
+   "right_10"
+  ],
+  "sure": true,
+  "note": "4-storey modern white commercial building (بۆیاخی ماسی / Masi Paint)."
+ },
+ {
+  "side": "right",
+  "order": 22,
+  "what": "building",
+  "from_m": 558,
+  "to_m": 567,
+  "name": "",
+  "kind": "house",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#cbb992",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_10"
+  ],
+  "sure": true,
+  "note": "2-storey tan/beige corner house before side street 224-61."
+ },
+ {
+  "side": "right",
+  "order": 23,
+  "what": "gap",
+  "from_m": 567,
+  "to_m": 586,
+  "name": "",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
+  "osm_way": null,
+  "shops": [],
+  "extra": [],
+  "photos": [
+   "right_10"
+  ],
+  "sure": true,
+  "note": "Uphill side street 224-61 (way 324002228 at 568 m) followed by a walled empty plot."
+ },
+ {
+  "side": "right",
+  "order": 24,
+  "what": "building",
+  "from_m": 586,
+  "to_m": 608,
+  "name": "",
+  "kind": "retail",
+  "floors": 2,
+  "floors_sure": true,
+  "colour": "#a8a59e",
+  "osm_way": null,
+  "shops": [
+   63
+  ],
+  "extra": [],
+  "photos": [
+   "right_10",
+   "right_11"
+  ],
+  "sure": true,
+  "note": "2-storey grey/dark-glass appliance showroom (Original Electronic, Vio rooftop logo); matches OSM way 783472240 (formerly kababxanay rozh)."
+ },
+ {
+  "side": "right",
+  "order": 25,
+  "what": "building",
+  "from_m": 608,
+  "to_m": 622,
+  "name": "",
+  "kind": "commercial",
+  "floors": 1,
+  "floors_sure": true,
+  "colour": "#d9d8d0",
+  "osm_way": null,
+  "shops": [],
+  "extra": [
+   {
+    "name": "خزمەتگوزاری وەستا ئەحمەد",
+    "tag": "shop=car_repair",
+    "floor": "0",
+    "sure": true
+   }
+  ],
+  "photos": [
+   "right_11"
+  ],
+  "sure": true,
+  "note": "1-storey white/cream corner workshop ending at the side street (~622 m); MISSED on #63. کۆمپانیای سەهەند بۆ دەرگا (also MISSED on #63, OSM way 783445444 at 627-635 m) stands across that side street in the next block."
+ }
+]
