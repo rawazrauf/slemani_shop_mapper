@@ -12,9 +12,10 @@ sys.argv = ["x", ID]; G = {}
 with contextlib.redirect_stdout(io.StringIO()): exec(open("check_section.py").read(), G)
 N, W, use, seen = G["N"], G["W"], G["use"], G["seen"]; pid = lambda T: re.findall(r"\d{12,18}", T.get("mapillary", ""))
 num = lambda w: (use[w["id"]][0], int(re.sub(r"\D", "", use[w["id"]]))); ways = sorted((W[w] for w in use), key=num); shops = sorted((N[i] for i in seen), key=lambda e: e["lon"])
-if len(ways) != len(G["F"]) or len(shops) != len(G["S"]): sys.exit(f"Not finished: {len(ways)} of {len(G['F'])} buildings, {len(shops)} of {len(G['S'])} shops")
+NOT = sorted(G["OUT"] - set(use.values()))      # left out by the mapper: said in the text, not missing
+if len(ways) + len(NOT) != len(G["F"]) or len(shops) != len(G["S"]): sys.exit(f"Not finished: {len(ways)} of {len(G['F'])} buildings, {len(shops)} of {len(G['S'])} shops")
 if step == "ids": print(*sorted({p for e in ways + shops for p in pid(e["tags"])})); sys.exit()
-title, length, day, prep = rest; O = "/tmp/rel"; shutil.rmtree(O, ignore_errors=True); D, P = f"{O}/section-{NO}-osm-data", f"{O}/section-{NO}-imagery"
+IGN = {x[7:] for x in rest if x.startswith("ignore=")}; title, length, day, prep = [x for x in rest if not x.startswith("ignore=")]; O = "/tmp/rel"; shutil.rmtree(O, ignore_errors=True); D, P = f"{O}/section-{NO}-osm-data", f"{O}/section-{NO}-imagery"
 for d in (D, *(f"{P}/{x}" for x in ("photos", "signs", "sign-views", "street-picture", "photo-sheets"))): os.makedirs(d)
 meta = lambda e: {"osm_type": e["type"], "osm_id": e["id"], "osm_version": e["version"], "osm_timestamp": e["timestamp"], "osm_url": f"https://www.openstreetmap.org/{e['type']}/{e['id']}"}
 def ring(w):
@@ -42,6 +43,7 @@ for e in shops:
     for p in pid(e["tags"]): by[p].append(f"shop {e['tags'].get('name', '')}".strip())
 if set(by) != set(I): sys.exit("The photos in /tmp/prev aren't the ones OSM points to now: do steps 1 and 2 again")
 ME = "1706645850736221"; a, b = G["lat0"], G["lon0"]; others = {i["creator"]["username"] for i in I.values()} - {"rawaz85"} | {r[2] for r in json.load(gzip.open(glob.glob("/tmp/ci/*.gz")[0])) if r[2] != ME and math.hypot((r[1] - a) * 110950, (r[0] - b) * 90500) < 300 + float(length)}
+others -= IGN      # ignore=<Mapillary user number>: only after checking that none of their photos is used (468 and 551: a few of 2019 at the edge)
 if others: sys.exit(f"Photos of others nearby, write the credits by hand: {others}")
 for p in I: shutil.copy(f"/tmp/prev/{p}.jpg", P + "/photos/")
 for g, d in ((SITE + "/signs/*.webp", "signs"), (SITE + "/sign_views/*.webp", "sign-views"), (SITE + "/*.webp", "street-picture"), (DATA + "/fronts/*.jpg", "photo-sheets")):
@@ -72,7 +74,7 @@ nl = sum("building:levels" in w["tags"] for w in ways); nn = sum("name" in e["ta
 body = f"""Buildings and shops along {length} m of Malik Mahmud Ring Road (شەقامی بازنەیی مەلیک مەحمود), both sides, mapped from street photos.
 This is how the section stood in OpenStreetMap on **{day}**. OpenStreetMap itself is the living version.
 
-- **{B} buildings** with outline{' and number of floors' if nl == B else f', {nl} of them with number of floors'}
+- **{B} buildings** with outline{' and number of floors' if nl == B else f', {nl} of them with number of floors'}{f'. {len(NOT)} more, mostly houses without a sign, were left out on purpose' if NOT else ''}
 - **{S} shops** and other businesses, with {'name, ' if nn == S else ''}type, floor, address and the photo each was read from
 - **{len(I)} street photos** that these entries point to, plus the sign cut-outs and the street picture made from Mapillary photos
 

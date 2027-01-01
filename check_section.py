@@ -19,13 +19,13 @@ if len(sys.argv) > 2:
         if (not o or o["version"] != e["version"]) and (u or v): print("changed" if o else "new    ", *k, e["changeset"], e["timestamp"], v.get("name", ""), {q: (u.get(q), v.get(q)) for q in {*u, *v} if u.get(q) != v.get(q) and q != "note"}, "moved" if o and k[0] == "node" and xy(o) != xy(e) else "")
     for k, e in A.items():
         if k not in B and t(e) and "source" not in t(e): print("gone   ", *k, t(e).get("name", ""))
-print("== buildings"); use = {}
+print("== buildings"); use = {}; OUT = set((json.load(open("shop_mapper/sections/left_out.json")).get(ID) or {}).get("buildings") or [])      # what the mapper left out isn't missing (sync_left_out.py)
 for f in F:
     p = f["properties"]; d = D[p["id"]]; c = max(((d.intersection(x).area / d.union(x).area, w) for w, x in G.items() if x.is_valid and x.intersects(d)), default=(0, None)); T = t(bl[c[1]]) if c[0] > .4 else {}
-    if not T: print("MISSING", p["id"], p.get("board", "")); continue
+    if not T: print("left out" if p["id"] in OUT else "MISSING", p["id"], p.get("board", "")); continue
     use[c[1]] = p["id"]; lack = [k for k in ("building:levels", "building:colour", "mapillary", "note") if k not in T]
     if lack or c[0] < .8: print(p["id"], c[1], T.get("name", ""), f"fits {c[0]:.0%}", "without " + ", ".join(lack) if lack else "")
-print(len(use), "of", len(F), "in OSM"); near = [w for w in G if G[w].distance(road) < 75]; print("not valid:", [w for w in near if not G[w].is_valid])
+print(len(use), "of", len(F), "in OSM,", len(OUT - set(use.values())), "left out"); near = [w for w in G if G[w].distance(road) < 75]; print("not valid:", [w for w in near if not G[w].is_valid])
 print("overlaps:", [(a, b, round(G[a].intersection(G[b]).area, 1)) for a, b in itertools.combinations(near, 2) if G[a].is_valid and G[b].is_valid and G[a].intersection(G[b]).area > .2])
 for e in W.values():
     q = [xy(N[n]) for n in e["nodes"] if n in N]
