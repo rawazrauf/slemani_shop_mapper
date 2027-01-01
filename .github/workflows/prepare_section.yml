@@ -104,9 +104,9 @@ jobs:
           Open https://github.com/$WHO/slemani_shop_mapper, branch tools, and read AGENTS.md. Prepare section $NO: do the next step.
           \`\`\`
 
-          3. Look at what it made. Then **a new chat with the same sentence** for the next step, five in all. If the assistant gives you a file \`section_s$NO.zip\`, attach it to the next chat.
+          3. Look at what it made and have mistakes corrected. Then write **next** in the same chat for the next step, five in all. If the assistant gives you a file \`section_s$NO.zip\`, keep the newest one: you only need it if the chat gets full or slow. Then start a new chat with the same sentence and attach it.
 
-          The last chat tells you how to hand it in. Stuck? Write it here. The camera positions for step 4 follow within about an hour.
+          After the last step it tells you how to hand it in. Stuck? Write it here. The camera positions for step 4 follow within about an hour.
           MD
           gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" -F /tmp/say.md
       - name: The photos for the picture of the street fronts
