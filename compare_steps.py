@@ -14,8 +14,8 @@ else:
     try: R = [json.loads(x) for x in open(D + "log.jsonl", encoding="utf-8") if x.strip()]
     except OSError: sys.exit(f"{sid} has no log.jsonl. Give the zips instead.")
     for k, x in enumerate(R, 1):
-        V.append((f"run {k}, {x['time']}", x["files"])); bad = [n for n, t in x["checks"].items() if not t.startswith("ok")]
-        print(f"run {k:2} {x['time']}  next step {x['next']}  " + (f"check not passed: {', '.join(bad)}" if bad else "checks passed") + (f"  changed: {', '.join(x['files'])}" if x["files"] else ""))
+        V.append((f"run {k}", x["files"])); bad = [n for n, t in x["checks"].items() if not t.startswith("ok")]
+        print(f"run {k:2} {'new chat' if x['minutes'] is None else str(x['minutes']) + ' min'}  next step {x['next']}  " + (f"check not passed: {', '.join(bad)}" if bad else "checks passed") + (f"  changed: {', '.join(x['files'])}" if x["files"] else ""))
         for n in bad: print("      " + "\n      ".join(l[:200] for l in x["checks"][n].split("\n") if re.match(r"\W*(WRONG|LOOK|RESULT)", l)))
 now = {}
 for f in LISTS:

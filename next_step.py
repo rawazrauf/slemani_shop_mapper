@@ -2,7 +2,7 @@
 """What comes next for a section: python3 next_step.py 205
 Looks at the files in data/s205/, runs the checks, and says which step is next and which page to read. Do that one step, run this again, stop.
   python3 next_step.py 205 section_s205.zip     first takes in the work of an earlier chat (for assistants that can't push to GitHub)"""
-import json, os, re, subprocess, sys, time, zipfile
+import json, os, re, subprocess, sys, tempfile, time, zipfile
 UP = "https://github.com/rawazrauf/slemani_shop_mapper"
 no = sys.argv[1].strip().lstrip("sS").zfill(3) if len(sys.argv) > 1 else ""
 if not re.fullmatch(r"\d{3}", no): sys.exit(__doc__)
@@ -49,7 +49,7 @@ def begun(n):                                               # stuck.md may hand 
         if n == 5: return len(J("shops_checked.json")) >= .5 * sum(r["shop"] and r["same_as"] is None for r in J("read.json"))
         return True
     except (OSError, ValueError, KeyError, TypeError, AttributeError): return False
-def record():                                               # data/<id>/log.jsonl: one line for each run, so that we can see later where the instructions or checks fail. A fault in here must never stop a step
+def record():                                               # data/<id>/log.jsonl: one line for each run, so that we can see later where the instructions or checks fail. No clock time and no folder names, because it becomes public: only the minutes since the run before, if that was in the same chat. A fault in here must never stop a step
     try:
         names = [f for f in ("read.json", "buildings_read.json", "outline.json", "pins.json", "shops_checked.json", "front_report.md", "shops_report.md", "stuck.md", "unclear.md") if have(f)]
         now = {f: open(D + f, encoding="utf-8", errors="replace").read() for f in names}; old, last = {}, None
@@ -58,7 +58,8 @@ def record():                                               # data/<id>/log.json
             except (ValueError, KeyError, TypeError): pass
         new = {f: t for f, t in now.items() if old.get(f) != t}
         if not new and last and last.get("checks") == checks: return
-        with open(D + "log.jsonl", "a", encoding="utf-8") as f: f.write(json.dumps({"time": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "next": n, "checks": checks, "files": new}, ensure_ascii=False) + "\n")
+        T = os.path.join(tempfile.gettempdir(), f"last_run_{sid}"); m = round((time.time() - os.path.getmtime(T)) / 60) if os.path.exists(T) else None; open(T, "w").close()      # stays on this machine
+        with open(D + "log.jsonl", "a", encoding="utf-8") as f: f.write(json.dumps({"minutes": m if m is not None and m <= 180 else None, "next": n, "checks": checks, "files": new}, ensure_ascii=False) + "\n")
     except Exception as e: print("(The record of this run wasn't saved:", e, "This doesn't matter for your work.)")
 wait = ""; checks = {}
 print(f"Section {no}")
@@ -70,14 +71,14 @@ for n, (what, page, files, check, good, todo) in enumerate(STEPS, 1):
     if n == 3 and not have("outline.json"): print("   ", run("outline_start.py", sid).stdout.strip())
     if n == 5 and not have("shops_checked.json"): print("   ", run("section_shops.py", "draft", sid).stdout.strip())
     r = run(*check) if have(*files) else None
-    if r: checks[str(n)] = ("ok" if ok(r, good) else "not ok") + "\n" + (r.stdout + r.stderr[-600:]).strip()[-4000:]
+    if r: checks[str(n)] = ("ok" if ok(r, good) else "not ok") + "\n" + (r.stdout + r.stderr[-600:]).strip()[-4000:].replace(os.getcwd(), ".").replace(os.path.expanduser("~"), "~")
     if r and ok(r, good): print(f" ok {n} {what}"); continue
     why = re.search(rf"(?mi)^\W*step {n}\W+(.{{25,}})$", open(D + "stuck.md", encoding="utf-8").read()) if r and have("stuck.md") else None
     if why and begun(n): print(f" !! {n} {what}: handed on unfinished. {why[1]}"); continue
     if why: print(f" >> {n}: stuck.md can't hand on this step yet, because most of it is still missing.")
     print(f" >> {n} {what}" + (": begun, not finished. The check says:\n" + tail(r) if r else ""))
     if n > 1: show(n - 1)
-    print(f"\nNEXT, step {n} of 5: {what}.\n(Did you just finish another step in this chat? Then save, and STOP: this one needs a new chat with the same sentence.)\n1. Read {page}. Where it says s198 or 198, use {sid} or {no}.\n2. {todo}\n3. Do only this step. Then run: python3 next_step.py {no}\n4. Save the work, or the next chat can't see it (see SAVE).\nThe check still says WRONG after an honest try, and the pictures show you're right? Then write one line into {D}stuck.md, \"step {n}: what is wrong and what you saw\", and the mapper decides. Never to skip work.\nWas an instruction unclear, or did a script fail? One line into {D}unclear.md: \"step {n}: which sentence or script, and what you did instead\".")
+    print(f"\nNEXT, step {n} of 5: {what}.\n(Did you just finish another step in this chat? Then save, and STOP: this one needs a new chat with the same sentence.)\n1. Read {page}. Where it says s198 or 198, use {sid} or {no}.\n2. {todo}\n3. Do only this step. Then run: python3 next_step.py {no}\n4. Save the work, or the next chat can't see it (see SAVE).\nThe check still says WRONG after an honest try, and the pictures show you're right? Then write one line into {D}stuck.md, \"step {n}: what is wrong and what you saw\", and the mapper decides. Never to skip work.\nWas an instruction unclear, or did a script fail? One line into {D}unclear.md: \"step {n}: which sentence or script, and what you did instead\". Nothing about the person: these files become public.")
     break
 else:
     n = 6
@@ -88,5 +89,5 @@ record()
 made = [os.path.join(p, f) for p, _, F in os.walk(D) for f in F if MINE.fullmatch(os.path.relpath(os.path.join(p, f), D))]
 if made:
     front = [f for f in made if f.startswith(D + "front/")]; mine = " ".join(sorted(set(made) - set(front)) + [D + "front"] * bool(front))      # never the files of the job (signs, photos, cameras): a pull request with them is refused
-    with zipfile.ZipFile(Z, "w", zipfile.ZIP_DEFLATED) as z: [z.write(f) for f in sorted(made)]
+    with zipfile.ZipFile(Z, "w", zipfile.ZIP_DEFLATED) as z: [z.writestr(zipfile.ZipInfo(f), open(f, "rb").read(), zipfile.ZIP_DEFLATED) for f in sorted(made)]      # ZipInfo without a date: the zip is public on the claim
     print(f"\nSAVE. If you can push to the person's own copy: git add {mine} && git commit -m \"Section {no}, work so far\" -- {mine} && git push origin HEAD:tools   (never to rawazrauf's repo; only these files, no others from {D})\nIf you can't: give the person {Z} ({os.path.getsize(Z) / 1e6:.1f} MB) and say: \"Attach this file to the next chat, together with the same sentence.\"")
