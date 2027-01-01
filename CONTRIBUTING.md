@@ -65,6 +65,8 @@ Every shop street is cut into numbered sections: both sides of the street, usual
 5. **Check what it made** (see [below](#how-to-check)) and have mistakes corrected. Then **a new chat with the same sentence** for the next step. There are five: signs, buildings, outlines, the picture of the street fronts, shops. If your AI gives you a file `section_s291.zip` at the end, attach it to the next chat: it holds the work so far.
 6. **Hand it in:** one pull request into the branch `tools`, with only the files of your section. Can't make one? Attach the last zip to your claim as a comment.
 
+   **What becomes public:** your section's files, under your GitHub name. They include `log.jsonl`, a record of the AI's steps: which check failed, which lists changed, and how many minutes lay between two runs in the same chat. It holds no time of day and nothing about you, and it's only used to improve the instructions. Don't want to share it? Delete the file, nothing else needs it. GitHub itself shows when you post or commit.
+
 Say what you weren't sure about, so the mapper looks there first.
 
 <a name="how-to-check"></a>
