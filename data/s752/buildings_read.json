@@ -110,66 +110,63 @@
  {
   "side": "left",
   "order": 6,
-  "what": "building",
+  "what": "gap",
   "from_m": 425,
   "to_m": 448,
   "name": "",
-  "kind": "commercial",
-  "floors": 3,
-  "floors_sure": true,
-  "colour": "#e4dda8",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
   "osm_way": null,
-  "shops": [
-   8,
-   9
-  ],
+  "shops": [],
   "extra": [],
   "photos": [
    "left_07",
    "left_08"
   ],
   "sure": true,
-  "note": "3-storey pale-yellow/cream corner commercial building with tan stone left corner; ground floor has حنين (#8) and parapet carries سازیار (#9)."
+  "note": "Left for the mapper: the outlines did not sit on the roof."
  },
  {
   "side": "left",
   "order": 7,
-  "what": "building",
+  "what": "gap",
   "from_m": 448,
   "to_m": 458,
   "name": "",
-  "kind": "commercial",
-  "floors": 2,
-  "floors_sure": true,
-  "colour": "#b5a692",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
   "osm_way": null,
   "shops": [],
   "extra": [],
   "photos": [
    "left_08"
   ],
-  "sure": false,
-  "note": "2-storey tan/grey-brown building immediately past the narrow gap right of #8/#9."
+  "sure": true,
+  "note": "Left for the mapper: the outlines did not sit on the roof."
  },
  {
   "side": "left",
   "order": 8,
-  "what": "building",
+  "what": "gap",
   "from_m": 458,
   "to_m": 472,
   "name": "",
-  "kind": "commercial",
-  "floors": 1,
-  "floors_sure": true,
-  "colour": "#e8e3cf",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
   "osm_way": null,
   "shops": [],
   "extra": [],
   "photos": [
    "left_08"
   ],
-  "sure": false,
-  "note": "1-storey cream/white commercial building with dark shopfront before the interchange."
+  "sure": true,
+  "note": "Left for the mapper: the outlines did not sit on the roof."
  },
  {
   "side": "left",
@@ -569,14 +566,14 @@
  {
   "side": "right",
   "order": 19,
-  "what": "building",
+  "what": "gap",
   "from_m": 275,
   "to_m": 288,
   "name": "",
-  "kind": "house",
-  "floors": 2,
-  "floors_sure": true,
-  "colour": "#c8c2b4",
+  "kind": "",
+  "floors": null,
+  "floors_sure": false,
+  "colour": "",
   "osm_way": null,
   "shops": [],
   "extra": [],
@@ -584,67 +581,67 @@
    "right_05"
   ],
   "sure": true,
-  "note": "2-storey grey-stone/plaster house behind trees and white courtyard wall."
+  "note": "Left for the mapper: the outlines did not match the satellite picture."
  },
  {
   "side": "right",
   "order": 20,
-  "what": "building",
+  "what": "gap",
   "from_m": 288,
   "to_m": 298,
   "name": "",
-  "kind": "house",
-  "floors": 2,
+  "kind": "",
+  "floors": null,
   "floors_sure": false,
-  "colour": "#e8e8e4",
+  "colour": "",
   "osm_way": null,
   "shops": [],
   "extra": [],
   "photos": [
    "right_05"
   ],
-  "sure": false,
-  "note": "2-storey white house with curved balcony; only one frontage photo shows it."
+  "sure": true,
+  "note": "Left for the mapper: the outlines did not match the satellite picture."
  },
  {
   "side": "right",
   "order": 21,
-  "what": "building",
+  "what": "gap",
   "from_m": 298,
   "to_m": 310,
   "name": "",
-  "kind": "commercial",
-  "floors": 3,
+  "kind": "",
+  "floors": null,
   "floors_sure": false,
-  "colour": "#e6e6e2",
+  "colour": "",
   "osm_way": null,
   "shops": [],
   "extra": [],
   "photos": [
    "right_05"
   ],
-  "sure": false,
-  "note": "3-storey white building with an unreadable dark roof sign; only one frontage photo shows it."
+  "sure": true,
+  "note": "Left for the mapper: the outlines did not match the satellite picture."
  },
  {
   "side": "right",
   "order": 22,
-  "what": "building",
+  "what": "gap",
   "from_m": 310,
   "to_m": 322,
   "name": "",
-  "kind": "house",
-  "floors": 2,
+  "kind": "",
+  "floors": null,
   "floors_sure": false,
-  "colour": "#e0dfd5",
+  "colour": "",
   "osm_way": null,
   "shops": [],
   "extra": [],
   "photos": [
    "right_05"
   ],
-  "sure": false,
-  "note": "2-storey white/cream house next to a side street; only one frontage photo shows it."
+  "sure": true,
+  "note": "Left for the mapper: the outlines did not match the satellite picture."
  },
  {
   "side": "right",
