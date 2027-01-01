@@ -1,0 +1,23 @@
+{
+ "title": "Ring Road at BANNA",
+ "last": [
+  {
+   "way": 783472240,
+   "since": "2027-01-01T12:00:00Z",
+   "text": "Check the old outline of “kababxanay rozh”",
+   "more": "It sits on a walled empty plot, 12 m from Original Electronic. Delete it if the kebab house is gone."
+  },
+  {
+   "node": 5431787322,
+   "since": "2027-01-01T12:00:00Z",
+   "text": "Remove the second point for Rawaz Hotel",
+   "more": "The hotel has another point, which the upload updates. Check they are the same place first."
+  },
+  {
+   "way": 1162777985,
+   "since": "2027-01-01T12:00:00Z",
+   "text": "Name the mosque: مزگەوتی حاجی محمد حاجی کریم پێنجوێنی",
+   "more": "Compare with the sign first."
+  }
+ ]
+}

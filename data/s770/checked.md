@@ -1,6 +1,6 @@
 # Section 770: what was reported, and what was done
 Prepared by Rawaz with Gemini, looked through and repaired by Claude on 1 Jan 2027.
-- Outlines L9, L10, L18, L19 are guesses (Gemini): they stay marked as guesses for the mapper; L9 was read again.
+- Outlines L9, L10, L11, L18, L19 and R24 are guesses (Gemini): they stay marked as guesses for the mapper; L9 was read again.
 - R4 (BANNA) 11 m wide, list says 18 m: one wing of a corner building had been drawn. Drawn again with both wings.
 - R10 14 m against 20 m in the list: the outline is on the roof, the list's metres were off.
 - 10 walls don't match the street picture: L7, L8, L9, L11, R17 drawn again; the others are pinned or within a few metres.
