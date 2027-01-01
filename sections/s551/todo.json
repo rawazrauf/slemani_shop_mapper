@@ -16,6 +16,12 @@
  ],
  "last": [
   {
+   "node": 14539020513,
+   "since": "2027-01-01T09:46:00Z",
+   "text": "علی مستەفا: add the floor (level)",
+   "more": "It went up without one. The sign hangs on the roof; if the shop is at street level, add level=0."
+  },
+  {
    "way": 1599152158,
    "since": "2027-01-01T09:34:30Z",
    "text": "Join R10 to R11",
