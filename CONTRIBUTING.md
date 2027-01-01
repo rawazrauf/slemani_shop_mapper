@@ -14,7 +14,7 @@ Every shop street goes through four pairs of hands. Choose the part that suits y
 
 ## Progress
 
-Last updated 31 December 2026.
+Last updated 1 January 2027.
 
 **In OpenStreetMap so far: 263 buildings and about 500 shops,** on Jamal Erfan Street and five sections of the Ring Road.
 
