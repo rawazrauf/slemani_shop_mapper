@@ -75,7 +75,7 @@ Stop when every front fills its box within 1.5 m, or when you can't do better. B
 5. What you didn't do or couldn't see.
 
 ## 5. Hand in
-`python3 check_front.py s198` has to end with "RESULT: complete". Then `python3 next_step.py 198` and save as it says under SAVE: that packs this step together with the earlier ones, and the next chat needs all of them. Tell the person the last lines of the check.
+`python3 check_front.py s198` has to end with "RESULT: complete". Then `python3 next_step.py 198` and save as it says under SAVE: that packs this step together with the earlier ones, and a new chat would need all of them. Tell the person the last lines of the check.
 
 ## How it's judged
 By a person or another AI, with the pictures in `look/` side by side with the photos, not from the report.
