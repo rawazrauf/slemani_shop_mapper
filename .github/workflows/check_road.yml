@@ -1,7 +1,9 @@
 name: Check a road
-# Runs the check of the main branch, never the one in the pull request, and only reads its files.
+# Started by every pull request into main or tools. This file has to be on both branches, because GitHub takes it from the branch the pull request goes into.
+# It only reads: no secrets, no right to write. The check itself always comes from main; nothing from the pull request is run.
+# A pull request could change this file, so a green tick never replaces reading the list of changed files.
 on:
-  pull_request_target:
+  pull_request:
     branches: [main, tools]
 permissions:
   contents: read
