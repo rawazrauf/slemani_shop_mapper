@@ -9,6 +9,7 @@
 <script src="mapbox.js?v=3"></script>
 <script src="photo.js?v=1"></script>
 <script src="match.js?v=1"></script>
+<script src="left.js?v=1"></script>
 <style>
 :root{--bg:#17191e;--panel:#1f2229;--line:#363b46;--fg:#f1f2f4;--mut:#a3a9b5;--acc:#3f86f5;--ok:#1f9d55;--warn:#f0b429;--sel:#ffe14d}
 *{box-sizing:border-box;min-width:0}
@@ -66,7 +67,7 @@ const MAIN = ["shop", "amenity", "office", "tourism", "leisure", "healthcare", "
 let TYPES = [], VIEWS = null, S = [], D = load(KEY, {}), i = 0, osm = { at: 0, nodes: [], ways: [], areas: [], N: new Map() }, reads = 0, uploading = false;
 
 // ---------- a shop: the checked list plus his changes ----------
-const cur = (s) => { const d = { ...Object.fromEntries(FIELDS.map((k) => [k, s[k] || ""])), lat: s.lat, lon: s.lon, node: s.node, v: "", ...D[s.id] };
+const cur = (s) => { const d = { ...Object.fromEntries(FIELDS.map((k) => [k, s[k] || ""])), lat: s.lat, lon: s.lon, node: s.node, v: LEFT.has(sid, "shops", s.id) ? "no" : "", ...D[s.id] };
   if (d.tag === "shop=hairdresser" && !(D[s.id] || {}).tag && /barber|سەرتاش/i.test(d.name)) d.tag = "shop=hairdresser; hairdresser=barber";
   if (/^amenity=(pharmacy|dentist|doctors|clinic)$/.test(d.tag)) d.tag += "; healthcare=" + d.tag.slice(8).replace("doctors", "doctor"); return d; };
 // a type is one tag or several: "amenity=fast_food; cuisine=kebab;pizza". types.json is the same list as on the Jamal Erfan page, plus what the sections needed
@@ -314,7 +315,7 @@ async function send(ok, own) {   // own: the mapper's changeset comment, if it w
   uploading = true; count(); toast("Uploading…", 30000); let cs = "", sending = false;
   try {
     const asked = ok.length; ok = await check(ok); if (!ok.length) return toast("Nothing was uploaded: OSM changed just now."); const less = asked - ok.length;
-    cs = (await api("PUT", "changeset/create", `<osm><changeset>${xml({ created_by: "Slemani Shop Mapper", comment: own || comment(ok), source: "Mapillary", imagery_used: "Mapillary Images", hashtags: "#SlemaniShopMapper" })}</changeset></osm>`)).trim();
+    cs = (await api("PUT", "changeset/create", `<osm><changeset>${xml({ created_by: "Slemani Shop Mapper", comment: own || comment(ok), source: "Mapillary", imagery_used: "Mapillary Images", hashtags: "#SlemaniShopMapper", ...LEFT.tags(sid, "shops", S.filter((s) => state(s) === "no").map((s) => s.id)) })}</changeset></osm>`)).trim();
     sending = true;
     const doc = new DOMParser().parseFromString(await api("POST", `changeset/${cs}/upload`, change(ok, cs)), "text/xml");
     ok.forEach((s, n) => { const was = older(s), made = doc.querySelector(`node[old_id="${-(n + 1)}"]`); set(s, { v: "up", cs, node: was ? was.id : made ? +made.getAttribute("new_id") : 0 }); });
@@ -334,6 +335,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { sh
   if (!/^s\d{3}$/.test(sid)) return ($("info").textContent = "Unknown section.");
   $("bld").href = "section.html?s=" + sid;
   fetch(`sections/${sid}/views.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).then((v) => (VIEWS = v), () => (VIEWS = []));
+  await LEFT.load();
   try { TYPES = await (await fetch("types.json", { cache: "no-cache" })).json(); } catch (e) { toast("The list of types didn't load. Reload the page, or write the tag yourself.", 7000); }
   try { const r = await fetch(`sections/${sid}/shops.json`, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); S = await r.json(); } catch (e) { return ($("info").textContent = "Couldn't load the shops of this section."); }
   S.sort((a, b) => a.side.localeCompare(b.side) || a.lon - b.lon);

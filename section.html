@@ -9,6 +9,7 @@
 <script src="mapbox.js"></script>
 <script src="photo.js?v=1"></script>
 <script src="match.js?v=1"></script>
+<script src="left.js?v=1"></script>
 <style>
 :root{--bg:#17191e;--panel:#1f2229;--line:#363b46;--fg:#f1f2f4;--mut:#a3a9b5;--acc:#3f86f5;--ok:#1f9d55;--warn:#f0b429;--sel:#ffe14d}
 *{box-sizing:border-box;min-width:0}
@@ -381,7 +382,7 @@ function findShops() {
 // prepared shops that OSM doesn't have yet, counted as on the home page
 function shopsLeft() {
   const mine = load("ssm_shops_" + sid, {});
-  return DRAFTS.filter((s) => { const d = { ...s, ...mine[s.id] }; return d.v !== "no" && !points.some((e) => MATCH.isIn(e, d)); }).length;
+  return DRAFTS.filter((s) => { const d = { v: LEFT.has(sid, "shops", s.id) ? "no" : "", ...s, ...mine[s.id] }; return d.v !== "no" && !points.some((e) => MATCH.isIn(e, d)); }).length;
 }
 const nameOf = (t) => t.name || t["name:en"] || t["name:ckb"] || t["name:ar"] || "No name";
 function kindOf(t) { const x = TYPES.filter((x) => Object.entries(x.t).every(([k, v]) => t[k] === v)).sort((a, b) => Object.keys(b.t).length - Object.keys(a.t).length)[0], k = MAIN.find((k) => t[k]); return x ? x.l : String(t[k]).replace(/_/g, " "); }
@@ -457,7 +458,7 @@ function tagsOf(b) {
   return t;
 }
 
-const kept = (b) => ({ src: b.src, pts: b.pts, t: b.t, lv: b.lv, lvOk: b.lvOk, c: b.c, nm: b.nm, ph: b.ph, own: b.own, st: b.st, way: b.way, cs: b.cs, why: b.why });
+const kept = (b) => ({ src: b.src, pts: b.pts, t: b.t, lv: b.lv, lvOk: b.lvOk, c: b.c, nm: b.nm, ph: b.ph, own: b.own, st: b.st, back: b.back, way: b.way, cs: b.cs, why: b.why });
 function save() {
   const out = {};
   for (const b of B) out[b.id] = b.live || kept(b);
@@ -466,7 +467,7 @@ function save() {
 
 function snap() {
   undo.push(JSON.stringify({
-    b: B.map((b) => ({ id: b.id, pts: b.pts, t: b.t, lv: b.lv, lvOk: b.lvOk, c: b.c, nm: b.nm, ph: b.ph, own: b.own, st: b.st, why: b.why })),
+    b: B.map((b) => ({ id: b.id, pts: b.pts, t: b.t, lv: b.lv, lvOk: b.lvOk, c: b.c, nm: b.nm, ph: b.ph, own: b.own, st: b.st, back: b.back, why: b.why })),
     s: sel ? sel.id : null
   }));
   if (undo.length > 40) undo.shift();
@@ -482,7 +483,7 @@ $("undo").onclick = () => {
   for (const b of B) {
     if (b.st === "up") continue;
     const prev = byId.get(b.id);
-    if (prev) Object.assign(b, { pts: prev.pts, t: prev.t, lv: prev.lv, lvOk: prev.lvOk, c: prev.c, nm: prev.nm, ph: prev.ph, own: prev.own, st: prev.st, why: prev.why });
+    if (prev) Object.assign(b, { pts: prev.pts, t: prev.t, lv: prev.lv, lvOk: prev.lvOk, c: prev.c, nm: prev.nm, ph: prev.ph, own: prev.own, st: prev.st, back: prev.back, why: prev.why });
   }
   sel = B.find((b) => b.id === p.s) || null;
   $("undo").disabled = !undo.length;
@@ -935,8 +936,8 @@ function card() {
   $("nmI").onchange = (e) => { snap(); b.nm = e.target.value.trim(); save(); draw(); };
   if ($("useBoard")) $("useBoard").onclick = () => { snap(); b.nm = b.board; save(); draw(); };
   if ($("clrNm")) $("clrNm").onclick = () => { snap(); b.nm = ""; save(); draw(); };
-  $("yes").onclick = () => { snap(); b.st = "q"; b.why = ""; save(); nextBuilding(false); };
-  $("no").onclick = () => { snap(); b.st = b.st === "no" ? "" : "no"; save(); b.st ? nextBuilding(false) : draw(); };
+  $("yes").onclick = () => { snap(); b.st = "q"; b.back = true; b.why = ""; save(); nextBuilding(false); };
+  $("no").onclick = () => { snap(); b.back = b.st === "no"; b.st = b.back ? "" : "no"; save(); b.st ? nextBuilding(false) : draw(); };
 }
 
 function select(b) {
@@ -1240,7 +1241,8 @@ async function send(ok, now, comment) {
       comment,
       source: ["Mapillary", ...new Set(["Mapbox Satellite", ...names])].join(";"),   // the outlines were read off Mapbox, whatever the mapper looks at
       imagery_used: [...names, "Mapillary Images"].join(";"),
-      hashtags: "#SlemaniShopMapper"
+      hashtags: "#SlemaniShopMapper",
+      ...LEFT.tags(sid, "buildings", B.filter((b) => b.st === "no").map((b) => b.id))
     };
     const csXml = `<osm><changeset>${Object.entries(csTags).map(([k, v]) => `<tag k="${esc(k)}" v="${esc(v)}"/>`).join("")}</changeset></osm>`;
     cs = (await api("PUT", "changeset/create", csXml, token)).trim();
@@ -1305,6 +1307,7 @@ async function send(ok, now, comment) {
   by = typeof fc.by === "string" ? fc.by : "";             // the OSM name of who mapped the section
   lean = fc.lean && typeof fc.lean === "object" ? fc.lean : {};
   const saved = (load(SAVE_KEY, null) || {}).b || {};
+  await LEFT.load();
   B = (fc.features || [])
     .filter((f) => f && f.geometry && f.geometry.type === "Polygon" && f.geometry.coordinates && f.geometry.coordinates[0])
     .map((f, idx) => {
@@ -1351,6 +1354,8 @@ async function send(ok, now, comment) {
         if (s.cs) b.cs = s.cs;
         if (s.why !== undefined) b.why = s.why;
       }
+      b.back = !!(s && s.back);                              // put back on this device, whatever the shared list says
+      if (!b.st && !b.back && LEFT.has(sid, "buildings", b.id)) b.st = "no";
       return b;
     });
 

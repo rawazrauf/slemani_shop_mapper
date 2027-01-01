@@ -33,6 +33,7 @@ footer{color:var(--mut);padding-top:4px;padding-bottom:max(24px,env(safe-area-in
 </footer>
 <div id="toast" role="status"></div>
 <script src="match.js?v=1"></script>
+<script src="left.js?v=1"></script>
 <script>
 "use strict";
 const CONFIG = { OSM_URL: "https://www.openstreetmap.org", API_URL: "https://api.openstreetmap.org", TOKEN_KEY: "ssm_osm_token", REPO: "rawazrauf/slemani_shop_mapper",
@@ -77,8 +78,8 @@ async function section(id) {
   const la = all.map((p) => p[0]), lo = all.map((p) => p[1]), E = await osm(`map.json?bbox=${Math.min(...lo) - m},${Math.min(...la) - m},${Math.max(...lo) + m},${Math.max(...la) + m}`), N = new Map(E.filter((e) => e.type === "node").map((e) => [e.id, e]));
   const W = E.filter((e) => e.type === "way" && e.tags && e.tags.building).map((w) => w.nodes.map((n) => N.get(n)).filter(Boolean).map((n) => [n.lat, n.lon])), P = [...N.values()].filter((e) => e.tags && e.tags.check_date && MAIN.some((k) => e.tags[k]));
   const mb = (load("ssm_section_" + id, null) || {}).b || {}, ms = load("ssm_shops_" + id, {});   // his ticks on this device
-  const bl = D.filter((d) => (mb[d.id] || {}).st !== "no" && !covered(d.q, W)), sl = (S || []).filter((s) => { const d = { ...s, ...ms[s.id] }; return d.v !== "no" && !P.some((e) => MATCH.isIn(e, d)); });
-  return { id, T: T || {}, b: [bl.length, D.length, bl.filter((d) => (mb[d.id] || {}).st === "q").length], s: [sl.length, (S || []).length, sl.filter((s) => (ms[s.id] || {}).v === "q").length] };
+  const out = (d) => { const m = mb[d.id] || {}; return (m.st || (!m.back && LEFT.has(id, "buildings", d.id) ? "no" : "")) === "no"; }, bo = D.filter((d) => out(d) && !covered(d.q, W)).length, bl = D.filter((d) => !out(d) && !covered(d.q, W)), sl = (S || []).filter((s) => { const d = { v: LEFT.has(id, "shops", s.id) ? "no" : "", ...s, ...ms[s.id] }; return d.v !== "no" && !P.some((e) => MATCH.isIn(e, d)); });
+  return { id, T: T || {}, b: [bl.length, D.length, bl.filter((d) => (mb[d.id] || {}).st === "q").length, bo], s: [sl.length, (S || []).length, sl.filter((s) => (ms[s.id] || {}).v === "q").length] };
 }
 
 // ---------- the list ----------
@@ -88,11 +89,12 @@ async function left(L) { const R = await Promise.all((L || []).map(async (f) => 
 let run = 0;
 async function read() {
   const me = ++run; $("sum").textContent = "Reading what's waiting…"; const cards = []; let things = 0, done = [], failed = false;
+  await LEFT.load();
   const ids = (await file("sections/index.json").catch(() => null)) || [];
   await Promise.all(ids.map(async (id, i) => { try {
     const q = await section(id), title = `Section ${id.slice(1)}: ${q.T.title || ""}`, first = await left(q.T.first), last = await left(q.T.last), st = [];
     if ((q.T.first || []).length) st.push([!first.length, first.length ? `${plural(first.length, "thing")} to put right in OSM first` : "Put right in OSM", "", first.length ? first : null]);
-    st.push([!q.b[0], q.b[0] ? `${plural(q.b[0], "building")} to check and upload` : `All ${q.b[1]} buildings are in OSM`, q.b[0] ? `${q.b[1] - q.b[0]} of ${q.b[1]} in OSM${q.b[2] ? `, ${q.b[2]} ticked` : ""}` : "", "", `section.html?s=${id}`]);
+    st.push([!q.b[0], q.b[0] ? `${plural(q.b[0], "building")} to check and upload` : q.b[3] ? `${q.b[1] - q.b[3]} buildings are in OSM, ${q.b[3]} left out` : `All ${q.b[1]} buildings are in OSM`, q.b[0] ? `${q.b[1] - q.b[0] - q.b[3]} of ${q.b[1]} in OSM${q.b[3] ? `, ${q.b[3]} left out` : ""}${q.b[2] ? `, ${q.b[2]} ticked` : ""}` : "", "", `section.html?s=${id}`]);
     st.push([!q.s[0], q.s[0] ? `${plural(q.s[0], "shop")} to check and upload` : `All ${q.s[1]} shops are in OSM`, q.s[0] ? `${q.s[1] - q.s[0]} of ${q.s[1]} in OSM${q.s[2] ? `, ${q.s[2]} ticked` : ""}` : "", "", `shops.html?s=${id}`]);
     if ((q.T.last || []).length) st.push([!last.length, last.length ? `${plural(last.length, "older entry").replace("entrys", "entries")} to clear up afterwards` : "Older entries cleared up", "", last.length ? last : null]);
     const open = st.filter((s) => !s[0]).length; if (!open) return done.push(title); things += first.length + last.length + (q.b[0] ? 1 : 0) + (q.s[0] ? 1 : 0); const now = st.findIndex((s) => !s[0]);
