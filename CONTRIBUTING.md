@@ -31,7 +31,7 @@ Last updated 2 January 2027.
 | **[435](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=435)**, 30 Daban Street | 🗺️ Ready to map | 6 buildings, 19 shops | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [shadzby](https://github.com/shadzby), checked by Claude | not started |
 | **[752](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=752)**, Ring Road near Aram Interchange | 🗺️ Ready to map | 4 buildings, 7 shops | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [Rawaz](https://github.com/rawazrauf), with Gemini, checked by Claude | not started |
 | **[770](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=770)**, Ring Road at BANNA | 🗺️ Ready to map | 24 buildings, 26 shops | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [Rawaz](https://github.com/rawazrauf), with Gemini, checked by Claude | not started |
-| **[136](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=136)**, Ring Road at ICFT | 🛠️ Being prepared since 2 January |  | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [Rawaz](https://github.com/rawazrauf), with Gemini | not started |
+| **[136](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=136)**, Ring Road at ICFT | 🗺️ Ready to map | 11 shops | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [Rawaz](https://github.com/rawazrauf), with Gemini, checked by Claude | not started |
 
 ## Rules for everyone
 - **Never copy anything from Google Maps or another map,** not even a name or a phone number. Use only the street photos, signs you've seen yourself, and what OpenStreetMap already has.
