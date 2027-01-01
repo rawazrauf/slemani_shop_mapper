@@ -1,0 +1,18 @@
+name: Check a road
+# Started by every pull request into main or tools. This file has to be on both branches, because GitHub takes it from the branch the pull request goes into.
+# It only reads: no secrets, no right to write. The check itself always comes from main; nothing from the pull request is run.
+# A pull request could change this file, so a green tick never replaces reading the list of changed files.
+on:
+  pull_request:
+    branches: [main, tools]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0, persist-credentials: false}
+      - name: Read the pull request's files
+        env: {N: "${{ github.event.number }}", HEAD: "${{ github.event.pull_request.head.sha }}", BASE: "${{ github.base_ref }}"}
+        run: git fetch -q origin "pull/$N/head" && python3 -I .github/check_road.py "origin/$BASE" "$HEAD"
