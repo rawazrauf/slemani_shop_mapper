@@ -28,6 +28,7 @@ Last updated 1 January 2027.
 | **[128](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=128)**, Ring Road at Vesta | 🛠️ Being prepared since 30 December |  | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [Goran216](https://github.com/Goran216) | not started |
 | **[551](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=551)**, Ring Road at Smart Home | ✅ Done | 23 buildings, 16 shops ([data and photos](https://github.com/rawazrauf/slemani_shop_mapper/releases/tag/section-551)) | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [mhmd-azeez](https://github.com/mhmd-azeez), with Claude | [Rawaz](https://www.openstreetmap.org/user/Rawaz) |
 | **[603](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=603)**, Madam Mitterrand Street | 🛠️ Being prepared since 31 December |  | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [broosk1993](https://github.com/broosk1993) | not started |
+| **[770](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=770)**, Ring Road at BANNA | 🗺️ Ready to map | 24 buildings, 26 shops | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [Rawaz](https://github.com/rawazrauf), with Gemini, checked by Claude | not started |
 
 ## Rules for everyone
 - **Never copy anything from Google Maps or another map,** not even a name or a phone number. Use only the street photos, signs you've seen yourself, and what OpenStreetMap already has.
