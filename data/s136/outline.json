@@ -1,0 +1,107 @@
+{
+ "read_by": "Gemini (Mapbox in iD, 2 Jan 2027)",
+ "lean": {
+  "Mapbox": [
+   1.3,
+   -0.8
+  ]
+ },
+ "lean_note": "Metres east and north, per floor, from a roof down to its walls. Measured on the 6-floor beige building behind L2-L3 (OSM way 1377307201: ~8.5 m E, 5.8 m S -> 1.4, -0.95/floor), confirmed on Hotel Azadi (L5, 7 floors, ~9 m E, 5.5 m S vs OSM way 408049043) and on the 15-floor ICFT tower (12 floors above podium: ~24.4 m E, 12.5 m S with ~4 m floor height).",
+ "blocks": [
+  {
+   "side": "left",
+   "buildings": [
+    2,
+    3,
+    4
+   ],
+   "front": [
+    [
+     33.5,
+     40.0
+    ],
+    [
+     74.0,
+     40.0
+    ]
+   ],
+   "back": [
+    [
+     33.5,
+     71.5
+    ],
+    [
+     74.0,
+     71.5
+    ]
+   ],
+   "fronts": {
+    "2": 45.5,
+    "4": 42.0
+   },
+   "backs": {
+    "4": 60.5
+   },
+   "walls": [
+    33.5,
+    45.0,
+    65.5,
+    74.0
+   ],
+   "note": "Mapbox satellite imagery is older than the 2026 street photos and shows a construction/demolition site between the unnamed side street (s~28 m) and Hotel Azadi (L5, s~74.4 m). L2 (Azmar Holiday, 3 fl, recessed), L3 (Motel Hawler, 5 fl, aligned with SW wing of OSM way 408049043), and L4 (Space toon, 1 fl, filling the gap to L5) are estimated from the 2026 photos, adjacent side street, and Hotel Azadi; all three marked in guess."
+  }
+ ],
+ "own": [],
+ "later": [
+  {
+   "side": "left",
+   "building": 10,
+   "why": "Upper 15-storey curved tower rising from the north-east end of the ICFT podium. OSM way 408049042 already covers the full podium footprint to s=300 m (including the ground-level Mazda and Al-Uroosh frontage), and OSM also has a separate layer=1 tower way 1377171093 shifted south-west of the actual tower. Mapper should decide whether to reposition way 1377171093 or tag as building:part on 408049042 rather than adding a duplicate overlapping building."
+  }
+ ],
+ "guess": {
+  "left": [
+   2,
+   3,
+   4
+  ],
+  "right": []
+ },
+ "wrong_osm": [
+  408049043
+ ],
+ "street": "Malik Mahmud Ring Road",
+ "between": [
+  {
+   "side": "left",
+   "buildings": [
+    2,
+    3,
+    4
+   ],
+   "text": "between an unnamed side street and 57 Harawazi"
+  },
+  {
+   "side": "left",
+   "buildings": [
+    10
+   ],
+   "text": "after an unnamed side street"
+  }
+ ],
+ "words": {
+  "left": "north-west side",
+  "right": "south-east side",
+  "from": "south-west"
+ },
+ "remarks": {
+  "L2": "Not yet built on Mapbox satellite; positioned between side street (s~28 m) and Motel Hawler (L3), stepped back slightly per 2026 street photos.",
+  "L3": "Not yet built on Mapbox satellite; placed on the footprint of the SW wing of OSM way 408049043 (which wrongly merges L3 and L5).",
+  "L4": "Single-storey storefront wedged between Motel Hawler (L3) and Hotel Azadi (L5), not yet built on Mapbox satellite."
+ },
+ "open": [
+  "OSM way 408049043 currently merges Hotel Azadi (L5, 7 floors) and Motel Hawler (L3, 5 floors) into a single U-shaped building; trim way 408049043 to Hotel Azadi (s~74-92 m) before uploading L3.",
+  "L2, L3, and L4 are not yet built in Mapbox satellite imagery (older than the 2026 street photos) and are marked as guess for mapper verification on newer imagery.",
+  "L10 (ICFT 15-storey tower) is left in later because OSM way 408049042 already covers the full podium footprint to s=300 m and way 1377171093 maps a misplaced layer=1 tower on top of it."
+ ]
+}

@@ -1,0 +1,355 @@
+[
+  {
+    "side": "left",
+    "order": 1,
+    "what": "gap",
+    "from_m": 0,
+    "to_m": 10,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_01"
+    ],
+    "sure": true,
+    "note": "Side street and open paved corner at start of section (ways 323043263 / 320507649)."
+  },
+  {
+    "side": "left",
+    "order": 2,
+    "what": "building",
+    "from_m": 10,
+    "to_m": 28,
+    "name": "",
+    "kind": "commercial",
+    "floors": 3,
+    "floors_sure": false,
+    "colour": "#c8beaa",
+    "osm_way": null,
+    "shops": [
+      1
+    ],
+    "extra": [],
+    "photos": [
+      "left_01"
+    ],
+    "sure": true,
+    "note": "Light beige stone building with dark glass curtain wall carrying Azmar Holiday sign; internal floor slabs behind dark glass are hard to count."
+  },
+  {
+    "side": "left",
+    "order": 3,
+    "what": "building",
+    "from_m": 28,
+    "to_m": 58,
+    "name": "MOTEL HAWLER",
+    "kind": "hotel",
+    "floors": 5,
+    "floors_sure": true,
+    "colour": "#9a9d9e",
+    "osm_way": null,
+    "shops": [
+      3,
+      4,
+      5
+    ],
+    "extra": [],
+    "photos": [
+      "left_01",
+      "left_02"
+    ],
+    "sure": true,
+    "note": "5-story grey-clad motel building (ground floor Lake Cafe 2, mezzanine/floor 1 Olimp Gym + glass gallery, 3 upper motel window rows)."
+  },
+  {
+    "side": "left",
+    "order": 4,
+    "what": "building",
+    "from_m": 58,
+    "to_m": 72,
+    "name": "",
+    "kind": "retail",
+    "floors": 1,
+    "floors_sure": true,
+    "colour": "#8a8682",
+    "osm_way": null,
+    "shops": [
+      6
+    ],
+    "extra": [],
+    "photos": [
+      "left_01",
+      "left_02"
+    ],
+    "sure": true,
+    "note": "Single-story grey-and-yellow storefront (Space toon / young future) between Motel Hawler and Hotel Azadi."
+  },
+  {
+    "side": "left",
+    "order": 5,
+    "what": "building",
+    "from_m": 72,
+    "to_m": 96,
+    "name": "فندق ومطعم آزادي",
+    "kind": "hotel",
+    "floors": 7,
+    "floors_sure": true,
+    "colour": "#3b556e",
+    "osm_way": 408049043,
+    "shops": [
+      7,
+      9
+    ],
+    "extra": [],
+    "photos": [
+      "left_02"
+    ],
+    "sure": true,
+    "note": "7-story dark blue-glass hotel with beige arched ground floor (Hotel Azadi on left, Qubli restaurant #9 on right). Matches OSM way 408049043 (levels=7)."
+  },
+  {
+    "side": "left",
+    "order": 6,
+    "what": "gap",
+    "from_m": 96,
+    "to_m": 120,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [
+      41
+    ],
+    "extra": [
+      {
+        "name": "",
+        "tag": "",
+        "floor": "0",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "left_02",
+      "right_02"
+    ],
+    "sure": true,
+    "note": "Side street 57 Harawazi (ways 587454156 / 587454158) and pedestrian overpass stairs. Homa Airlines (#41) and an unreadable small red ground-floor board beside it sit on the building just down this side street behind Hotel Azadi."
+  },
+  {
+    "side": "left",
+    "order": 7,
+    "what": "building",
+    "from_m": 120,
+    "to_m": 194,
+    "name": "مزگەوتی ئەحمەدی حاجی عەلی / میرەلی",
+    "kind": "yes",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#cec8b8",
+    "osm_way": 587454717,
+    "shops": [
+      12,
+      15
+    ],
+    "extra": [],
+    "photos": [
+      "left_02",
+      "left_03",
+      "left_04"
+    ],
+    "sure": true,
+    "note": "Ahmad Haji Ali Mosque complex: 2-story cream limestone arched arcade with domes and minaret, and pema (#15) in the ground-floor arcade."
+  },
+  {
+    "side": "left",
+    "order": 8,
+    "what": "gap",
+    "from_m": 194,
+    "to_m": 200,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_04"
+    ],
+    "sure": true,
+    "note": "Narrow side street / passage between the mosque and ICFT (way 384578512 at 193 m)."
+  },
+  {
+    "side": "left",
+    "order": 9,
+    "what": "building",
+    "from_m": 200,
+    "to_m": 265,
+    "name": "ناوەندی نێودەوڵەتی بۆ دارایی و بازرگانی",
+    "kind": "commercial",
+    "floors": 4,
+    "floors_sure": true,
+    "colour": "#566368",
+    "osm_way": 408049042,
+    "shops": [
+      22,
+      28,
+      29
+    ],
+    "extra": [
+      {
+        "name": "",
+        "tag": "",
+        "floor": "0",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "left_04",
+      "left_05"
+    ],
+    "sure": true,
+    "note": "ICFT front commercial podium (4 floors: dark ground floor + 3 curved green-glass/beige upper floors; beige LED-screen corner block on left). Extra entry is the unreadable small white sign inside the ground-floor glass entrance under ICFT."
+  },
+  {
+    "side": "left",
+    "order": 10,
+    "what": "building",
+    "from_m": 265,
+    "to_m": 315,
+    "name": "ICFT",
+    "kind": "commercial",
+    "floors": 15,
+    "floors_sure": false,
+    "colour": "#c4baa8",
+    "osm_way": null,
+    "shops": [
+      31,
+      35
+    ],
+    "extra": [],
+    "photos": [
+      "left_04",
+      "left_05",
+      "left_06"
+    ],
+    "sure": true,
+    "note": "Curved beige/green-glass ICFT tower (~15 floors total including 3-story podium) with Mazda (#31) and Al-Uroosh (#35) at street level."
+  },
+  {
+    "side": "left",
+    "order": 11,
+    "what": "gap",
+    "from_m": 315,
+    "to_m": 393,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_06",
+      "left_07"
+    ],
+    "sure": true,
+    "note": "Landscaped embankment, highway interchange overpass bridge (350-375 m), and open hillside/retaining wall to end of section."
+  },
+  {
+    "side": "right",
+    "order": 1,
+    "what": "gap",
+    "from_m": 0,
+    "to_m": 90,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_01",
+      "right_02"
+    ],
+    "sure": true,
+    "note": "Fenced construction site behind Hilton Worldwide / Hiwa hoarding wall up to side street 111-75 (unreadable green sign #40 is off the Ring Road down a side street)."
+  },
+  {
+    "side": "right",
+    "order": 2,
+    "what": "gap",
+    "from_m": 90,
+    "to_m": 112,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_02"
+    ],
+    "sure": true,
+    "note": "Side street 111-75 (way 320507692 at 90 m), pedestrian overpass stairs, and plaza edge."
+  },
+  {
+    "side": "right",
+    "order": 3,
+    "what": "building",
+    "from_m": 112,
+    "to_m": 225,
+    "name": "تەلاری هونەر",
+    "kind": "yes",
+    "floors": 2,
+    "floors_sure": false,
+    "colour": "#c8bda8",
+    "osm_way": 764572246,
+    "shops": [
+      45
+    ],
+    "extra": [],
+    "photos": [
+      "right_03",
+      "right_04",
+      "right_05"
+    ],
+    "sure": true,
+    "note": "Talari Hunar (Art Palace) civic arts centre set back behind fountains and plaza (OSM way 764572246, ~110 m wide)."
+  },
+  {
+    "side": "right",
+    "order": 4,
+    "what": "gap",
+    "from_m": 225,
+    "to_m": 393,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_05",
+      "right_06",
+      "right_07"
+    ],
+    "sure": true,
+    "note": "Plaza edge, 39 Jamal Erfan Street junction (ways 462555096 / 1138708424), park/trees, highway interchange overpass bridge (350-375 m), and green embankment to end of section."
+  }
+]
