@@ -1,0 +1,638 @@
+[
+  {
+    "side": "left",
+    "order": 1,
+    "what": "gap",
+    "from_m": 0,
+    "to_m": 39,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_01"
+    ],
+    "sure": true,
+    "note": "Side road at start, landscaped verge and driveway approach to fuel station."
+  },
+  {
+    "side": "left",
+    "order": 2,
+    "what": "building",
+    "from_m": 39,
+    "to_m": 79,
+    "name": "",
+    "kind": "roof",
+    "floors": 1,
+    "floors_sure": true,
+    "colour": "#343b40",
+    "osm_way": null,
+    "shops": [
+      3
+    ],
+    "extra": [],
+    "photos": [
+      "left_01",
+      "left_02"
+    ],
+    "sure": true,
+    "note": "Large black and yellow arched fuel canopy; smaller LPG canopy within same station, behind it."
+  },
+  {
+    "side": "left",
+    "order": 3,
+    "what": "building",
+    "from_m": 79,
+    "to_m": 101,
+    "name": "",
+    "kind": "commercial",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#ad9e8b",
+    "osm_way": null,
+    "shops": [
+      4
+    ],
+    "extra": [],
+    "photos": [
+      "left_01",
+      "left_02",
+      "left_03"
+    ],
+    "sure": true,
+    "note": "Grey/beige two-storey rendered station annex with gold real-estate sign; separate frontage next to canopy."
+  },
+  {
+    "side": "left",
+    "order": 4,
+    "what": "gap",
+    "from_m": 101,
+    "to_m": 108,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_02"
+    ],
+    "sure": false,
+    "note": "Access driveway and fence between station annex and prefab structures; small booth/utility box near curb."
+  },
+  {
+    "side": "left",
+    "order": 5,
+    "what": "building",
+    "from_m": 108,
+    "to_m": 123,
+    "name": "",
+    "kind": "office",
+    "floors": 1,
+    "floors_sure": true,
+    "colour": "#deddd5",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_02",
+      "left_03"
+    ],
+    "sure": false,
+    "note": "Short light prefabricated building with separate shallow pitched roof; use uncertain."
+  },
+  {
+    "side": "left",
+    "order": 6,
+    "what": "building",
+    "from_m": 123,
+    "to_m": 148,
+    "name": "",
+    "kind": "office",
+    "floors": 1,
+    "floors_sure": true,
+    "colour": "#deddd5",
+    "osm_way": null,
+    "shops": [
+      6
+    ],
+    "extra": [],
+    "photos": [
+      "left_02",
+      "left_03"
+    ],
+    "sure": false,
+    "note": "Longer prefabricated building, separate shallow roof, black sign at right-hand entrance; use uncertain."
+  },
+  {
+    "side": "left",
+    "order": 7,
+    "what": "gap",
+    "from_m": 148,
+    "to_m": 162,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [
+      7,
+      8
+    ],
+    "extra": [],
+    "photos": [
+      "left_03",
+      "left_04"
+    ],
+    "sure": false,
+    "note": "Forecourt with two small standalone ATM kiosks at edge of prefab office, not full buildings."
+  },
+  {
+    "side": "left",
+    "order": 8,
+    "what": "building",
+    "from_m": 162,
+    "to_m": 205,
+    "name": "MJ HOME",
+    "kind": "apartments",
+    "floors": 26,
+    "floors_sure": false,
+    "colour": "#dedad1",
+    "osm_way": 1558623624,
+    "shops": [
+      10,
+      11
+    ],
+    "extra": [],
+    "photos": [
+      "left_03",
+      "left_04",
+      "left_05",
+      "left_06"
+    ],
+    "sure": true,
+    "note": "First cream residential tower above dark two-level commercial podium. 26 from adjacent mapped tower level count; photographs show many balcony rows but full count not independently confirmed. Podium continuous with next tower; dividing line approximate."
+  },
+  {
+    "side": "left",
+    "order": 9,
+    "what": "building",
+    "from_m": 205,
+    "to_m": 260,
+    "name": "MJ HOME",
+    "kind": "apartments",
+    "floors": 26,
+    "floors_sure": false,
+    "colour": "#dcd8cf",
+    "osm_way": 1558623623,
+    "shops": [
+      14
+    ],
+    "extra": [],
+    "photos": [
+      "left_04",
+      "left_05",
+      "left_06",
+      "left_07"
+    ],
+    "sure": true,
+    "note": "Second cream tower above same dark commercial podium, with blackOrange below. Mapped level count 26; full photo count uncertain. Midpoint between towers used for podium division."
+  },
+  {
+    "side": "left",
+    "order": 10,
+    "what": "gap",
+    "from_m": 260,
+    "to_m": 310,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_05",
+      "left_06"
+    ],
+    "sure": false,
+    "note": "Broad entrance drive beneath exposed two-level concrete connecting podium/bridge; landscaped island and open bays, not a separate street-facing enclosed building."
+  },
+  {
+    "side": "left",
+    "order": 11,
+    "what": "building",
+    "from_m": 310,
+    "to_m": 355,
+    "name": "",
+    "kind": "apartments",
+    "floors": 27,
+    "floors_sure": false,
+    "colour": "#d9d5cb",
+    "osm_way": 1579865618,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_05",
+      "left_06",
+      "left_07",
+      "left_08"
+    ],
+    "sure": true,
+    "note": "Third cream high-rise, unfinished exposed concrete two-level podium. Mapped 27 levels, but exact photographic count uncertain."
+  },
+  {
+    "side": "left",
+    "order": 12,
+    "what": "building",
+    "from_m": 355,
+    "to_m": 394,
+    "name": "",
+    "kind": "apartments",
+    "floors": 27,
+    "floors_sure": false,
+    "colour": "#d9d5cb",
+    "osm_way": 1579865617,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_06",
+      "left_07",
+      "left_08"
+    ],
+    "sure": false,
+    "note": "Fourth distinct cream tower, connected unfinished podium with third. Similar height; 27 is estimate from photographed balcony rows and mapped neighbouring tower, exact count uncertain. No mapped matching outline in section list. Step 3 satellite verification found the angled roof is already mapped as way 1579865617, which was in osm_now.json but absent from the section frontage list. Do not duplicate."
+  },
+  {
+    "side": "left",
+    "order": 13,
+    "what": "gap",
+    "from_m": 394,
+    "to_m": 412,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_07",
+      "left_08"
+    ],
+    "sure": true,
+    "note": "Uphill side road next to end of high-rise podium, then unvegetated ground."
+  },
+  {
+    "side": "left",
+    "order": 14,
+    "what": "gap",
+    "from_m": 412,
+    "to_m": 477,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_08"
+    ],
+    "sure": false,
+    "note": "Excavated earthen mound and open ground, with temporary roadside stalls. No further side street is visible in available photos; block goes on beyond section, exact end not known."
+  },
+  {
+    "side": "right",
+    "order": 1,
+    "what": "building",
+    "from_m": -10,
+    "to_m": 10,
+    "name": "",
+    "kind": "commercial",
+    "floors": 2,
+    "floors_sure": false,
+    "colour": "#a9aaa6",
+    "osm_way": null,
+    "shops": [
+      15
+    ],
+    "extra": [],
+    "photos": [
+      "right_01"
+    ],
+    "sure": false,
+    "note": "Corner glazed commercial unit with yellow/grey cladding and NEW HOUSE sign. Visible as section begins; extent before 0 m and mezzanine/floor count uncertain."
+  },
+  {
+    "side": "right",
+    "order": 2,
+    "what": "gap",
+    "from_m": 10,
+    "to_m": 20,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_01"
+    ],
+    "sure": true,
+    "note": "Broad grey-framed gateway/drive between commercial frontages, leads toward housing behind."
+  },
+  {
+    "side": "right",
+    "order": 3,
+    "what": "building",
+    "from_m": 20,
+    "to_m": 32,
+    "name": "",
+    "kind": "retail",
+    "floors": 2,
+    "floors_sure": false,
+    "colour": "#e6e9e1",
+    "osm_way": null,
+    "shops": [
+      16
+    ],
+    "extra": [],
+    "photos": [
+      "right_01"
+    ],
+    "sure": false,
+    "note": "White/green pharmacy front, upper and lower glazed bands; unclear whether upper band is mezzanine. OSM apartments behind this frontage not assigned."
+  },
+  {
+    "side": "right",
+    "order": 4,
+    "what": "building",
+    "from_m": 32,
+    "to_m": 50,
+    "name": "",
+    "kind": "commercial",
+    "floors": 2,
+    "floors_sure": false,
+    "colour": "#414448",
+    "osm_way": null,
+    "shops": [
+      17,
+      18
+    ],
+    "extra": [
+      {
+        "name": "Burger Rizo",
+        "tag": "amenity=fast_food",
+        "floor": "0",
+        "sure": false
+      },
+      {
+        "name": "Mr Sandwich",
+        "tag": "amenity=fast_food",
+        "floor": "0",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "right_01"
+    ],
+    "sure": false,
+    "note": "Black/grey restaurant and WAX DESIGN commercial frontage; orange awnings, raised WAX parapet. Building divide vs adjacent premises uncertain; possible mezzanine."
+  },
+  {
+    "side": "right",
+    "order": 5,
+    "what": "building",
+    "from_m": 50,
+    "to_m": 82,
+    "name": "",
+    "kind": "commercial",
+    "floors": 2,
+    "floors_sure": false,
+    "colour": "#41474a",
+    "osm_way": null,
+    "shops": [
+      19,
+      20,
+      21
+    ],
+    "extra": [
+      {
+        "name": "منافذ عمان",
+        "tag": "",
+        "floor": "0",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "right_01",
+      "right_02"
+    ],
+    "sure": false,
+    "note": "Continuous dark glazed retail frontage with KAWANA, Mavi Bridal, Dana Landscape. Possible mezzanine rather than separate floor. Mapped 3-level apartment blocks are behind these shops; do not attach their way IDs to commercial facade."
+  },
+  {
+    "side": "right",
+    "order": 6,
+    "what": "gap",
+    "from_m": 82,
+    "to_m": 95,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_02"
+    ],
+    "sure": true,
+    "note": "Side/access street between low commercial strip and taller glazed block."
+  },
+  {
+    "side": "right",
+    "order": 7,
+    "what": "building",
+    "from_m": 95,
+    "to_m": 143,
+    "name": "",
+    "kind": "commercial",
+    "floors": 5,
+    "floors_sure": false,
+    "colour": "#60635d",
+    "osm_way": 854859364,
+    "shops": [
+      24,
+      27
+    ],
+    "extra": [],
+    "photos": [
+      "right_02",
+      "right_03"
+    ],
+    "sure": true,
+    "note": "Dark gridded glass commercial building above red A to Z fascia. Existing outline formerly named 4U supermarket; current signage A to Z and 24 FITNESS. Five mapped levels, exact floor divisions behind curtain wall uncertain."
+  },
+  {
+    "side": "right",
+    "order": 8,
+    "what": "gap",
+    "from_m": 143,
+    "to_m": 192,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_03",
+      "right_04"
+    ],
+    "sure": true,
+    "note": "Open car park and dirt lot; small roadside carts visible, not demonstrated permanent shops."
+  },
+  {
+    "side": "right",
+    "order": 9,
+    "what": "building",
+    "from_m": 192,
+    "to_m": 260,
+    "name": "",
+    "kind": "yes",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#cdaf97",
+    "osm_way": 854847166,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_04",
+      "right_05"
+    ],
+    "sure": true,
+    "note": "Pink and beige school/institutional building behind open forecourt and fence; two rows of windows visible in July photos, trees hide part. Existing OSM school footprint. No legible building name."
+  },
+  {
+    "side": "right",
+    "order": 10,
+    "what": "gap",
+    "from_m": 260,
+    "to_m": 287,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_05"
+    ],
+    "sure": true,
+    "note": "Open excavated slope, retaining wall and open land in front of more distant housing."
+  },
+  {
+    "side": "right",
+    "order": 11,
+    "what": "building",
+    "from_m": 287,
+    "to_m": 320,
+    "name": "",
+    "kind": "apartments",
+    "floors": 3,
+    "floors_sure": false,
+    "colour": "#d1b89e",
+    "osm_way": 854853061,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_05",
+      "right_06"
+    ],
+    "sure": false,
+    "note": "Set-back cream and pink three-level residential block on hill with red roof; mapped outline association approximate, lower part partly obscured by retaining wall."
+  },
+  {
+    "side": "right",
+    "order": 12,
+    "what": "building",
+    "from_m": 320,
+    "to_m": 347,
+    "name": "",
+    "kind": "apartments",
+    "floors": 3,
+    "floors_sure": false,
+    "colour": "#d1b89e",
+    "osm_way": 854853062,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_05",
+      "right_06",
+      "right_07"
+    ],
+    "sure": false,
+    "note": "Next hilltop residential block with red roof and cream/pink walls. OSM has three levels; retaining wall obscures lower storeys and exact footprint association uncertain."
+  },
+  {
+    "side": "right",
+    "order": 13,
+    "what": "gap",
+    "from_m": 347,
+    "to_m": 446,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_06",
+      "right_07",
+      "right_08"
+    ],
+    "sure": true,
+    "note": "Excavated slope and fenced construction yard; concrete batching plant machinery toward 445 m, no distinct enclosed frontage established. Temporary advertising fence."
+  },
+  {
+    "side": "right",
+    "order": 14,
+    "what": "gap",
+    "from_m": 446,
+    "to_m": 477,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_08"
+    ],
+    "sure": true,
+    "note": "Access road and corner at concrete plant; further cream building across the junction not shown sufficiently to include; existing side street reaches end."
+  }
+]

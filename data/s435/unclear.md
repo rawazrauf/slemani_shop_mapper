@@ -1,0 +1,4 @@
+step 1: Git clone failed TLS certificate validation and setup.sh could not create the main-branch worktree; fetched the tools scripts and photographic evidence from GitHub instead; the sign-reading check runs locally.
+step 2: the building page asks for satellite roof landmarks, but AGENTS.md permits satellite imagery only during drawing; used the supplied street photos and in_osm data instead.
+step 3: draw_outlines.py exposed the fourth tower already mapped as OSM way 1579865617 (outside frontage list); verified the angled roof and updated its osm_way in buildings_read.json instead of duplicating it. R1 overlaps an existing apartment; deferred to mapper.
+step 4: front_picture.py could not clone the photo branch in this environment; downloaded the original photos-s435 branch archive from GitHub, verified its section manifest and used the unchanged rendering scripts.
