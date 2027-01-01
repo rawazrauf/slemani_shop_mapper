@@ -6,9 +6,10 @@ This project maps the shops of Slemani (Sulaymaniyah) in OpenStreetMap from stre
 If that is what you were asked, this is all you need:
 1. Get the branch `tools` of the person's copy (or of this repo) and run `bash setup.sh`, then `python3 next_step.py 205`. If the person attached `section_s205.zip` from an earlier chat: `python3 next_step.py 205 <that file>`.
 2. It names one step and one page. Read that page and do **only that step**, until its check passes. If you can't (no pictures, no browser, no Python), say which of them is missing and stop.
-3. Run `next_step.py` again and save the work the way it says under SAVE. A new chat knows only what was saved.
-4. **Show the person what to check:** `python3 show_person.py 205 1` (the number of the step you did). Paste all of its output into the chat, tables and links. The person compares it with the photos and tells you what is wrong. Correct it, run the check again, save again. Never tell the person to open a `.json` file, and never say you compared it for them.
+3. Run `next_step.py` again **before you show the person anything**, and save the work the way it says under SAVE. A new chat knows only what was saved. Each run also notes the time, the check results and your changed files in `log.jsonl`, so that we can improve these instructions. Don't edit that file.
+4. **Show the person what to check:** `python3 show_person.py 205 1` (the number of the step you did). Paste all of its output into the chat, tables and links. The person compares it with the photos and tells you what is wrong. Correct it, run `next_step.py` again, save again. Never tell the person to open a `.json` file, and never say you compared it for them.
 5. Tell the person in two or three sentences what you did and what you weren't sure about, and that the next step needs **a new chat with the same sentence**. Then stop.
+6. Was an instruction unclear, or did a script fail? Write one line into `data/s205/unclear.md` before the last run of `next_step.py`: which sentence or script, and what you did instead.
 
 ## Any other task
 1. Read the page of the road you were given in `roads/`, do only the task you were asked for, then stop.

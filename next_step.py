@@ -2,12 +2,12 @@
 """What comes next for a section: python3 next_step.py 205
 Looks at the files in data/s205/, runs the checks, and says which step is next and which page to read. Do that one step, run this again, stop.
   python3 next_step.py 205 section_s205.zip     first takes in the work of an earlier chat (for assistants that can't push to GitHub)"""
-import json, os, re, subprocess, sys, zipfile
+import json, os, re, subprocess, sys, time, zipfile
 UP = "https://github.com/rawazrauf/slemani_shop_mapper"
 no = sys.argv[1].strip().lstrip("sS").zfill(3) if len(sys.argv) > 1 else ""
 if not re.fullmatch(r"\d{3}", no): sys.exit(__doc__)
 sid = "s" + no; D = f"data/{sid}/"; Z = f"section_{sid}.zip"; os.chdir(os.path.dirname(os.path.abspath(__file__))); have = lambda *n: all(os.path.exists(D + x) for x in n)
-MINE = re.compile(r"(read|buildings_read|outline|pins|shops_checked)\.json|outlines(_roofs)?\.geojson|((front|shops)_report|stuck)\.md|front_(left|right)_check\.jpg|front/(left|right)(\.json|_\d+\.webp)")      # what a preparer makes; everything else comes from the job
+MINE = re.compile(r"(read|buildings_read|outline|pins|shops_checked)\.json|outlines(_roofs)?\.geojson|((front|shops)_report|stuck|unclear)\.md|log\.jsonl|front_(left|right)_check\.jpg|front/(left|right)(\.json|_\d+\.webp)")      # what a preparer makes; everything else comes from the job
 run = lambda *c: subprocess.run([sys.executable, *c], capture_output=True, text=True)
 
 if len(sys.argv) > 2:
@@ -39,7 +39,7 @@ STEPS = [
     ("Make the picture of the street fronts", "playbook/front-picture.md", ["front/left.json", "front/right.json", "front_report.md"], ["check_front.py", sid], "RESULT: complete", f"python3 front_picture.py {sid}, then look at every picture in /tmp/f_{sid}/look/ and line it up."),
     ("Prepare the shops", "playbook/prepare-shops.md", ["shops_checked.json", "shops_report.md"], ["section_shops.py", "check", sid], "the list is complete", f"{D}shops_checked.json is drafted. Compare every shop with its photo, look for missed ones, write {D}shops_report.md."),
 ]
-show = lambda k: print(f"\nDid you do step {k} in this chat? Then show the person what to compare with the photos: python3 show_person.py {no} {k}   Paste ALL of its output into the chat, tables and links, correct what the person finds wrong, run the check again, and save after that.")
+show = lambda k: print(f"\nDid you do step {k} in this chat? Then show the person what to compare with the photos: python3 show_person.py {no} {k}   Paste ALL of its output into the chat, tables and links, correct what the person finds wrong, run python3 next_step.py {no} again, and save after that.")
 def begun(n):                                               # stuck.md may hand on a step with a few open points, not one that was hardly begun
     try:
         J = lambda f: json.load(open(D + f, encoding="utf-8"))
@@ -49,7 +49,18 @@ def begun(n):                                               # stuck.md may hand 
         if n == 5: return len(J("shops_checked.json")) >= .5 * sum(r["shop"] and r["same_as"] is None for r in J("read.json"))
         return True
     except (OSError, ValueError, KeyError, TypeError, AttributeError): return False
-wait = ""
+def record():                                               # data/<id>/log.jsonl: one line for each run, so that we can see later where the instructions or checks fail. A fault in here must never stop a step
+    try:
+        names = [f for f in ("read.json", "buildings_read.json", "outline.json", "pins.json", "shops_checked.json", "front_report.md", "shops_report.md", "stuck.md", "unclear.md") if have(f)]
+        now = {f: open(D + f, encoding="utf-8", errors="replace").read() for f in names}; old, last = {}, None
+        for x in open(D + "log.jsonl", encoding="utf-8") if have("log.jsonl") else []:
+            try: last = json.loads(x); old.update(last["files"])
+            except (ValueError, KeyError, TypeError): pass
+        new = {f: t for f, t in now.items() if old.get(f) != t}
+        if not new and last and last.get("checks") == checks: return
+        with open(D + "log.jsonl", "a", encoding="utf-8") as f: f.write(json.dumps({"time": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "next": n, "checks": checks, "files": new}, ensure_ascii=False) + "\n")
+    except Exception as e: print("(The record of this run wasn't saved:", e, "This doesn't matter for your work.)")
+wait = ""; checks = {}
 print(f"Section {no}")
 for n, (what, page, files, check, good, todo) in enumerate(STEPS, 1):
     if n == 4 and not have("cameras.json"):
@@ -59,19 +70,21 @@ for n, (what, page, files, check, good, todo) in enumerate(STEPS, 1):
     if n == 3 and not have("outline.json"): print("   ", run("outline_start.py", sid).stdout.strip())
     if n == 5 and not have("shops_checked.json"): print("   ", run("section_shops.py", "draft", sid).stdout.strip())
     r = run(*check) if have(*files) else None
+    if r: checks[str(n)] = ("ok" if ok(r, good) else "not ok") + "\n" + (r.stdout + r.stderr[-600:]).strip()[-4000:]
     if r and ok(r, good): print(f" ok {n} {what}"); continue
     why = re.search(rf"(?mi)^\W*step {n}\W+(.{{25,}})$", open(D + "stuck.md", encoding="utf-8").read()) if r and have("stuck.md") else None
     if why and begun(n): print(f" !! {n} {what}: handed on unfinished. {why[1]}"); continue
     if why: print(f" >> {n}: stuck.md can't hand on this step yet, because most of it is still missing.")
     print(f" >> {n} {what}" + (": begun, not finished. The check says:\n" + tail(r) if r else ""))
     if n > 1: show(n - 1)
-    print(f"\nNEXT, step {n} of 5: {what}.\n(Did you just finish another step in this chat? Then save, and STOP: this one needs a new chat with the same sentence.)\n1. Read {page}. Where it says s198 or 198, use {sid} or {no}.\n2. {todo}\n3. Do only this step. Then run: python3 next_step.py {no}\n4. Save the work, or the next chat can't see it (see SAVE).\nThe check still says WRONG after an honest try, and the pictures show you're right? Then write one line into {D}stuck.md, \"step {n}: what is wrong and what you saw\", and the mapper decides. Never to skip work.")
+    print(f"\nNEXT, step {n} of 5: {what}.\n(Did you just finish another step in this chat? Then save, and STOP: this one needs a new chat with the same sentence.)\n1. Read {page}. Where it says s198 or 198, use {sid} or {no}.\n2. {todo}\n3. Do only this step. Then run: python3 next_step.py {no}\n4. Save the work, or the next chat can't see it (see SAVE).\nThe check still says WRONG after an honest try, and the pictures show you're right? Then write one line into {D}stuck.md, \"step {n}: what is wrong and what you saw\", and the mapper decides. Never to skip work.\nWas an instruction unclear, or did a script fail? One line into {D}unclear.md: \"step {n}: which sentence or script, and what you did instead\".")
     break
 else:
     n = 6
     show(5)
     if wait: print("\n" + wait + " Everything else is done. Come back later with the same sentence.")
     else: print(f"\nALL DONE. Hand in: in the person's copy open the branch tools on GitHub and press 'Sync fork' first. Then one pull request into the branch tools of {UP}, with only the files named under SAVE. Its text: what you weren't sure about, and roughly how much of your AI plan it took. No pull request possible? Then the person attaches {Z} to the claim as a comment.")
+record()
 made = [os.path.join(p, f) for p, _, F in os.walk(D) for f in F if MINE.fullmatch(os.path.relpath(os.path.join(p, f), D))]
 if made:
     front = [f for f in made if f.startswith(D + "front/")]; mine = " ".join(sorted(set(made) - set(front)) + [D + "front"] * bool(front))      # never the files of the job (signs, photos, cameras): a pull request with them is refused
