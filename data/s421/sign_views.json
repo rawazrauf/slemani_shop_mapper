@@ -1,0 +1,4416 @@
+{
+"1": [
+{
+"photo": "1512794233347119",
+"day": "2025-12-17",
+"px": 119,
+"whole": true,
+"score": 161.9,
+"main": true
+},
+{
+"photo": "1427326718918356",
+"day": "2025-12-17",
+"px": 112,
+"whole": true,
+"score": 148.2,
+"main": true
+},
+{
+"photo": "2066770937436370",
+"day": "2025-12-17",
+"px": 109,
+"whole": true,
+"score": 144.3,
+"main": true
+}
+],
+"2": [
+{
+"photo": "1061447932847443",
+"day": "2025-08-09",
+"px": 127,
+"whole": true,
+"score": 173.5,
+"main": true
+},
+{
+"photo": "1018547470216333",
+"day": "2025-08-09",
+"px": 196,
+"whole": false,
+"score": 100.2,
+"main": true
+}
+],
+"3": [
+{
+"photo": "1850045028945691",
+"day": "2025-10-29",
+"px": 70,
+"whole": true,
+"score": 102.3,
+"main": true
+},
+{
+"photo": "1862163304371722",
+"day": "2025-10-29",
+"px": 42,
+"whole": true,
+"score": 53.0,
+"main": true
+},
+{
+"photo": "1175125254529628",
+"day": "2025-10-29",
+"px": 32,
+"whole": true,
+"score": 36.7,
+"main": true
+},
+{
+"photo": "1195945559254057",
+"day": "2025-10-29",
+"px": 55,
+"whole": true,
+"score": 75.1,
+"main": true
+}
+],
+"4": [
+{
+"photo": "27373802538939745",
+"day": "2026-06-13",
+"px": 156,
+"whole": true,
+"score": 160.3,
+"main": true
+},
+{
+"photo": "1319935613005878",
+"day": "2026-06-13",
+"px": 119,
+"whole": true,
+"score": 114.9,
+"main": true
+},
+{
+"photo": "1325862112369900",
+"day": "2026-06-13",
+"px": 105,
+"whole": true,
+"score": 114.7,
+"main": true
+},
+{
+"photo": "1365030435511179",
+"day": "2026-06-13",
+"px": 110,
+"whole": true,
+"score": 91.9,
+"main": true
+}
+],
+"5": [
+{
+"photo": "813887527960160",
+"day": "2025-09-30",
+"px": 79,
+"whole": true,
+"score": 108.4,
+"main": true
+},
+{
+"photo": "24758562280466172",
+"day": "2025-09-30",
+"px": 83,
+"whole": true,
+"score": 82.1,
+"main": true
+},
+{
+"photo": "1351237493248410",
+"day": "2025-09-30",
+"px": 66,
+"whole": true,
+"score": 69.3,
+"main": true
+}
+],
+"6": [
+{
+"photo": "1110185084258657",
+"day": "2025-11-01",
+"px": 32,
+"whole": true,
+"score": 71.6,
+"main": true
+},
+{
+"photo": "1349275706847615",
+"day": "2025-11-01",
+"px": 32,
+"whole": true,
+"score": 67.5,
+"main": true
+},
+{
+"photo": "1164338965666965",
+"day": "2025-11-01",
+"px": 30,
+"whole": true,
+"score": 66.6,
+"main": true
+},
+{
+"photo": "1855961134993532",
+"day": "2025-11-01",
+"px": 29,
+"whole": true,
+"score": 65.5,
+"main": true
+},
+{
+"photo": "779024521634911",
+"day": "2025-11-01",
+"px": 27,
+"whole": true,
+"score": 62.3,
+"main": true
+}
+],
+"7": [
+{
+"photo": "3364353087037157",
+"day": "2025-12-17",
+"px": 28,
+"whole": true,
+"score": 64.3,
+"main": true
+},
+{
+"photo": "1573840273665783",
+"day": "2025-12-17",
+"px": 30,
+"whole": true,
+"score": 63.0,
+"main": true
+},
+{
+"photo": "743197625487868",
+"day": "2025-12-17",
+"px": 24,
+"whole": true,
+"score": 61.0,
+"main": true
+},
+{
+"photo": "2307503433047654",
+"day": "2025-12-17",
+"px": 24,
+"whole": true,
+"score": 55.7,
+"main": true
+}
+],
+"8": [
+{
+"photo": "1110185084258657",
+"day": "2025-11-01",
+"px": 121,
+"whole": true,
+"score": 145.9,
+"main": true
+},
+{
+"photo": "1855961134993532",
+"day": "2025-11-01",
+"px": 107,
+"whole": true,
+"score": 132.6,
+"main": true
+},
+{
+"photo": "1164338965666965",
+"day": "2025-11-01",
+"px": 109,
+"whole": true,
+"score": 128.5,
+"main": true
+},
+{
+"photo": "871820408851276",
+"day": "2025-11-01",
+"px": 106,
+"whole": true,
+"score": 127.1,
+"main": true
+}
+],
+"9": [
+{
+"photo": "1807909353754491",
+"day": "2026-11-06",
+"px": 119,
+"whole": true,
+"score": 153.0,
+"main": true
+},
+{
+"photo": "1101340449451282",
+"day": "2026-11-06",
+"px": 89,
+"whole": true,
+"score": 113.7,
+"main": true
+},
+{
+"photo": "1787485055793681",
+"day": "2026-11-06",
+"px": 68,
+"whole": true,
+"score": 90.3,
+"main": true
+},
+{
+"photo": "1848378489846576",
+"day": "2026-11-06",
+"px": 66,
+"whole": true,
+"score": 85.0,
+"main": true
+},
+{
+"photo": "2414945165915046",
+"day": "2026-11-06",
+"px": 63,
+"whole": true,
+"score": 80.0,
+"main": true
+},
+{
+"photo": "1115242321418533",
+"day": "2026-11-06",
+"px": 58,
+"whole": true,
+"score": 75.9,
+"main": true
+}
+],
+"10": [
+{
+"photo": "1573840273665783",
+"day": "2025-12-17",
+"px": 121,
+"whole": true,
+"score": 166.4,
+"main": true
+},
+{
+"photo": "2307503433047654",
+"day": "2025-12-17",
+"px": 123,
+"whole": true,
+"score": 149.6,
+"main": true
+},
+{
+"photo": "875768268337998",
+"day": "2025-12-17",
+"px": 111,
+"whole": true,
+"score": 111.1,
+"main": true
+},
+{
+"photo": "1603708664335699",
+"day": "2025-12-17",
+"px": 90,
+"whole": true,
+"score": 100.7,
+"main": true
+}
+],
+"11": [
+{
+"photo": "1470598160681069",
+"day": "2025-11-01",
+"px": 87,
+"whole": true,
+"score": 180.3,
+"main": true
+},
+{
+"photo": "1164338965666965",
+"day": "2025-11-01",
+"px": 89,
+"whole": true,
+"score": 176.1,
+"main": true
+},
+{
+"photo": "1588392779195834",
+"day": "2025-11-01",
+"px": 77,
+"whole": true,
+"score": 134.1,
+"main": true
+}
+],
+"12": [
+{
+"photo": "871820408851276",
+"day": "2025-11-01",
+"px": 64,
+"whole": true,
+"score": 83.8,
+"main": true
+},
+{
+"photo": "1588392779195834",
+"day": "2025-11-01",
+"px": 62,
+"whole": true,
+"score": 83.1,
+"main": true
+},
+{
+"photo": "1164338965666965",
+"day": "2025-11-01",
+"px": 63,
+"whole": false,
+"score": 28.2,
+"main": true
+}
+],
+"13": [
+{
+"photo": "1944303896143700",
+"day": "2025-10-22",
+"px": 75,
+"whole": true,
+"score": 103.0,
+"main": true
+},
+{
+"photo": "673889578750708",
+"day": "2025-10-22",
+"px": 42,
+"whole": true,
+"score": 57.5,
+"main": true
+},
+{
+"photo": "673549029155226",
+"day": "2025-10-22",
+"px": 40,
+"whole": true,
+"score": 55.2,
+"main": true
+}
+],
+"14": [
+{
+"photo": "827759160097056",
+"day": "2025-12-17",
+"px": 127,
+"whole": true,
+"score": 149.7,
+"main": true
+},
+{
+"photo": "1217985856893609",
+"day": "2025-12-17",
+"px": 139,
+"whole": true,
+"score": 147.3,
+"main": true
+},
+{
+"photo": "875768268337998",
+"day": "2025-12-17",
+"px": 147,
+"whole": true,
+"score": 108.8,
+"main": true
+}
+],
+"15": [
+{
+"photo": "28273162188955031",
+"day": "2026-07-29",
+"px": 84,
+"whole": true,
+"score": 144.8,
+"main": true
+},
+{
+"photo": "1018783201029534",
+"day": "2026-07-29",
+"px": 94,
+"whole": true,
+"score": 142.1,
+"main": true
+},
+{
+"photo": "27710891911906319",
+"day": "2026-07-29",
+"px": 75,
+"whole": true,
+"score": 117.7,
+"main": true
+},
+{
+"photo": "4678819592444286",
+"day": "2026-07-29",
+"px": 61,
+"whole": true,
+"score": 90.2,
+"main": true
+},
+{
+"photo": "1668679414210053",
+"day": "2026-07-29",
+"px": 85,
+"whole": true,
+"score": 88.1,
+"main": true
+},
+{
+"photo": "1946166976053698",
+"day": "2026-07-29",
+"px": 68,
+"whole": true,
+"score": 87.6,
+"main": true
+}
+],
+"16": [
+{
+"photo": "1412224264107222",
+"day": "2026-08-18",
+"px": 167,
+"whole": true,
+"score": 240.9,
+"main": true
+},
+{
+"photo": "1427876295828026",
+"day": "2026-08-18",
+"px": 181,
+"whole": true,
+"score": 212.9,
+"main": true
+},
+{
+"photo": "1408169651212573",
+"day": "2026-08-18",
+"px": 125,
+"whole": true,
+"score": 195.5,
+"main": true
+},
+{
+"photo": "1963734337676252",
+"day": "2026-08-18",
+"px": 146,
+"whole": true,
+"score": 216.2,
+"main": true
+},
+{
+"photo": "1410378707620580",
+"day": "2026-08-18",
+"px": 121,
+"whole": true,
+"score": 185.2,
+"main": true
+}
+],
+"17": [
+{
+"photo": "2123880074865542",
+"day": "2026-08-18",
+"px": 230,
+"whole": true,
+"score": 331.3,
+"main": true
+},
+{
+"photo": "1337552098178618",
+"day": "2026-08-18",
+"px": 256,
+"whole": true,
+"score": 326.7,
+"main": true
+},
+{
+"photo": "1587717676334194",
+"day": "2026-08-18",
+"px": 200,
+"whole": true,
+"score": 288.7,
+"main": true
+},
+{
+"photo": "1596002581877079",
+"day": "2026-08-18",
+"px": 161,
+"whole": true,
+"score": 208.8,
+"main": true
+}
+],
+"18": [
+{
+"photo": "997517216356602",
+"day": "2026-06-13",
+"px": 52,
+"whole": true,
+"score": 55.0,
+"main": true
+},
+{
+"photo": "1703152704257791",
+"day": "2026-06-13",
+"px": 52,
+"whole": true,
+"score": 51.7,
+"main": true
+},
+{
+"photo": "2078468836346446",
+"day": "2026-06-13",
+"px": 50,
+"whole": true,
+"score": 45.1,
+"main": true
+}
+],
+"19": [
+{
+"photo": "37639744202305692",
+"day": "2026-07-21",
+"px": 178,
+"whole": true,
+"score": 165.1,
+"main": true
+},
+{
+"photo": "1748456523135733",
+"day": "2026-07-21",
+"px": 151,
+"whole": true,
+"score": 147.9,
+"main": true
+},
+{
+"photo": "916421584852802",
+"day": "2026-07-21",
+"px": 161,
+"whole": true,
+"score": 154.5,
+"main": true
+},
+{
+"photo": "1767072410977759",
+"day": "2026-07-21",
+"px": 69,
+"whole": true,
+"score": 59.5,
+"main": true
+},
+{
+"photo": "1331979438640871",
+"day": "2026-07-21",
+"px": 138,
+"whole": true,
+"score": 129.0,
+"main": true
+},
+{
+"photo": "2150384018850429",
+"day": "2026-07-21",
+"px": 62,
+"whole": true,
+"score": 56.2,
+"main": true
+}
+],
+"20": [
+{
+"photo": "1287863123262188",
+"day": "2026-07-29",
+"px": 71,
+"whole": true,
+"score": 139.0,
+"main": true
+},
+{
+"photo": "27872699429006431",
+"day": "2026-07-29",
+"px": 81,
+"whole": true,
+"score": 145.6,
+"main": true
+},
+{
+"photo": "2490089508081964",
+"day": "2026-07-29",
+"px": 63,
+"whole": true,
+"score": 97.5,
+"main": true
+},
+{
+"photo": "1067993379424532",
+"day": "2026-07-29",
+"px": 84,
+"whole": true,
+"score": 89.9,
+"main": true
+},
+{
+"photo": "1044447221627577",
+"day": "2026-07-29",
+"px": 82,
+"whole": true,
+"score": 86.1,
+"main": true
+}
+],
+"21": [
+{
+"photo": "2358795617875987",
+"day": "2025-11-01",
+"px": 121,
+"whole": true,
+"score": 278.5,
+"main": true
+},
+{
+"photo": "811929248475862",
+"day": "2025-11-01",
+"px": 97,
+"whole": true,
+"score": 202.0,
+"main": true
+},
+{
+"photo": "2045111302960094",
+"day": "2025-11-01",
+"px": 93,
+"whole": true,
+"score": 185.7,
+"main": true
+}
+],
+"22": [
+{
+"photo": "1059089799858570",
+"day": "2026-08-18",
+"px": 113,
+"whole": true,
+"score": 183.5,
+"main": true
+},
+{
+"photo": "1027510883608523",
+"day": "2026-08-18",
+"px": 96,
+"whole": true,
+"score": 121.8,
+"main": true
+},
+{
+"photo": "4567968086779079",
+"day": "2026-08-18",
+"px": 90,
+"whole": true,
+"score": 108.9,
+"main": true
+},
+{
+"photo": "1861696231472650",
+"day": "2026-08-18",
+"px": 103,
+"whole": true,
+"score": 162.2,
+"main": true
+},
+{
+"photo": "1390907023224666",
+"day": "2026-08-18",
+"px": 110,
+"whole": true,
+"score": 135.9,
+"main": true
+}
+],
+"23": [
+{
+"photo": "1736568984055435",
+"day": "2026-07-29",
+"px": 73,
+"whole": true,
+"score": 168.0,
+"main": true
+},
+{
+"photo": "3027738004236144",
+"day": "2026-07-29",
+"px": 71,
+"whole": true,
+"score": 160.0,
+"main": true
+},
+{
+"photo": "2271629336709435",
+"day": "2026-07-29",
+"px": 75,
+"whole": true,
+"score": 149.6,
+"main": true
+},
+{
+"photo": "1588346269665972",
+"day": "2026-07-29",
+"px": 75,
+"whole": true,
+"score": 145.8,
+"main": true
+},
+{
+"photo": "4714765042143683",
+"day": "2026-07-29",
+"px": 75,
+"whole": true,
+"score": 130.9,
+"main": true
+},
+{
+"photo": "1233655605503761",
+"day": "2026-07-29",
+"px": 55,
+"whole": true,
+"score": 92.6,
+"main": true
+}
+],
+"24": [
+{
+"photo": "1380380674159843",
+"day": "2026-07-31",
+"px": 115,
+"whole": true,
+"score": 172.2,
+"main": true
+},
+{
+"photo": "2478772259258344",
+"day": "2026-07-31",
+"px": 85,
+"whole": true,
+"score": 122.3,
+"main": true
+},
+{
+"photo": "2013882055999756",
+"day": "2026-07-31",
+"px": 83,
+"whole": true,
+"score": 117.9,
+"main": true
+},
+{
+"photo": "1656855579483440",
+"day": "2026-07-31",
+"px": 61,
+"whole": true,
+"score": 109.9,
+"main": true
+},
+{
+"photo": "1354430610154103",
+"day": "2026-07-31",
+"px": 95,
+"whole": true,
+"score": 139.6,
+"main": true
+},
+{
+"photo": "1382128793889435",
+"day": "2026-07-31",
+"px": 80,
+"whole": true,
+"score": 113.2,
+"main": true
+}
+],
+"25": [
+{
+"photo": "1565420878623647",
+"day": "2026-07-21",
+"px": 132,
+"whole": true,
+"score": 229.8,
+"main": true
+},
+{
+"photo": "3379244875587414",
+"day": "2026-07-21",
+"px": 62,
+"whole": true,
+"score": 116.0,
+"main": true
+},
+{
+"photo": "1072505895213225",
+"day": "2026-07-21",
+"px": 57,
+"whole": true,
+"score": 113.3,
+"main": true
+},
+{
+"photo": "1560304712225753",
+"day": "2026-07-21",
+"px": 46,
+"whole": true,
+"score": 98.3,
+"main": true
+}
+],
+"26": [
+{
+"photo": "3027738004236144",
+"day": "2026-07-29",
+"px": 89,
+"whole": true,
+"score": 103.1,
+"main": true
+},
+{
+"photo": "3513405525482460",
+"day": "2026-07-29",
+"px": 86,
+"whole": true,
+"score": 99.4,
+"main": true
+},
+{
+"photo": "1710881543509196",
+"day": "2026-07-29",
+"px": 90,
+"whole": true,
+"score": 91.8,
+"main": true
+},
+{
+"photo": "2227668877967569",
+"day": "2026-07-29",
+"px": 84,
+"whole": true,
+"score": 103.2,
+"main": true
+}
+],
+"27": [
+{
+"photo": "1353694703617337",
+"day": "2026-07-21",
+"px": 235,
+"whole": true,
+"score": 204.0,
+"main": true
+},
+{
+"photo": "1179806937691230",
+"day": "2026-07-21",
+"px": 86,
+"whole": true,
+"score": 69.5,
+"main": true
+},
+{
+"photo": "2134345907296128",
+"day": "2026-07-21",
+"px": 136,
+"whole": true,
+"score": 108.0,
+"main": true
+},
+{
+"photo": "1063496749694360",
+"day": "2026-07-21",
+"px": 223,
+"whole": false,
+"score": 74.2,
+"main": true
+},
+{
+"photo": "1540636414214834",
+"day": "2026-07-21",
+"px": 81,
+"whole": true,
+"score": 65.5,
+"main": true
+}
+],
+"28": [
+{
+"photo": "690913123956512",
+"day": "2025-08-09",
+"px": 184,
+"whole": true,
+"score": 267.0,
+"main": true
+},
+{
+"photo": "24429735156642809",
+"day": "2025-08-09",
+"px": 133,
+"whole": true,
+"score": 178.0,
+"main": true
+},
+{
+"photo": "1913620389489184",
+"day": "2025-08-09",
+"px": 162,
+"whole": false,
+"score": 81.3,
+"main": true
+}
+],
+"29": [
+{
+"photo": "2134245063801444",
+"day": "2026-07-21",
+"px": 265,
+"whole": true,
+"score": 289.5,
+"main": true
+},
+{
+"photo": "3403425469812736",
+"day": "2026-07-21",
+"px": 213,
+"whole": true,
+"score": 224.4,
+"main": true
+},
+{
+"photo": "935539148872378",
+"day": "2026-07-21",
+"px": 152,
+"whole": true,
+"score": 161.1,
+"main": true
+},
+{
+"photo": "858899570429623",
+"day": "2026-07-21",
+"px": 127,
+"whole": true,
+"score": 121.9,
+"main": true
+},
+{
+"photo": "1072505895213225",
+"day": "2026-07-21",
+"px": 238,
+"whole": true,
+"score": 255.6,
+"main": true
+},
+{
+"photo": "1069616652203358",
+"day": "2026-07-21",
+"px": 278,
+"whole": false,
+"score": 103.1,
+"main": true
+}
+],
+"30": [
+{
+"photo": "2051638925451940",
+"day": "2026-07-21",
+"px": 265,
+"whole": true,
+"score": 231.9,
+"main": true
+},
+{
+"photo": "1560304712225753",
+"day": "2026-07-21",
+"px": 221,
+"whole": true,
+"score": 181.7,
+"main": true
+},
+{
+"photo": "1700886197839216",
+"day": "2026-07-21",
+"px": 167,
+"whole": true,
+"score": 127.1,
+"main": true
+},
+{
+"photo": "935539148872378",
+"day": "2026-07-21",
+"px": 236,
+"whole": true,
+"score": 198.9,
+"main": true
+},
+{
+"photo": "1088291380785585",
+"day": "2026-07-21",
+"px": 188,
+"whole": true,
+"score": 155.0,
+"main": true
+},
+{
+"photo": "1028059633406355",
+"day": "2026-07-21",
+"px": 152,
+"whole": true,
+"score": 116.4,
+"main": true
+}
+],
+"31": [
+{
+"photo": "935539148872378",
+"day": "2026-07-21",
+"px": 261,
+"whole": true,
+"score": 258.4,
+"main": true
+},
+{
+"photo": "1088291380785585",
+"day": "2026-07-21",
+"px": 196,
+"whole": true,
+"score": 193.1,
+"main": true
+},
+{
+"photo": "1700886197839216",
+"day": "2026-07-21",
+"px": 177,
+"whole": true,
+"score": 155.4,
+"main": true
+},
+{
+"photo": "1540636414214834",
+"day": "2026-07-21",
+"px": 138,
+"whole": true,
+"score": 116.0,
+"main": true
+},
+{
+"photo": "1773593994090664",
+"day": "2026-07-21",
+"px": 84,
+"whole": true,
+"score": 72.5,
+"main": true
+},
+{
+"photo": "1560304712225753",
+"day": "2026-07-21",
+"px": 209,
+"whole": true,
+"score": 171.4,
+"main": true
+}
+],
+"32": [
+{
+"photo": "3510582825784331",
+"day": "2026-07-21",
+"px": 282,
+"whole": true,
+"score": 271.7,
+"main": true
+},
+{
+"photo": "1266519159874819",
+"day": "2026-07-21",
+"px": 204,
+"whole": true,
+"score": 186.4,
+"main": true
+},
+{
+"photo": "1739737053730444",
+"day": "2026-07-21",
+"px": 265,
+"whole": true,
+"score": 257.4,
+"main": true
+}
+],
+"33": [
+{
+"photo": "2393661478044416",
+"day": "2026-11-06",
+"px": 131,
+"whole": true,
+"score": 162.8,
+"main": true
+},
+{
+"photo": "1158446860156164",
+"day": "2026-11-06",
+"px": 93,
+"whole": true,
+"score": 105.1,
+"main": true
+},
+{
+"photo": "1015843841557405",
+"day": "2026-11-06",
+"px": 76,
+"whole": true,
+"score": 83.7,
+"main": true
+},
+{
+"photo": "934310846413459",
+"day": "2026-11-06",
+"px": 97,
+"whole": true,
+"score": 116.5,
+"main": true
+}
+],
+"34": [
+{
+"photo": "3510582825784331",
+"day": "2026-07-21",
+"px": 110,
+"whole": true,
+"score": 81.7,
+"main": true
+},
+{
+"photo": "1384856010492931",
+"day": "2026-07-21",
+"px": 69,
+"whole": true,
+"score": 48.8,
+"main": true
+},
+{
+"photo": "1042501658376919",
+"day": "2026-07-21",
+"px": 67,
+"whole": true,
+"score": 47.0,
+"main": true
+}
+],
+"35": [
+{
+"photo": "1398591178552357",
+"day": "2025-12-17",
+"px": 183,
+"whole": true,
+"score": 208.2,
+"main": true
+},
+{
+"photo": "1145625267363672",
+"day": "2025-12-17",
+"px": 173,
+"whole": true,
+"score": 199.5,
+"main": true
+},
+{
+"photo": "1650491109691379",
+"day": "2025-12-17",
+"px": 190,
+"whole": true,
+"score": 187.7,
+"main": true
+}
+],
+"36": [
+{
+"photo": "1909340993263761",
+"day": "2025-11-01",
+"px": 111,
+"whole": true,
+"score": 140.2,
+"main": true
+},
+{
+"photo": "2435758046856556",
+"day": "2025-11-01",
+"px": 113,
+"whole": true,
+"score": 143.8,
+"main": true
+},
+{
+"photo": "704846359324206",
+"day": "2025-11-01",
+"px": 107,
+"whole": true,
+"score": 140.7,
+"main": true
+},
+{
+"photo": "666968339581951",
+"day": "2025-11-01",
+"px": 113,
+"whole": true,
+"score": 130.7,
+"main": true
+},
+{
+"photo": "685553370871193",
+"day": "2025-11-01",
+"px": 115,
+"whole": true,
+"score": 130.7,
+"main": true
+}
+],
+"37": [
+{
+"photo": "1627904375505403",
+"day": "2026-07-29",
+"px": 213,
+"whole": true,
+"score": 225.6,
+"main": true
+},
+{
+"photo": "2017636025526715",
+"day": "2026-07-29",
+"px": 65,
+"whole": true,
+"score": 175.2,
+"main": true
+},
+{
+"photo": "1448283340655536",
+"day": "2026-07-29",
+"px": 50,
+"whole": true,
+"score": 116.1,
+"main": true
+},
+{
+"photo": "2219870882130758",
+"day": "2026-07-29",
+"px": 50,
+"whole": true,
+"score": 98.6,
+"main": true
+},
+{
+"photo": "1078650431279086",
+"day": "2026-07-29",
+"px": 215,
+"whole": true,
+"score": 221.9,
+"main": true
+},
+{
+"photo": "1599246998280122",
+"day": "2026-07-29",
+"px": 36,
+"whole": true,
+"score": 60.0,
+"main": true
+}
+],
+"38": [
+{
+"photo": "1739737053730444",
+"day": "2026-07-21",
+"px": 71,
+"whole": true,
+"score": 89.1,
+"main": true
+},
+{
+"photo": "1384856010492931",
+"day": "2026-07-21",
+"px": 61,
+"whole": true,
+"score": 85.6,
+"main": true
+},
+{
+"photo": "3510582825784331",
+"day": "2026-07-21",
+"px": 75,
+"whole": true,
+"score": 73.1,
+"main": true
+}
+],
+"39": [
+{
+"photo": "1102982411764496",
+"day": "2025-08-09",
+"px": 169,
+"whole": true,
+"score": 148.7,
+"main": true
+},
+{
+"photo": "777142348136855",
+"day": "2025-08-09",
+"px": 185,
+"whole": false,
+"score": 76.6,
+"main": true
+}
+],
+"40": [
+{
+"photo": "1468524995334768",
+"day": "2026-08-18",
+"px": 331,
+"whole": true,
+"score": 294.0,
+"main": true
+},
+{
+"photo": "3510231749158217",
+"day": "2026-08-18",
+"px": 283,
+"whole": true,
+"score": 275.1,
+"main": true
+},
+{
+"photo": "1573188607823897",
+"day": "2026-08-18",
+"px": 270,
+"whole": true,
+"score": 218.5,
+"main": true
+}
+],
+"41": [
+{
+"photo": "25055014214086405",
+"day": "2025-08-09",
+"px": 107,
+"whole": true,
+"score": 119.5,
+"main": true
+},
+{
+"photo": "1663533367661238",
+"day": "2025-08-09",
+"px": 44,
+"whole": true,
+"score": 46.4,
+"main": true
+},
+{
+"photo": "765105906072612",
+"day": "2025-08-09",
+"px": 41,
+"whole": true,
+"score": 38.2,
+"main": true
+}
+],
+"42": [
+{
+"photo": "1496278488472861",
+"day": "2025-08-09",
+"px": 64,
+"whole": true,
+"score": 97.8,
+"main": true
+},
+{
+"photo": "1272312217636953",
+"day": "2025-08-09",
+"px": 47,
+"whole": true,
+"score": 62.8,
+"main": true
+},
+{
+"photo": "2546331025730243",
+"day": "2025-08-09",
+"px": 35,
+"whole": true,
+"score": 50.1,
+"main": true
+}
+],
+"43": [
+{
+"photo": "1635745001413369",
+"day": "2026-07-29",
+"px": 138,
+"whole": true,
+"score": 201.6,
+"main": true
+},
+{
+"photo": "2455021231677494",
+"day": "2026-07-29",
+"px": 117,
+"whole": true,
+"score": 160.7,
+"main": true
+},
+{
+"photo": "1011742085180169",
+"day": "2026-07-29",
+"px": 119,
+"whole": true,
+"score": 130.0,
+"main": true
+}
+],
+"44": [
+{
+"photo": "2095934008026747",
+"day": "2026-07-31",
+"px": 147,
+"whole": true,
+"score": 99.2,
+"main": true
+},
+{
+"photo": "1363634652408699",
+"day": "2026-07-31",
+"px": 101,
+"whole": true,
+"score": 71.7,
+"main": true
+},
+{
+"photo": "1768621897915440",
+"day": "2026-07-31",
+"px": 125,
+"whole": true,
+"score": 87.2,
+"main": true
+}
+],
+"45": [
+{
+"photo": "2954001788286023",
+"day": "2026-07-29",
+"px": 100,
+"whole": true,
+"score": 172.6,
+"main": true
+},
+{
+"photo": "28169870729287144",
+"day": "2026-07-29",
+"px": 102,
+"whole": true,
+"score": 166.1,
+"main": true
+},
+{
+"photo": "1732558124607034",
+"day": "2026-07-29",
+"px": 94,
+"whole": true,
+"score": 145.7,
+"main": true
+},
+{
+"photo": "1572578934517875",
+"day": "2026-07-29",
+"px": 98,
+"whole": true,
+"score": 144.1,
+"main": true
+},
+{
+"photo": "2062929391249142",
+"day": "2026-07-29",
+"px": 98,
+"whole": true,
+"score": 171.1,
+"main": true
+},
+{
+"photo": "1635745001413369",
+"day": "2026-07-29",
+"px": 98,
+"whole": true,
+"score": 127.1,
+"main": true
+}
+],
+"46": [
+{
+"photo": "1376978851282209",
+"day": "2026-07-21",
+"px": 152,
+"whole": true,
+"score": 137.5,
+"main": true
+},
+{
+"photo": "2138898923340144",
+"day": "2026-07-21",
+"px": 148,
+"whole": true,
+"score": 107.5,
+"main": true
+},
+{
+"photo": "1040971191849357",
+"day": "2026-07-21",
+"px": 123,
+"whole": true,
+"score": 89.3,
+"main": true
+},
+{
+"photo": "1343191130733786",
+"day": "2026-07-21",
+"px": 94,
+"whole": true,
+"score": 67.6,
+"main": true
+},
+{
+"photo": "2253222408801882",
+"day": "2026-07-21",
+"px": 129,
+"whole": true,
+"score": 96.3,
+"main": true
+}
+],
+"47": [
+{
+"photo": "2073581566576598",
+"day": "2026-07-29",
+"px": 315,
+"whole": true,
+"score": 403.3,
+"main": true
+},
+{
+"photo": "1572578934517875",
+"day": "2026-07-29",
+"px": 334,
+"whole": true,
+"score": 372.2,
+"main": true
+},
+{
+"photo": "28169870729287144",
+"day": "2026-07-29",
+"px": 284,
+"whole": false,
+"score": 110.6,
+"main": true
+}
+],
+"48": [
+{
+"photo": "4127864227472871",
+"day": "2025-09-30",
+"px": 89,
+"whole": true,
+"score": 104.8,
+"main": true
+},
+{
+"photo": "1208536397769070",
+"day": "2025-09-30",
+"px": 114,
+"whole": true,
+"score": 93.3,
+"main": true
+},
+{
+"photo": "2263275517451206",
+"day": "2025-09-30",
+"px": 36,
+"whole": true,
+"score": 38.8,
+"main": true
+},
+{
+"photo": "1059974609387419",
+"day": "2025-09-30",
+"px": 32,
+"whole": true,
+"score": 31.2,
+"main": true
+}
+],
+"49": [
+{
+"photo": "1637078340605586",
+"day": "2025-12-17",
+"px": 93,
+"whole": true,
+"score": 183.6,
+"main": true
+},
+{
+"photo": "862183072885294",
+"day": "2025-12-17",
+"px": 143,
+"whole": true,
+"score": 149.2,
+"main": true
+},
+{
+"photo": "1175628337881779",
+"day": "2025-12-17",
+"px": 83,
+"whole": true,
+"score": 129.3,
+"main": true
+}
+],
+"50": [
+{
+"photo": "1305335961412233",
+"day": "2026-07-21",
+"px": 71,
+"whole": true,
+"score": 97.0,
+"main": true
+},
+{
+"photo": "1604698747716337",
+"day": "2026-07-21",
+"px": 57,
+"whole": true,
+"score": 80.2,
+"main": true
+},
+{
+"photo": "1019267787574200",
+"day": "2026-07-21",
+"px": 75,
+"whole": false,
+"score": 37.6,
+"main": true
+}
+],
+"51": [
+{
+"photo": "1587980375695282",
+"day": "2025-11-01",
+"px": 260,
+"whole": true,
+"score": 334.3,
+"main": true
+},
+{
+"photo": "707397441836898",
+"day": "2025-11-01",
+"px": 238,
+"whole": true,
+"score": 319.6,
+"main": true
+},
+{
+"photo": "1163083882415290",
+"day": "2025-11-01",
+"px": 234,
+"whole": true,
+"score": 318.3,
+"main": true
+}
+],
+"52": [
+{
+"photo": "1028393613240061",
+"day": "2026-07-29",
+"px": 207,
+"whole": true,
+"score": 238.1,
+"main": true
+},
+{
+"photo": "1556893941953075",
+"day": "2026-07-29",
+"px": 219,
+"whole": true,
+"score": 217.4,
+"main": true
+},
+{
+"photo": "1563777942067790",
+"day": "2026-07-29",
+"px": 175,
+"whole": false,
+"score": 99.6,
+"main": true
+}
+],
+"53": [
+{
+"photo": "1315256520683900",
+"day": "2026-07-29",
+"px": 163,
+"whole": true,
+"score": 119.6,
+"main": true
+},
+{
+"photo": "1688364362452559",
+"day": "2026-07-29",
+"px": 134,
+"whole": true,
+"score": 93.5,
+"main": true
+},
+{
+"photo": "1028393613240061",
+"day": "2026-07-29",
+"px": 156,
+"whole": true,
+"score": 114.2,
+"main": true
+}
+],
+"54": [
+{
+"photo": "1337560288411079",
+"day": "2025-12-18",
+"px": 188,
+"whole": true,
+"score": 187.4,
+"main": true
+},
+{
+"photo": "2086236062205846",
+"day": "2025-12-18",
+"px": 113,
+"whole": true,
+"score": 112.6,
+"main": true
+},
+{
+"photo": "713179091851227",
+"day": "2025-12-18",
+"px": 89,
+"whole": true,
+"score": 84.4,
+"main": true
+}
+],
+"55": [
+{
+"photo": "1556893941953075",
+"day": "2026-07-29",
+"px": 86,
+"whole": true,
+"score": 79.7,
+"main": true
+},
+{
+"photo": "1028393613240061",
+"day": "2026-07-29",
+"px": 75,
+"whole": true,
+"score": 45.4,
+"main": true
+},
+{
+"photo": "1439303551371499",
+"day": "2026-07-29",
+"px": 69,
+"whole": true,
+"score": 43.2,
+"main": true
+},
+{
+"photo": "1030947989843924",
+"day": "2026-07-29",
+"px": 81,
+"whole": true,
+"score": 51.8,
+"main": true
+}
+],
+"56": [
+{
+"photo": "1546191186717815",
+"day": "2026-07-31",
+"px": 140,
+"whole": true,
+"score": 165.1,
+"main": true
+},
+{
+"photo": "873361202243394",
+"day": "2026-07-31",
+"px": 130,
+"whole": true,
+"score": 159.5,
+"main": true
+},
+{
+"photo": "1614400596915733",
+"day": "2026-07-31",
+"px": 27,
+"whole": true,
+"score": 44.3,
+"main": true
+}
+],
+"57": [
+{
+"photo": "1222519849901565",
+"day": "2025-11-01",
+"px": 87,
+"whole": true,
+"score": 135.4,
+"main": true
+},
+{
+"photo": "2082111365862765",
+"day": "2025-11-01",
+"px": 91,
+"whole": true,
+"score": 133.6,
+"main": true
+},
+{
+"photo": "1874152229840107",
+"day": "2025-11-01",
+"px": 77,
+"whole": true,
+"score": 122.6,
+"main": true
+},
+{
+"photo": "2209016836174034",
+"day": "2025-11-01",
+"px": 85,
+"whole": false,
+"score": 51.5,
+"main": true
+}
+],
+"58": [
+{
+"photo": "1382890227044981",
+"day": "2026-07-21",
+"px": 127,
+"whole": true,
+"score": 185.0,
+"main": true
+},
+{
+"photo": "1011320298369653",
+"day": "2026-07-21",
+"px": 103,
+"whole": true,
+"score": 151.5,
+"main": true
+},
+{
+"photo": "891994313457958",
+"day": "2026-07-21",
+"px": 86,
+"whole": true,
+"score": 140.6,
+"main": true
+},
+{
+"photo": "2222891891896243",
+"day": "2026-07-21",
+"px": 72,
+"whole": true,
+"score": 120.8,
+"main": true
+}
+],
+"59": [
+{
+"photo": "1372946014980669",
+"day": "2026-07-29",
+"px": 247,
+"whole": true,
+"score": 149.6,
+"main": true
+},
+{
+"photo": "1560683428784732",
+"day": "2026-07-29",
+"px": 267,
+"whole": true,
+"score": 144.9,
+"main": true
+},
+{
+"photo": "1779019906553344",
+"day": "2026-07-29",
+"px": 268,
+"whole": true,
+"score": 143.1,
+"main": true
+},
+{
+"photo": "1027382596742336",
+"day": "2026-07-29",
+"px": 265,
+"whole": true,
+"score": 143.1,
+"main": true
+},
+{
+"photo": "2144838056376969",
+"day": "2026-07-29",
+"px": 254,
+"whole": true,
+"score": 124.6,
+"main": true
+},
+{
+"photo": "1365930792341218",
+"day": "2026-07-29",
+"px": 217,
+"whole": true,
+"score": 106.0,
+"main": true
+}
+],
+"60": [
+{
+"photo": "1560683428784732",
+"day": "2026-07-29",
+"px": 186,
+"whole": true,
+"score": 343.9,
+"main": true
+},
+{
+"photo": "1027382596742336",
+"day": "2026-07-29",
+"px": 159,
+"whole": true,
+"score": 260.3,
+"main": true
+},
+{
+"photo": "1779019906553344",
+"day": "2026-07-29",
+"px": 207,
+"whole": true,
+"score": 334.1,
+"main": true
+},
+{
+"photo": "2144838056376969",
+"day": "2026-07-29",
+"px": 171,
+"whole": true,
+"score": 321.7,
+"main": true
+}
+],
+"61": [
+{
+"photo": "1222504656436182",
+"day": "2025-12-18",
+"px": 52,
+"whole": true,
+"score": 76.5,
+"main": true
+},
+{
+"photo": "1852134932338767",
+"day": "2025-12-18",
+"px": 42,
+"whole": true,
+"score": 57.1,
+"main": true
+},
+{
+"photo": "724802237369296",
+"day": "2025-12-18",
+"px": 69,
+"whole": false,
+"score": 40.6,
+"main": true
+},
+{
+"photo": "2317949815385070",
+"day": "2025-12-18",
+"px": 30,
+"whole": true,
+"score": 36.6,
+"main": true
+},
+{
+"photo": "1337560288411079",
+"day": "2025-12-18",
+"px": 30,
+"whole": true,
+"score": 34.0,
+"main": true
+}
+],
+"62": [
+{
+"photo": "1778343476392515",
+"day": "2025-08-09",
+"px": 94,
+"whole": true,
+"score": 131.4,
+"main": true
+},
+{
+"photo": "646891975104500",
+"day": "2025-08-09",
+"px": 56,
+"whole": true,
+"score": 71.3,
+"main": true
+},
+{
+"photo": "1815615449365725",
+"day": "2025-08-09",
+"px": 29,
+"whole": true,
+"score": 36.5,
+"main": true
+}
+],
+"63": [
+{
+"photo": "1100912019032433",
+"day": "2026-08-18",
+"px": 500,
+"whole": false,
+"score": 172.9,
+"main": true
+},
+{
+"photo": "2215846352597286",
+"day": "2026-08-18",
+"px": 154,
+"whole": true,
+"score": 169.2,
+"main": true
+},
+{
+"photo": "1449308420343943",
+"day": "2026-08-18",
+"px": 142,
+"whole": true,
+"score": 156.7,
+"main": true
+},
+{
+"photo": "1051832247431954",
+"day": "2026-08-18",
+"px": 168,
+"whole": false,
+"score": 74.6,
+"main": true
+}
+],
+"64": [
+{
+"photo": "917502228095411",
+"day": "2026-08-18",
+"px": 221,
+"whole": true,
+"score": 140.5,
+"main": true
+},
+{
+"photo": "1085566704134304",
+"day": "2026-08-18",
+"px": 202,
+"whole": true,
+"score": 123.7,
+"main": true
+},
+{
+"photo": "2586341961815234",
+"day": "2026-08-18",
+"px": 204,
+"whole": true,
+"score": 137.1,
+"main": true
+}
+],
+"65": [
+{
+"photo": "946597005124059",
+"day": "2026-08-18",
+"px": 339,
+"whole": true,
+"score": 269.9,
+"main": true
+},
+{
+"photo": "1695030038423248",
+"day": "2026-08-18",
+"px": 248,
+"whole": true,
+"score": 197.6,
+"main": true
+},
+{
+"photo": "4401361476819607",
+"day": "2026-08-18",
+"px": 221,
+"whole": true,
+"score": 171.0,
+"main": true
+},
+{
+"photo": "2292785964874499",
+"day": "2026-08-18",
+"px": 176,
+"whole": true,
+"score": 135.3,
+"main": true
+},
+{
+"photo": "1025958910316527",
+"day": "2026-08-18",
+"px": 148,
+"whole": true,
+"score": 114.1,
+"main": true
+},
+{
+"photo": "2291274005036829",
+"day": "2026-08-18",
+"px": 127,
+"whole": true,
+"score": 93.1,
+"main": true
+}
+],
+"66": [
+{
+"photo": "1578277026853027",
+"day": "2025-12-17",
+"px": 188,
+"whole": true,
+"score": 130.7,
+"main": true
+},
+{
+"photo": "798318016588796",
+"day": "2025-12-17",
+"px": 176,
+"whole": true,
+"score": 121.4,
+"main": true
+},
+{
+"photo": "1419945769735673",
+"day": "2025-12-17",
+"px": 157,
+"whole": true,
+"score": 114.4,
+"main": true
+}
+],
+"67": [
+{
+"photo": "1118405893635859",
+"day": "2025-12-18",
+"px": 332,
+"whole": true,
+"score": 330.0,
+"main": true
+},
+{
+"photo": "1419808123136357",
+"day": "2025-12-18",
+"px": 211,
+"whole": true,
+"score": 210.5,
+"main": true
+},
+{
+"photo": "1182973836785390",
+"day": "2025-12-18",
+"px": 159,
+"whole": true,
+"score": 151.0,
+"main": true
+},
+{
+"photo": "1207242918010883",
+"day": "2025-12-18",
+"px": 141,
+"whole": true,
+"score": 127.1,
+"main": true
+},
+{
+"photo": "1598191151185155",
+"day": "2025-12-18",
+"px": 105,
+"whole": true,
+"score": 96.0,
+"main": true
+}
+],
+"68": [
+{
+"photo": "1111354817899139",
+"day": "2026-08-19",
+"px": 54,
+"whole": true,
+"score": 48.8,
+"main": true
+},
+{
+"photo": "1083004334249246",
+"day": "2026-08-19",
+"px": 44,
+"whole": true,
+"score": 47.6,
+"main": true
+},
+{
+"photo": "1715141919600739",
+"day": "2026-08-19",
+"px": 31,
+"whole": true,
+"score": 33.9,
+"main": true
+},
+{
+"photo": "1678193869926221",
+"day": "2026-08-19",
+"px": 69,
+"whole": false,
+"score": 26.4,
+"main": true
+},
+{
+"photo": "1382837843181498",
+"day": "2026-08-19",
+"px": 31,
+"whole": true,
+"score": 37.6,
+"main": true
+}
+],
+"69": [
+{
+"photo": "1472585750535462",
+"day": "2025-08-09",
+"px": 72,
+"whole": true,
+"score": 151.9,
+"main": true
+},
+{
+"photo": "1805493283392300",
+"day": "2025-08-09",
+"px": 63,
+"whole": true,
+"score": 124.2,
+"main": true
+},
+{
+"photo": "1483589039483653",
+"day": "2025-08-09",
+"px": 40,
+"whole": true,
+"score": 88.4,
+"main": true
+},
+{
+"photo": "1385284133262785",
+"day": "2025-08-09",
+"px": 38,
+"whole": true,
+"score": 80.4,
+"main": true
+}
+],
+"70": [
+{
+"photo": "1491024135321051",
+"day": "2025-12-17",
+"px": 159,
+"whole": true,
+"score": 325.1,
+"main": true
+},
+{
+"photo": "1904015730149179",
+"day": "2025-12-17",
+"px": 171,
+"whole": true,
+"score": 321.5,
+"main": true
+},
+{
+"photo": "2356293298151911",
+"day": "2025-12-17",
+"px": 103,
+"whole": true,
+"score": 194.9,
+"main": true
+}
+],
+"71": [
+{
+"photo": "809273098621824",
+"day": "2025-10-29",
+"px": 89,
+"whole": true,
+"score": 103.9,
+"main": true
+},
+{
+"photo": "1260421992492328",
+"day": "2025-10-29",
+"px": 41,
+"whole": true,
+"score": 42.3,
+"main": true
+},
+{
+"photo": "1862163304371722",
+"day": "2025-10-29",
+"px": 40,
+"whole": true,
+"score": 41.1,
+"main": true
+}
+],
+"72": [
+{
+"photo": "2787412891450695",
+"day": "2025-08-09",
+"px": 87,
+"whole": true,
+"score": 200.5,
+"main": true
+},
+{
+"photo": "1237051378168000",
+"day": "2025-08-09",
+"px": 98,
+"whole": true,
+"score": 228.2,
+"main": true
+},
+{
+"photo": "1063711279301633",
+"day": "2025-08-09",
+"px": 80,
+"whole": true,
+"score": 211.8,
+"main": true
+},
+{
+"photo": "24499786256323950",
+"day": "2025-08-09",
+"px": 83,
+"whole": true,
+"score": 207.9,
+"main": true
+},
+{
+"photo": "758911206629666",
+"day": "2025-08-09",
+"px": 85,
+"whole": true,
+"score": 203.4,
+"main": true
+}
+],
+"73": [
+{
+"photo": "758911206629666",
+"day": "2025-08-09",
+"px": 77,
+"whole": true,
+"score": 124.8,
+"main": true
+},
+{
+"photo": "1063711279301633",
+"day": "2025-08-09",
+"px": 73,
+"whole": true,
+"score": 119.4,
+"main": true
+},
+{
+"photo": "649882894800379",
+"day": "2025-08-09",
+"px": 123,
+"whole": false,
+"score": 98.1,
+"main": true
+}
+],
+"74": [
+{
+"photo": "1763128581070185",
+"day": "2025-12-18",
+"px": 167,
+"whole": true,
+"score": 200.5,
+"main": true
+},
+{
+"photo": "858863273354545",
+"day": "2025-12-18",
+"px": 371,
+"whole": false,
+"score": 154.0,
+"main": true
+},
+{
+"photo": "1939330750350922",
+"day": "2025-12-18",
+"px": 86,
+"whole": true,
+"score": 90.8,
+"main": true
+}
+],
+"75": [
+{
+"photo": "1237051378168000",
+"day": "2025-08-09",
+"px": 224,
+"whole": true,
+"score": 192.0,
+"main": true
+},
+{
+"photo": "649882894800379",
+"day": "2025-08-09",
+"px": 220,
+"whole": true,
+"score": 200.9,
+"main": true
+},
+{
+"photo": "2787412891450695",
+"day": "2025-08-09",
+"px": 234,
+"whole": true,
+"score": 163.1,
+"main": true
+},
+{
+"photo": "24499786256323950",
+"day": "2025-08-09",
+"px": 188,
+"whole": true,
+"score": 160.1,
+"main": true
+}
+],
+"76": [
+{
+"photo": "1380573130271457",
+"day": "2025-12-18",
+"px": 165,
+"whole": true,
+"score": 215.7,
+"main": true
+},
+{
+"photo": "858863273354545",
+"day": "2025-12-18",
+"px": 127,
+"whole": true,
+"score": 155.8,
+"main": true
+},
+{
+"photo": "1213271967582317",
+"day": "2025-12-18",
+"px": 97,
+"whole": true,
+"score": 118.5,
+"main": true
+},
+{
+"photo": "1763128581070185",
+"day": "2025-12-18",
+"px": 78,
+"whole": true,
+"score": 91.6,
+"main": true
+},
+{
+"photo": "1564900248193365",
+"day": "2025-12-18",
+"px": 63,
+"whole": true,
+"score": 75.0,
+"main": true
+},
+{
+"photo": "1509475956800191",
+"day": "2025-12-18",
+"px": 47,
+"whole": true,
+"score": 59.6,
+"main": true
+}
+],
+"77": [
+{
+"photo": "1380573130271457",
+"day": "2025-12-18",
+"px": 351,
+"whole": true,
+"score": 282.6,
+"main": true
+},
+{
+"photo": "858863273354545",
+"day": "2025-12-18",
+"px": 254,
+"whole": true,
+"score": 203.5,
+"main": true
+},
+{
+"photo": "1085582706933726",
+"day": "2025-12-18",
+"px": 326,
+"whole": false,
+"score": 111.2,
+"main": true
+}
+],
+"78": [
+{
+"photo": "2648418038931390",
+"day": "2026-11-06",
+"px": 429,
+"whole": true,
+"score": 272.3,
+"main": true
+},
+{
+"photo": "4532449060357564",
+"day": "2026-11-06",
+"px": 320,
+"whole": true,
+"score": 201.8,
+"main": true
+},
+{
+"photo": "2305387693526746",
+"day": "2026-11-06",
+"px": 269,
+"whole": true,
+"score": 164.8,
+"main": true
+}
+],
+"79": [
+{
+"photo": "1323749002891747",
+"day": "2025-12-18",
+"px": 117,
+"whole": true,
+"score": 228.7,
+"main": true
+},
+{
+"photo": "1413999930305347",
+"day": "2025-12-18",
+"px": 137,
+"whole": true,
+"score": 276.3,
+"main": true
+},
+{
+"photo": "1235373328646292",
+"day": "2025-12-18",
+"px": 97,
+"whole": true,
+"score": 192.2,
+"main": true
+}
+],
+"80": [
+{
+"photo": "1534608337613594",
+"day": "2025-12-17",
+"px": 179,
+"whole": true,
+"score": 233.3,
+"main": true
+},
+{
+"photo": "1440280637449577",
+"day": "2025-12-17",
+"px": 93,
+"whole": true,
+"score": 164.5,
+"main": true
+},
+{
+"photo": "1910863983138230",
+"day": "2025-12-17",
+"px": 85,
+"whole": true,
+"score": 129.5,
+"main": true
+}
+],
+"81": [
+{
+"photo": "1321701866772500",
+"day": "2026-06-13",
+"px": 65,
+"whole": true,
+"score": 145.4,
+"main": true
+},
+{
+"photo": "2083722722205736",
+"day": "2026-06-13",
+"px": 62,
+"whole": true,
+"score": 127.6,
+"main": true
+},
+{
+"photo": "846487401516468",
+"day": "2026-06-13",
+"px": 36,
+"whole": true,
+"score": 86.2,
+"main": true
+},
+{
+"photo": "1228291745943958",
+"day": "2026-06-13",
+"px": 75,
+"whole": true,
+"score": 157.0,
+"main": true
+},
+{
+"photo": "2197323744413373",
+"day": "2026-06-13",
+"px": 69,
+"whole": true,
+"score": 146.3,
+"main": true
+},
+{
+"photo": "1357199096309928",
+"day": "2026-06-13",
+"px": 50,
+"whole": true,
+"score": 119.9,
+"main": true
+}
+],
+"82": [
+{
+"photo": "1910863983138230",
+"day": "2025-12-17",
+"px": 168,
+"whole": true,
+"score": 330.5,
+"main": true
+},
+{
+"photo": "1328394629089594",
+"day": "2025-12-17",
+"px": 163,
+"whole": true,
+"score": 237.1,
+"main": true
+},
+{
+"photo": "1440280637449577",
+"day": "2025-12-17",
+"px": 159,
+"whole": true,
+"score": 228.1,
+"main": true
+},
+{
+"photo": "1534608337613594",
+"day": "2025-12-17",
+"px": 159,
+"whole": false,
+"score": 112.6,
+"main": true
+}
+],
+"83": [
+{
+"photo": "1680136506418252",
+"day": "2026-08-18",
+"px": 128,
+"whole": true,
+"score": 267.6,
+"main": true
+},
+{
+"photo": "2056812688263458",
+"day": "2026-08-18",
+"px": 119,
+"whole": true,
+"score": 243.2,
+"main": true
+},
+{
+"photo": "2236955343750571",
+"day": "2026-08-18",
+"px": 99,
+"whole": true,
+"score": 213.6,
+"main": true
+},
+{
+"photo": "1376345731121231",
+"day": "2026-08-18",
+"px": 97,
+"whole": true,
+"score": 186.0,
+"main": true
+}
+],
+"84": [
+{
+"photo": "1085549723972234",
+"day": "2026-08-19",
+"px": 211,
+"whole": true,
+"score": 132.6,
+"main": true
+},
+{
+"photo": "1033684089565513",
+"day": "2026-08-19",
+"px": 136,
+"whole": true,
+"score": 95.9,
+"main": true
+},
+{
+"photo": "1539099274896565",
+"day": "2026-08-19",
+"px": 111,
+"whole": true,
+"score": 76.7,
+"main": true
+},
+{
+"photo": "2503261913484805",
+"day": "2026-08-19",
+"px": 81,
+"whole": true,
+"score": 59.5,
+"main": true
+},
+{
+"photo": "1760501475285275",
+"day": "2026-08-19",
+"px": 125,
+"whole": true,
+"score": 101.3,
+"main": true
+},
+{
+"photo": "4110579522574027",
+"day": "2026-08-19",
+"px": 62,
+"whole": true,
+"score": 41.4,
+"main": true
+}
+],
+"85": [
+{
+"photo": "2369517533555293",
+"day": "2025-12-18",
+"px": 77,
+"whole": true,
+"score": 135.2,
+"main": true
+},
+{
+"photo": "1160684469386879",
+"day": "2025-12-18",
+"px": 99,
+"whole": true,
+"score": 115.1,
+"main": true
+},
+{
+"photo": "1448589463644670",
+"day": "2025-12-18",
+"px": 52,
+"whole": true,
+"score": 93.6,
+"main": true
+},
+{
+"photo": "1423022366029981",
+"day": "2025-12-18",
+"px": 48,
+"whole": true,
+"score": 86.2,
+"main": true
+},
+{
+"photo": "1374413474391964",
+"day": "2025-12-18",
+"px": 46,
+"whole": true,
+"score": 80.9,
+"main": true
+},
+{
+"photo": "1579495639896161",
+"day": "2025-12-18",
+"px": 59,
+"whole": true,
+"score": 48.6,
+"main": true
+}
+],
+"86": [
+{
+"photo": "1689138825523603",
+"day": "2026-08-18",
+"px": 69,
+"whole": true,
+"score": 149.6,
+"main": true
+},
+{
+"photo": "1985264925509949",
+"day": "2026-08-18",
+"px": 55,
+"whole": true,
+"score": 105.6,
+"main": true
+},
+{
+"photo": "1757288195585774",
+"day": "2026-08-18",
+"px": 41,
+"whole": true,
+"score": 85.4,
+"main": true
+},
+{
+"photo": "1707747283666923",
+"day": "2026-08-18",
+"px": 48,
+"whole": true,
+"score": 80.7,
+"main": true
+},
+{
+"photo": "1041746245163306",
+"day": "2026-08-18",
+"px": 42,
+"whole": true,
+"score": 102.5,
+"main": true
+},
+{
+"photo": "1319414453352557",
+"day": "2026-08-18",
+"px": 33,
+"whole": true,
+"score": 59.3,
+"main": true
+}
+],
+"87": [
+{
+"photo": "1954268422064542",
+"day": "2025-08-09",
+"px": 143,
+"whole": true,
+"score": 304.9,
+"main": true
+},
+{
+"photo": "1276089903974375",
+"day": "2025-08-09",
+"px": 149,
+"whole": true,
+"score": 232.9,
+"main": true
+},
+{
+"photo": "2781032625422642",
+"day": "2025-08-09",
+"px": 151,
+"whole": true,
+"score": 215.8,
+"main": true
+}
+],
+"88": [
+{
+"photo": "1313749620071802",
+"day": "2025-11-01",
+"px": 140,
+"whole": true,
+"score": 212.0,
+"main": true
+},
+{
+"photo": "2198224330674913",
+"day": "2025-11-01",
+"px": 133,
+"whole": true,
+"score": 190.1,
+"main": true
+},
+{
+"photo": "24672136595821175",
+"day": "2025-11-01",
+"px": 30,
+"whole": true,
+"score": 93.5,
+"main": true
+},
+{
+"photo": "1538329674186078",
+"day": "2025-11-01",
+"px": 172,
+"whole": false,
+"score": 92.4,
+"main": true
+}
+],
+"89": [
+{
+"photo": "1918478348729548",
+"day": "2025-11-01",
+"px": 282,
+"whole": true,
+"score": 194.3,
+"main": true
+},
+{
+"photo": "2198224330674913",
+"day": "2025-11-01",
+"px": 93,
+"whole": true,
+"score": 106.8,
+"main": true
+},
+{
+"photo": "1505152174141335",
+"day": "2025-11-01",
+"px": 91,
+"whole": true,
+"score": 102.4,
+"main": true
+}
+],
+"90": [
+{
+"photo": "3319761471511535",
+"day": "2025-08-09",
+"px": 109,
+"whole": true,
+"score": 218.0,
+"main": true
+},
+{
+"photo": "24271404375884484",
+"day": "2025-08-09",
+"px": 72,
+"whole": true,
+"score": 188.5,
+"main": true
+},
+{
+"photo": "761260619634030",
+"day": "2025-08-09",
+"px": 65,
+"whole": true,
+"score": 175.9,
+"main": true
+}
+],
+"91": [
+{
+"photo": "2584737011860979",
+"day": "2025-08-09",
+"px": 171,
+"whole": true,
+"score": 246.8,
+"main": true
+},
+{
+"photo": "1504317780913326",
+"day": "2025-08-09",
+"px": 157,
+"whole": true,
+"score": 224.6,
+"main": true
+},
+{
+"photo": "1445958593295518",
+"day": "2025-08-09",
+"px": 183,
+"whole": true,
+"score": 224.1,
+"main": true
+},
+{
+"photo": "3319761471511535",
+"day": "2025-08-09",
+"px": 157,
+"whole": true,
+"score": 205.7,
+"main": true
+},
+{
+"photo": "24271404375884484",
+"day": "2025-08-09",
+"px": 134,
+"whole": true,
+"score": 175.6,
+"main": true
+},
+{
+"photo": "1939327450189767",
+"day": "2025-08-09",
+"px": 159,
+"whole": false,
+"score": 77.7,
+"main": true
+}
+],
+"92": [
+{
+"photo": "1813595859882314",
+"day": "2026-11-06",
+"px": 446,
+"whole": true,
+"score": 433.3,
+"main": true
+},
+{
+"photo": "1095173113508448",
+"day": "2026-11-06",
+"px": 226,
+"whole": true,
+"score": 204.9,
+"main": true
+},
+{
+"photo": "1520805956549760",
+"day": "2026-11-06",
+"px": 188,
+"whole": true,
+"score": 135.3,
+"main": true
+}
+],
+"93": [
+{
+"photo": "1635798328032850",
+"day": "2026-11-06",
+"px": 172,
+"whole": true,
+"score": 205.1,
+"main": true
+},
+{
+"photo": "1102381419219524",
+"day": "2026-11-06",
+"px": 123,
+"whole": true,
+"score": 141.4,
+"main": true
+},
+{
+"photo": "1520805956549760",
+"day": "2026-11-06",
+"px": 332,
+"whole": false,
+"score": 136.3,
+"main": true
+},
+{
+"photo": "2642481906254721",
+"day": "2026-11-06",
+"px": 109,
+"whole": true,
+"score": 128.3,
+"main": true
+},
+{
+"photo": "1626980465562601",
+"day": "2026-11-06",
+"px": 99,
+"whole": true,
+"score": 116.8,
+"main": true
+},
+{
+"photo": "2557124771419804",
+"day": "2026-11-06",
+"px": 99,
+"whole": true,
+"score": 108.1,
+"main": true
+}
+],
+"94": [
+{
+"photo": "1570769500569052",
+"day": "2025-08-09",
+"px": 81,
+"whole": true,
+"score": 176.3,
+"main": true
+},
+{
+"photo": "778706234723148",
+"day": "2025-08-09",
+"px": 77,
+"whole": true,
+"score": 178.0,
+"main": true
+},
+{
+"photo": "1445958593295518",
+"day": "2025-08-09",
+"px": 119,
+"whole": false,
+"score": 105.9,
+"main": true
+}
+],
+"95": [
+{
+"photo": "1354214363234813",
+"day": "2026-06-13",
+"px": 167,
+"whole": true,
+"score": 280.8,
+"main": true
+},
+{
+"photo": "2098366598227504",
+"day": "2026-06-13",
+"px": 153,
+"whole": true,
+"score": 268.8,
+"main": true
+},
+{
+"photo": "1540086341077509",
+"day": "2026-06-13",
+"px": 119,
+"whole": true,
+"score": 230.4,
+"main": true
+},
+{
+"photo": "1920183935351396",
+"day": "2026-06-13",
+"px": 140,
+"whole": true,
+"score": 259.5,
+"main": true
+}
+],
+"96": [
+{
+"photo": "1134575242053719",
+"day": "2025-08-09",
+"px": 113,
+"whole": true,
+"score": 224.9,
+"main": true
+},
+{
+"photo": "1418808152666742",
+"day": "2025-08-09",
+"px": 117,
+"whole": true,
+"score": 207.0,
+"main": true
+},
+{
+"photo": "1978529659351147",
+"day": "2025-08-09",
+"px": 101,
+"whole": true,
+"score": 189.3,
+"main": true
+},
+{
+"photo": "578043601928643",
+"day": "2025-08-09",
+"px": 107,
+"whole": true,
+"score": 184.6,
+"main": true
+},
+{
+"photo": "1106110907515014",
+"day": "2025-08-09",
+"px": 105,
+"whole": true,
+"score": 183.9,
+"main": true
+},
+{
+"photo": "1799791240886101",
+"day": "2025-08-09",
+"px": 106,
+"whole": true,
+"score": 165.0,
+"main": true
+}
+],
+"97": [
+{
+"photo": "2234552574065169",
+"day": "2026-08-19",
+"px": 225,
+"whole": true,
+"score": 182.1,
+"main": true
+},
+{
+"photo": "1030380413233532",
+"day": "2026-08-19",
+"px": 105,
+"whole": true,
+"score": 107.1,
+"main": true
+},
+{
+"photo": "1762817531331823",
+"day": "2026-08-19",
+"px": 205,
+"whole": true,
+"score": 160.4,
+"main": true
+}
+],
+"98": [
+{
+"photo": "1088291380785585",
+"day": "2026-07-21",
+"px": 159,
+"whole": true,
+"score": 128.7,
+"main": true
+},
+{
+"photo": "1540636414214834",
+"day": "2026-07-21",
+"px": 81,
+"whole": true,
+"score": 72.1,
+"main": true
+},
+{
+"photo": "1266519159874819",
+"day": "2026-07-21",
+"px": 73,
+"whole": true,
+"score": 63.8,
+"main": true
+},
+{
+"photo": "1384856010492931",
+"day": "2026-07-21",
+"px": 62,
+"whole": true,
+"score": 53.5,
+"main": true
+},
+{
+"photo": "1739737053730444",
+"day": "2026-07-21",
+"px": 55,
+"whole": true,
+"score": 52.7,
+"main": true
+}
+],
+"99": [
+{
+"photo": "773178408988147",
+"day": "2025-08-09",
+"px": 247,
+"whole": true,
+"score": 212.7,
+"main": true
+},
+{
+"photo": "25055014214086405",
+"day": "2025-08-09",
+"px": 163,
+"whole": true,
+"score": 139.9,
+"main": true
+},
+{
+"photo": "1723018321692836",
+"day": "2025-08-09",
+"px": 207,
+"whole": true,
+"score": 211.0,
+"main": true
+}
+],
+"100": [
+{
+"photo": "1134575242053719",
+"day": "2025-08-09",
+"px": 135,
+"whole": true,
+"score": 162.4,
+"main": true
+},
+{
+"photo": "1793044121568280",
+"day": "2025-08-09",
+"px": 165,
+"whole": true,
+"score": 140.6,
+"main": true
+},
+{
+"photo": "1107507131268707",
+"day": "2025-08-09",
+"px": 55,
+"whole": true,
+"score": 102.3,
+"main": true
+}
+],
+"101": [
+{
+"photo": "1425706618982051",
+"day": "2025-12-17",
+"px": 54,
+"whole": true,
+"score": 75.7,
+"main": true
+},
+{
+"photo": "2291224934679687",
+"day": "2025-12-17",
+"px": 47,
+"whole": true,
+"score": 81.0,
+"main": true
+},
+{
+"photo": "1283735433786968",
+"day": "2025-12-17",
+"px": 52,
+"whole": true,
+"score": 46.6,
+"main": true
+}
+],
+"102": [
+{
+"photo": "1061224496394848",
+"day": "2026-08-18",
+"px": 119,
+"whole": true,
+"score": 190.6,
+"main": true
+},
+{
+"photo": "1225542279756264",
+"day": "2026-08-18",
+"px": 56,
+"whole": true,
+"score": 88.9,
+"main": true
+},
+{
+"photo": "1369112021475029",
+"day": "2026-08-18",
+"px": 51,
+"whole": true,
+"score": 64.5,
+"main": true
+}
+],
+"103": [
+{
+"photo": "1162577746195326",
+"day": "2026-11-06",
+"px": 351,
+"whole": true,
+"score": 409.2,
+"main": true
+},
+{
+"photo": "1105005998974717",
+"day": "2026-11-06",
+"px": 222,
+"whole": true,
+"score": 290.9,
+"main": true
+},
+{
+"photo": "1781835483031341",
+"day": "2026-11-06",
+"px": 196,
+"whole": true,
+"score": 263.7,
+"main": true
+},
+{
+"photo": "1446798927520751",
+"day": "2026-11-06",
+"px": 163,
+"whole": true,
+"score": 223.4,
+"main": true
+},
+{
+"photo": "980554251274334",
+"day": "2026-11-06",
+"px": 119,
+"whole": true,
+"score": 167.0,
+"main": true
+},
+{
+"photo": "1716940339994901",
+"day": "2026-11-06",
+"px": 106,
+"whole": true,
+"score": 148.1,
+"main": true
+}
+],
+"104": [
+{
+"photo": "1015843841557405",
+"day": "2026-11-06",
+"px": 464,
+"whole": true,
+"score": 416.5,
+"main": true
+},
+{
+"photo": "1162577746195326",
+"day": "2026-11-06",
+"px": 288,
+"whole": true,
+"score": 333.0,
+"main": true
+},
+{
+"photo": "1386000796721873",
+"day": "2026-11-06",
+"px": 405,
+"whole": true,
+"score": 412.5,
+"main": true
+},
+{
+"photo": "1148064634638364",
+"day": "2026-11-06",
+"px": 363,
+"whole": true,
+"score": 374.8,
+"main": true
+},
+{
+"photo": "1671635981221901",
+"day": "2026-11-06",
+"px": 238,
+"whole": true,
+"score": 305.1,
+"main": true
+},
+{
+"photo": "1105005998974717",
+"day": "2026-11-06",
+"px": 210,
+"whole": false,
+"score": 117.1,
+"main": true
+}
+],
+"105": [
+{
+"photo": "1030347785631981",
+"day": "2025-08-09",
+"px": 367,
+"whole": true,
+"score": 344.0,
+"main": true
+},
+{
+"photo": "4291022401155773",
+"day": "2025-08-09",
+"px": 242,
+"whole": true,
+"score": 226.4,
+"main": true
+},
+{
+"photo": "24135955342692440",
+"day": "2025-08-09",
+"px": 444,
+"whole": false,
+"score": 173.3,
+"main": true
+}
+],
+"106": [
+{
+"photo": "828010083145112",
+"day": "2025-10-29",
+"px": 119,
+"whole": true,
+"score": 218.6,
+"main": true
+},
+{
+"photo": "1125775912871940",
+"day": "2025-10-29",
+"px": 97,
+"whole": true,
+"score": 185.3,
+"main": true
+},
+{
+"photo": "1588537782113283",
+"day": "2025-10-29",
+"px": 70,
+"whole": true,
+"score": 135.6,
+"main": true
+},
+{
+"photo": "1180598267324899",
+"day": "2025-10-29",
+"px": 63,
+"whole": true,
+"score": 128.1,
+"main": true
+}
+],
+"107": [
+{
+"photo": "32878296185151540",
+"day": "2025-12-17",
+"px": 128,
+"whole": true,
+"score": 177.8,
+"main": true
+},
+{
+"photo": "1560964895027216",
+"day": "2025-12-17",
+"px": 119,
+"whole": true,
+"score": 165.1,
+"main": true
+},
+{
+"photo": "2291224934679687",
+"day": "2025-12-17",
+"px": 112,
+"whole": true,
+"score": 152.4,
+"main": true
+},
+{
+"photo": "1283735433786968",
+"day": "2025-12-17",
+"px": 73,
+"whole": true,
+"score": 118.8,
+"main": true
+}
+],
+"108": [
+{
+"photo": "1109551695273874",
+"day": "2026-08-18",
+"px": 179,
+"whole": true,
+"score": 189.8,
+"main": true
+},
+{
+"photo": "3966786103631114",
+"day": "2026-08-18",
+"px": 127,
+"whole": true,
+"score": 129.5,
+"main": true
+},
+{
+"photo": "1590743842561530",
+"day": "2026-08-18",
+"px": 103,
+"whole": true,
+"score": 100.7,
+"main": true
+},
+{
+"photo": "856119617451387",
+"day": "2026-08-18",
+"px": 91,
+"whole": true,
+"score": 89.6,
+"main": true
+}
+],
+"109": [
+{
+"photo": "2386070055539061",
+"day": "2026-11-06",
+"px": 196,
+"whole": true,
+"score": 193.5,
+"main": true
+},
+{
+"photo": "1661729235391729",
+"day": "2026-11-06",
+"px": 177,
+"whole": true,
+"score": 171.8,
+"main": true
+},
+{
+"photo": "1652350719633157",
+"day": "2026-11-06",
+"px": 156,
+"whole": true,
+"score": 132.5,
+"main": true
+},
+{
+"photo": "2259823814797933",
+"day": "2026-11-06",
+"px": 138,
+"whole": true,
+"score": 107.9,
+"main": true
+},
+{
+"photo": "2174738513125854",
+"day": "2026-11-06",
+"px": 202,
+"whole": true,
+"score": 191.3,
+"main": true
+}
+],
+"110": [
+{
+"photo": "1236373801878313",
+"day": "2025-12-17",
+"px": 115,
+"whole": true,
+"score": 164.5,
+"main": true
+},
+{
+"photo": "32878296185151540",
+"day": "2025-12-17",
+"px": 127,
+"whole": true,
+"score": 147.3,
+"main": true
+},
+{
+"photo": "1560964895027216",
+"day": "2025-12-17",
+"px": 111,
+"whole": true,
+"score": 143.5,
+"main": true
+},
+{
+"photo": "2291224934679687",
+"day": "2025-12-17",
+"px": 103,
+"whole": true,
+"score": 119.7,
+"main": true
+},
+{
+"photo": "1542841570332436",
+"day": "2025-12-17",
+"px": 91,
+"whole": true,
+"score": 105.1,
+"main": true
+},
+{
+"photo": "4251070071878186",
+"day": "2025-12-17",
+"px": 91,
+"whole": true,
+"score": 96.1,
+"main": true
+}
+],
+"111": [
+{
+"photo": "4019197271556181",
+"day": "2026-08-19",
+"px": 190,
+"whole": true,
+"score": 176.8,
+"main": true
+},
+{
+"photo": "1077525371634961",
+"day": "2026-08-19",
+"px": 108,
+"whole": true,
+"score": 88.8,
+"main": true
+},
+{
+"photo": "1056043490352355",
+"day": "2026-08-19",
+"px": 215,
+"whole": false,
+"score": 80.0,
+"main": true
+}
+],
+"112": [
+{
+"photo": "1503706064957337",
+"day": "2026-11-06",
+"px": 160,
+"whole": true,
+"score": 167.0,
+"main": true
+},
+{
+"photo": "1134951002350958",
+"day": "2026-11-06",
+"px": 71,
+"whole": true,
+"score": 108.3,
+"main": true
+},
+{
+"photo": "1119838490682301",
+"day": "2026-11-06",
+"px": 63,
+"whole": true,
+"score": 73.1,
+"main": true
+}
+],
+"113": [
+{
+"photo": "2258130381317813",
+"day": "2025-08-09",
+"px": 199,
+"whole": true,
+"score": 242.1,
+"main": true
+},
+{
+"photo": "1127597315877809",
+"day": "2025-08-09",
+"px": 175,
+"whole": true,
+"score": 224.7,
+"main": true
+},
+{
+"photo": "25091453407110030",
+"day": "2025-08-09",
+"px": 85,
+"whole": true,
+"score": 113.2,
+"main": true
+}
+],
+"114": [
+{
+"photo": "37823908907255127",
+"day": "2026-08-18",
+"px": 105,
+"whole": true,
+"score": 164.0,
+"main": true
+},
+{
+"photo": "1771632500698433",
+"day": "2026-08-18",
+"px": 86,
+"whole": true,
+"score": 124.0,
+"main": true
+},
+{
+"photo": "1875823703380326",
+"day": "2026-08-18",
+"px": 63,
+"whole": true,
+"score": 113.3,
+"main": true
+},
+{
+"photo": "1374399750887568",
+"day": "2026-08-18",
+"px": 69,
+"whole": true,
+"score": 99.4,
+"main": true
+},
+{
+"photo": "1029093406610128",
+"day": "2026-08-18",
+"px": 55,
+"whole": true,
+"score": 81.1,
+"main": true
+},
+{
+"photo": "27482440478123237",
+"day": "2026-08-18",
+"px": 56,
+"whole": true,
+"score": 71.0,
+"main": true
+}
+],
+"115": [
+{
+"photo": "2944011045946832",
+"day": "2026-08-18",
+"px": 89,
+"whole": true,
+"score": 105.1,
+"main": true
+},
+{
+"photo": "2957993171210478",
+"day": "2026-08-18",
+"px": 75,
+"whole": true,
+"score": 95.2,
+"main": true
+},
+{
+"photo": "1047186678179164",
+"day": "2026-08-18",
+"px": 60,
+"whole": true,
+"score": 63.4,
+"main": true
+},
+{
+"photo": "1590743842561530",
+"day": "2026-08-18",
+"px": 28,
+"whole": true,
+"score": 32.5,
+"main": true
+}
+],
+"116": [
+{
+"photo": "653274314505410",
+"day": "2025-09-30",
+"px": 168,
+"whole": true,
+"score": 164.6,
+"main": true
+},
+{
+"photo": "4127864227472871",
+"day": "2025-09-30",
+"px": 154,
+"whole": true,
+"score": 121.1,
+"main": true
+},
+{
+"photo": "1208536397769070",
+"day": "2025-09-30",
+"px": 99,
+"whole": true,
+"score": 73.7,
+"main": true
+},
+{
+"photo": "2263275517451206",
+"day": "2025-09-30",
+"px": 66,
+"whole": true,
+"score": 43.3,
+"main": true
+}
+],
+"117": [
+{
+"photo": "1631061181183593",
+"day": "2025-08-09",
+"px": 202,
+"whole": true,
+"score": 271.9,
+"main": true
+}
+],
+"118": [
+{
+"photo": "656114713550487",
+"day": "2025-08-09",
+"px": 148,
+"whole": true,
+"score": 209.9,
+"main": true
+},
+{
+"photo": "1099477515617855",
+"day": "2025-08-09",
+"px": 127,
+"whole": true,
+"score": 204.3,
+"main": true
+},
+{
+"photo": "1763488771225153",
+"day": "2025-08-09",
+"px": 123,
+"whole": false,
+"score": 80.8,
+"main": true
+}
+],
+"119": [
+{
+"photo": "1763488771225153",
+"day": "2025-08-09",
+"px": 129,
+"whole": true,
+"score": 246.1,
+"main": true
+},
+{
+"photo": "24111568755205364",
+"day": "2025-08-09",
+"px": 123,
+"whole": true,
+"score": 244.2,
+"main": true
+},
+{
+"photo": "1099477515617855",
+"day": "2025-08-09",
+"px": 113,
+"whole": true,
+"score": 225.7,
+"main": true
+},
+{
+"photo": "656114713550487",
+"day": "2025-08-09",
+"px": 113,
+"whole": true,
+"score": 180.4,
+"main": true
+}
+],
+"120": [
+{
+"photo": "1712818862718195",
+"day": "2025-10-29",
+"px": 71,
+"whole": true,
+"score": 70.1,
+"main": true
+},
+{
+"photo": "1463773814915269",
+"day": "2025-10-29",
+"px": 38,
+"whole": true,
+"score": 36.6,
+"main": true
+}
+],
+"121": [
+{
+"photo": "1159336552909093",
+"day": "2025-08-09",
+"px": 188,
+"whole": true,
+"score": 334.1,
+"main": true
+},
+{
+"photo": "1089787713251663",
+"day": "2025-08-09",
+"px": 175,
+"whole": true,
+"score": 282.3,
+"main": true
+},
+{
+"photo": "1763488771225153",
+"day": "2025-08-09",
+"px": 173,
+"whole": true,
+"score": 263.8,
+"main": true
+}
+],
+"122": [
+{
+"photo": "1121891220440636",
+"day": "2026-11-06",
+"px": 286,
+"whole": true,
+"score": 266.9,
+"main": true
+},
+{
+"photo": "28863728789943036",
+"day": "2026-11-06",
+"px": 264,
+"whole": true,
+"score": 234.3,
+"main": true
+},
+{
+"photo": "1176624858028894",
+"day": "2026-11-06",
+"px": 159,
+"whole": true,
+"score": 141.6,
+"main": true
+},
+{
+"photo": "1438372365156347",
+"day": "2026-11-06",
+"px": 137,
+"whole": true,
+"score": 106.4,
+"main": true
+},
+{
+"photo": "1848915566456903",
+"day": "2026-11-06",
+"px": 106,
+"whole": true,
+"score": 80.2,
+"main": true
+}
+],
+"123": [
+{
+"photo": "1852134932338767",
+"day": "2025-12-18",
+"px": 126,
+"whole": true,
+"score": 88.2,
+"main": true
+},
+{
+"photo": "1416877643371999",
+"day": "2025-12-18",
+"px": 99,
+"whole": true,
+"score": 65.7,
+"main": true
+}
+],
+"124": [
+{
+"photo": "2205935026496663",
+"day": "2025-08-09",
+"px": 82,
+"whole": true,
+"score": 161.8,
+"main": true
+},
+{
+"photo": "1276231900615530",
+"day": "2025-08-09",
+"px": 64,
+"whole": true,
+"score": 126.0,
+"main": true
+},
+{
+"photo": "813292578028841",
+"day": "2025-08-09",
+"px": 51,
+"whole": true,
+"score": 97.4,
+"main": true
+},
+{
+"photo": "1100827842012239",
+"day": "2025-08-09",
+"px": 41,
+"whole": true,
+"score": 78.8,
+"main": true
+},
+{
+"photo": "731358596535506",
+"day": "2025-08-09",
+"px": 35,
+"whole": true,
+"score": 67.3,
+"main": true
+}
+],
+"125": [
+{
+"photo": "720544793685573",
+"day": "2025-10-29",
+"px": 97,
+"whole": true,
+"score": 197.1,
+"main": true
+},
+{
+"photo": "1154812996095859",
+"day": "2025-10-29",
+"px": 80,
+"whole": true,
+"score": 161.9,
+"main": true
+},
+{
+"photo": "867873799274019",
+"day": "2025-10-29",
+"px": 75,
+"whole": true,
+"score": 145.9,
+"main": true
+},
+{
+"photo": "820068537567626",
+"day": "2025-10-29",
+"px": 65,
+"whole": true,
+"score": 124.8,
+"main": true
+},
+{
+"photo": "1535391334334678",
+"day": "2025-10-29",
+"px": 63,
+"whole": true,
+"score": 115.9,
+"main": true
+}
+],
+"126": [
+{
+"photo": "1299599075235875",
+"day": "2025-10-29",
+"px": 609,
+"whole": true,
+"score": 334.7,
+"main": true
+},
+{
+"photo": "1154812996095859",
+"day": "2025-10-29",
+"px": 401,
+"whole": true,
+"score": 164.9,
+"main": true
+},
+{
+"photo": "820068537567626",
+"day": "2025-10-29",
+"px": 319,
+"whole": true,
+"score": 117.6,
+"main": true
+}
+],
+"127": [
+{
+"photo": "28011504921874728",
+"day": "2026-08-18",
+"px": 165,
+"whole": true,
+"score": 249.3,
+"main": true
+},
+{
+"photo": "1367583935443779",
+"day": "2026-08-18",
+"px": 209,
+"whole": true,
+"score": 244.0,
+"main": true
+},
+{
+"photo": "4713149465575079",
+"day": "2026-08-18",
+"px": 209,
+"whole": false,
+"score": 99.6,
+"main": true
+}
+],
+"128": [
+{
+"photo": "1827836765248843",
+"day": "2026-07-21",
+"px": 125,
+"whole": true,
+"score": 171.5,
+"main": true
+},
+{
+"photo": "978544435233855",
+"day": "2026-07-21",
+"px": 100,
+"whole": true,
+"score": 141.1,
+"main": true
+},
+{
+"photo": "2045996796303312",
+"day": "2026-07-21",
+"px": 106,
+"whole": true,
+"score": 138.7,
+"main": true
+},
+{
+"photo": "1681965776252330",
+"day": "2026-07-21",
+"px": 98,
+"whole": false,
+"score": 53.0,
+"main": true
+},
+{
+"photo": "1922234239111125",
+"day": "2026-07-21",
+"px": 73,
+"whole": true,
+"score": 100.4,
+"main": true
+},
+{
+"photo": "1726890425289732",
+"day": "2026-07-21",
+"px": 106,
+"whole": false,
+"score": 66.5,
+"main": true
+}
+],
+"129": [
+{
+"photo": "1483589039483653",
+"day": "2025-08-09",
+"px": 30,
+"whole": true,
+"score": 35.9,
+"main": true
+}
+],
+"130": [
+{
+"photo": "1297021949058543",
+"day": "2026-08-18",
+"px": 269,
+"whole": true,
+"score": 229.0,
+"main": true
+},
+{
+"photo": "1983576275694077",
+"day": "2026-08-18",
+"px": 175,
+"whole": true,
+"score": 163.7,
+"main": true
+},
+{
+"photo": "1070314789292377",
+"day": "2026-08-18",
+"px": 220,
+"whole": true,
+"score": 212.2,
+"main": true
+}
+],
+"131": [
+{
+"photo": "1321623295767173",
+"day": "2025-10-29",
+"px": 56,
+"whole": true,
+"score": 66.8,
+"main": true
+},
+{
+"photo": "1872059063694348",
+"day": "2025-10-29",
+"px": 32,
+"whole": true,
+"score": 38.6,
+"main": true
+},
+{
+"photo": "720544793685573",
+"day": "2025-10-29",
+"px": 24,
+"whole": true,
+"score": 28.2,
+"main": true
+}
+]
+}
