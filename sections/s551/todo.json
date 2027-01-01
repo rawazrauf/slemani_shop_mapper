@@ -16,6 +16,60 @@
  ],
  "last": [
   {
+   "way": 1599152158,
+   "since": "2027-01-01T09:34:30Z",
+   "text": "Join R10 to R11",
+   "more": "The gap is about 0.9 m. Drag R10's corner onto R11's corner until it snaps."
+  },
+  {
+   "way": 1599152160,
+   "since": "2027-01-01T09:34:30Z",
+   "text": "Join R12 (Raman) to R11, and add its floors",
+   "more": "The gap is about 0.4 m. Floors: The preparation guessed 2. Check it on the photo."
+  },
+  {
+   "way": 1599152162,
+   "since": "2027-01-01T09:34:30Z",
+   "text": "Join R16 to R17 (Suli Design)",
+   "more": "The walls touch but share no corner. Drag R16's corner onto R17's wall until it snaps."
+  },
+  {
+   "way": 1599152167,
+   "since": "2027-01-01T09:34:30Z",
+   "text": "Join R29 (Shahla) to R30 (B-post)",
+   "more": "The gap is about 1.1 m. Drag R29's corner onto R30's corner until it snaps."
+  },
+  {
+   "way": 1599152151,
+   "since": "2027-01-01T09:34:30Z",
+   "text": "L7: add the number of floors (building:levels)",
+   "more": "The preparation guessed 2. Check it on the photo."
+  },
+  {
+   "way": 1599152152,
+   "since": "2027-01-01T09:34:30Z",
+   "text": "L9: add the number of floors (building:levels)",
+   "more": "The preparation guessed 2. Check it on the photo."
+  },
+  {
+   "way": 1599152153,
+   "since": "2027-01-01T09:34:30Z",
+   "text": "L11: add the number of floors (building:levels)",
+   "more": "The preparation guessed 1. Check it on the photo."
+  },
+  {
+   "way": 1599152156,
+   "since": "2027-01-01T09:34:30Z",
+   "text": "R4: add the number of floors (building:levels)",
+   "more": "The preparation guessed 3. Check it on the photo."
+  },
+  {
+   "way": 1599152157,
+   "since": "2027-01-01T09:34:30Z",
+   "text": "R7: add the number of floors (building:levels)",
+   "more": "The preparation guessed 2. Check it on the photo."
+  },
+  {
    "node": 14071001201,
    "since": "2026-12-31T12:28:00Z",
    "text": "Power Petrol: a second point for the same fuel station?",
