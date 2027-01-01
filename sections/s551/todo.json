@@ -22,22 +22,10 @@
    "more": "It went up without one. The sign hangs on the roof; if the shop is at street level, add level=0."
   },
   {
-   "way": 1599152158,
-   "since": "2027-01-01T09:34:30Z",
-   "text": "Join R10 to R11",
-   "more": "The gap is about 0.9 m. Drag R10's corner onto R11's corner until it snaps."
-  },
-  {
    "way": 1599152160,
    "since": "2027-01-01T10:02:00Z",
    "text": "R12 (Raman): add the number of floors (building:levels)",
    "more": "The preparation guessed 2. Check it on the photo."
-  },
-  {
-   "way": 1599152162,
-   "since": "2027-01-01T09:34:30Z",
-   "text": "Join R16 to R17 (Suli Design)",
-   "more": "The walls touch but share no corner. Drag R16's corner onto R17's wall until it snaps."
   },
   {
    "way": 1599152167,
