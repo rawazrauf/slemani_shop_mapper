@@ -41,5 +41,6 @@ if "solve" in sys.argv[2:]: solve(); sys.exit()
 if "save" in sys.argv[2:]: save(sorted(glob.glob(W + "/[lr][0-9]"))); sys.exit()
 assert os.path.exists(CJ), f"{CJ} is missing: start the job \"front photos\" with \"{sid[1:]} solve\" on GitHub, or run this with \"solve\""
 C = json.load(open(CJ)); ids = {i[0] for p in C.values() for q in p.values() for i in q["photos"]}; gone = [i for i in ids if not os.path.exists(f"{PH}/{i}.jpg")]; assert not gone, f"{len(gone)} photos of cameras.json aren't in {PH}"
+subprocess.run([py, "check_drives.py", sid, PH])           # an alarm only: if it fails, the picture is made all the same
 for side in ("left", "right"): sh(f"{py} front_strip.py {sid} {side} {PH}")
 print(f"RESULT: made in {time.time() - t0:.0f} s. Now look at every picture in {W}/look/ and compare the fronts with the yellow boxes.")

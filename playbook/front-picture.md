@@ -23,7 +23,9 @@ python3 front_picture.py s198
 ```
 If your commands are cut off after some minutes, run one side at a time in the background: `nohup python3 front_strip.py s198 left /tmp/photos > left.log &`.
 
-It prints one line for each solved piece of a drive: its name, such as `l2 0`, and the metres it covers.
+First it compares Mapillary's positions with the camera's own GPS, one line for each drive (`l2` is the pieces `l2/0`, `l2/1` and so on). **ALONG or ACROSS: start with that drive in step 3**, before you pin any wall; `check_drives.py` explains both at its top. "Fine" proves nothing, so look all the same.
+
+Then it prints one line for each solved piece of a drive: its name, such as `l2 0`, and the metres it covers.
 
 ## 2. Look at every picture in `/tmp/f_s198/look/`
 Seven per side, 80 m each, with some overlap. Open each one.

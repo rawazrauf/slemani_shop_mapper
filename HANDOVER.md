@@ -65,6 +65,7 @@ Lay the names beside enlarged signs from the full photos, letter by letter. The 
 
 ## Traps we fell into
 - **Mapillary's positions can lie 30 m beside the road (31 Dec 2026, section 551).** Street picture and outlines were both wrong and every check said "complete". Repair: `lane` in `pins.json`. Before trusting a row of outlines, triangulate two or three corners and compare them with the roofs.
+- **`check_drives.py` warns of that since 1 Jan 2027,** at the start of `front_picture.py`: it compares Mapillary's positions with the camera's own GPS, drive by drive, in a second and without looking at a picture. On the finished sections it names the drives that were repaired by hand in 551 and 588 (588 r2: says +40, by hand +42) and calls 468 fine. It missed 588 r1 (14 m). Its limits were set on the same sections, so 128 and 603 (both "fine") are its first real test. The dashcam's GPS lags 0.1 to 1.8 s behind the picture, so never take positions from the GPS alone.
 - **In a fresh clone `git fetch origin tools` doesn't move `origin/tools`,** because the clone knows only `main`. Use `git fetch origin +refs/heads/tools:refs/remotes/origin/tools`. On 30 Dec a commit was built on an old state that way.
 - **Never put a comment in the middle of a long line of code:** everything behind it is switched off, and nothing says so. Comments go at the end or on a line of their own.
 - Mapillary gives two camera directions. `compass_angle` is the car's and wrong for side windows; use `computed_compass_angle`.
