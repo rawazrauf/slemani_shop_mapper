@@ -17,6 +17,16 @@ if os.environ.get("BOX", "").strip():
     F = [w for w in W if keep & set(t(w))]; u = pts(F); put("osm_now.json", F + [e for i, e in P.items() if i in u or keep & set(t(e))])
     put("osm_streets.json", {"elements": [geo(w) for w in W if "highway" in t(w)]}); put("osm_area.json", {"elements": [geo(w) for w in F] + [e for e in P.values() if keep & set(t(e))]})
     c = collections.Counter(f"{e['type']} {k}" for e in E for k in (e.get("tags") or {}) if k in ("building", "highway", "shop", "amenity", "office", "barrier", "power", "leisure", "landuse", "natural", "man_made", "boundary", "waterway", "healthcare", "tourism"))
+    if re.fullmatch(r"s\d{3}", name):                          # what the mapper left out stands in the tags of our changesets: for sync_left_out.py
+        try:
+            C, end = {}, "2100-01-01T00:00:00Z"
+            for _ in range(5):                                  # OSM gives the newest 100 at a time
+                q = urllib.request.Request(f"https://api.openstreetmap.org/api/0.6/changesets.json?limit=100&bbox={','.join(map(str, b))}&time=2027-01-01T00:00:00Z,{end}", headers={"User-Agent": "slemani-shop-mapper (OSM mapping, github.com/rawazrauf)"})
+                R = json.load(urllib.request.urlopen(q, timeout=60))["changesets"]; C.update({c["id"]: c for c in R})
+                if len(R) < 100: break
+                end = min(c["created_at"] for c in R)
+            put("left_out.json", [{"id": c["id"], "user": c.get("user", ""), "at": c["created_at"], "tags": c["tags"]} for c in C.values() if any(k.startswith("left_out:") for k in c.get("tags") or {})]); print(len(C), "changesets looked at")
+        except Exception as e: print("Left-out lists not read:", type(e).__name__, e)
     print(f"data/around_{name}.json:", len(E), "things in OSM;", dict(c.most_common())); sys.exit()
 req = urllib.request.Request("https://api.openstreetmap.org/api/0.6/map.json?bbox=" + BOX, headers={"User-Agent": "slemani-shop-mapper (OSM mapping, github.com/rawazrauf)"})
 with urllib.request.urlopen(req, timeout=120) as r:
