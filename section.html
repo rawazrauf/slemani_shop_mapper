@@ -374,7 +374,7 @@ function findShops() {
     const p = [e.lat, e.lon], o = osm.filter((x) => within(p, x.ll)).sort((x, y) => polyArea(x.ll.map(xy)) - polyArea(y.ll.map(xy)))[0] || null, b = (o && B.find((x) => x.way === o.id)) || null;
     let side = b ? b.side : "", at = 0;
     const ours = DRAFTS.some((d) => d.name === e.tags.name && Math.hypot((e.lat - d.lat) * 111195, (e.lon - d.lon) * 90400) < 15);   // one of this section's own shops, even past the road line's end
-    for (const { k, F, w } of sides) { const [a, d] = alongAway(F, p); if (b ? k === b.side : Math.sign(across(F, p)) === Math.sign(w) && Math.abs(d) < 60 && (ours || (a > -3 && a < F.w / F.px + 3))) { side = k; at = a; } }
+    for (const { k, F, w } of sides) { const [a, d] = alongAway(F, p); if (b ? k === b.side : Math.sign(across(F, p)) === Math.sign(w) && Math.abs(d) < (ours ? 120 : 60) && (ours || (a > -3 && a < F.w / F.px + 3))) { side = k; at = a; } }
     if (b || side) SH.push({ e, t: e.tags, p, o, b, side, at });
   }
   SH.sort((x, y) => x.side.localeCompare(y.side) || x.at - y.at); if (picked) picked = SH.find((x) => x.e.id === picked.e.id) || null;
