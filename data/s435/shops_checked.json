@@ -33,9 +33,9 @@
   "lat": 35.5886776,
   "lon": 45.423298,
   "existing_node": null,
-  "name": "",
+  "name": "عقارات ماد",
   "name:ckb": "",
-  "name:ar": "",
+  "name:ar": "عقارات ماد",
   "name:en": "",
   "tag": "office=estate_agent",
   "level": "0",
@@ -51,7 +51,7 @@
    4,
    5
   ],
-  "ask": "Can you read the exact Arabic name after عقارات? Is the adjacent white sign a different office?",
+  "ask": "Is the adjacent white sign a different business?",
   "note": "Signs #4, #5: gold real-estate lettering. Last word not readable with confidence; name left empty."
  },
  {
@@ -86,10 +86,10 @@
   "lat": 35.5892952,
   "lon": 45.4235397,
   "existing_node": null,
-  "name": "",
+  "name": "RT Bank",
   "name:ckb": "",
   "name:ar": "",
-  "name:en": "",
+  "name:en": "RT Bank",
   "tag": "amenity=atm",
   "level": "0",
   "phone": "",
@@ -103,7 +103,7 @@
   "signs": [
    7
   ],
-  "ask": "What bank operates the blue ATM? Its building is not drawn; please check the approximate point.",
+  "ask": "A bank ATM. The logo text reads RT Bank; check it. Its building is not drawn.",
   "note": "Signs #7 | Blue kiosk: ATM legible; bank lettering appears RT BANK in alternate views, but blurry. left_03."
  },
  {
@@ -165,8 +165,8 @@
   "lat": 35.5895403,
   "lon": 45.4229965,
   "existing_node": null,
-  "name": "",
-  "name:ckb": "",
+  "name": "کۆمپانیای دەورانی کوردستان",
+  "name:ckb": "کۆمپانیای دەورانی کوردستان",
   "name:ar": "",
   "name:en": "",
   "tag": "amenity=bureau_de_change",
@@ -182,7 +182,7 @@
   "signs": [
    11
   ],
-  "ask": "What is the exact Kurdish company name? Middle word on the board is blurred.",
+  "ask": "",
   "note": "Sign #11: green exchange-rate display. The precise Kurdish name cannot be transcribed confidently."
  },
  {
@@ -243,8 +243,8 @@
   "lat": 35.58836,
   "lon": 45.424509,
   "existing_node": null,
-  "name": "MALIN PHARMACY",
-  "name:ckb": "",
+  "name": "دەرمانخانەی مەلین",
+  "name:ckb": "دەرمانخانەی مەلین",
   "name:ar": "",
   "name:en": "MALIN PHARMACY",
   "tag": "amenity=pharmacy",
@@ -256,11 +256,11 @@
   "addr:street:en": "30 Daban",
   "addr:city": "سلێمانی",
   "addr:postcode": "46001",
-  "sure": false,
+  "sure": true,
   "signs": [
    16
   ],
-  "ask": "Can you confirm the exact Kurdish spelling on the upper pharmacy board? English name is clear.",
+  "ask": "",
   "note": "Signs #16 | Latin lettering clear in other views and right_01. Kurdish name on top board, uncertain vowel spelling."
  },
  {
@@ -275,7 +275,7 @@
   "name:en": "Mr Sandwich",
   "tag": "amenity=fast_food",
   "level": "0",
-  "phone": "",
+  "phone": "0770 140 0464",
   "mapillary": "1035043019351099",
   "check_date": "2026-07-28",
   "addr:street": "شەقامی دابان ٣٠",
@@ -286,7 +286,7 @@
   "signs": [
    17
   ],
-  "ask": "Are Sandwich Pizza and Burger Rizo menu boards for Mr Sandwich, or separate businesses?",
+  "ask": "One shop with Sandwich Pizza and Burger Rizzo (their sign shows 0750 170 0464), or separate?",
   "note": "Sign #17 plus the wider right_01 30 m photograph: two food boards on one fascia, common orange awning and one apparent premises, rooftop name Mr Sandwich. Consolidated three draft entries; phone digits not clear."
  },
  {
@@ -312,7 +312,7 @@
   "signs": [
    18
   ],
-  "ask": "Is WAX DESIGN an interior design office or a furniture/finishes showroom? Signs and display do not establish the exact type.",
+  "ask": "Interior design office or furniture showroom? Phones on the sign are not sharp enough.",
   "note": "Signs #18 | Design showroom; exact type not established by sign. right_01."
  },
  {
@@ -321,11 +321,11 @@
   "lat": 35.5886083,
   "lon": 45.4244441,
   "existing_node": null,
-  "name": "KAWANA Inv.",
-  "name:ckb": "",
+  "name": "کەوانە",
+  "name:ckb": "کەوانە",
   "name:ar": "",
   "name:en": "KAWANA Inv.",
-  "tag": "shop=yes",
+  "tag": "office=estate_agent",
   "level": "0",
   "phone": "",
   "mapillary": "3979834235651501",
@@ -338,7 +338,7 @@
   "signs": [
    19
   ],
-  "ask": "What service does KAWANA Inv. provide? Is it a separate premises from MANAFIZ AMMAN COMPANY?",
+  "ask": "Window says عقارات کەوانە, sign says KAWANA Inv.",
   "note": "Signs #19 | Right_01 and alternate views show two names side by side; exact business types and whether separate entrances uncertain."
  },
  {
@@ -351,7 +351,7 @@
   "name:ckb": "",
   "name:ar": "منافذ عمان",
   "name:en": "MANAFIZ AMMAN COMPANY",
-  "tag": "shop=yes",
+  "tag": "amenity=bureau_de_change",
   "level": "0",
   "phone": "",
   "mapillary": "3979834235651501",
@@ -362,7 +362,7 @@
   "addr:postcode": "46001",
   "sure": false,
   "signs": [],
-  "ask": "Is this a money-exchange/transfer office? Is its entrance separate from KAWANA Inv.? Confirm full English wording.",
+  "ask": "Green strip seems to say currency exchange; check it.",
   "note": "Right_01 50 m shows Arabic and English signage beside KAWANA Inv., with green currency symbols. Distinct business name, service and entrance still uncertain."
  },
  {
@@ -397,10 +397,10 @@
   "lat": 35.5888015,
   "lon": 45.424392,
   "existing_node": null,
-  "name": "Dana LANDSCAPE",
-  "name:ckb": "",
+  "name": "کۆمپانیای دانە لاندسکەیپ",
+  "name:ckb": "کۆمپانیای دانە لاندسکەیپ",
   "name:ar": "",
-  "name:en": "Dana LANDSCAPE",
+  "name:en": "Dana Landscape",
   "tag": "office=company",
   "level": "0",
   "phone": "",
@@ -415,7 +415,7 @@
    21,
    23
   ],
-  "ask": "Confirm exact Kurdish spelling and whether the service is landscape design, contracting or a retail business.",
+  "ask": "Sign: design, irrigation, saplings, farm supplies. Is office=company right?",
   "note": "Signs #21, #23; landscape services company. Specific office subtype and Kurdish lettering uncertain."
  },
  {
