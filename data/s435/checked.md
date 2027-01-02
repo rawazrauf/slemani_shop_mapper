@@ -6,3 +6,4 @@
 - front_report: repeats, seams and black upper sky on towers, school and A to Z: stays, ground floors are visible and the towers are in OSM.
 - front_report: R1 NEW HOUSE not identifiable in the street picture: stays, its point is marked not sure.
 - shops_report: unsure names read again on the sheets and full photos; open questions are on the cards.
+- 2 Jan 2027, outlines laid over Mapbox and Bing: L2, R3, R4, R5 on the right roofs, within about 2 m. L5 and L6 stood half on a parking strip and past the compound wall, and both pictures are older than today's prefabs: taken out for the mapper to draw. R5 widened by up to 2.5 m at the back of its north half.
