@@ -1,4 +1,42 @@
 {
  "title": "Salim Street at Suli Grand",
- "last": []
+ "last": [],
+ "first": [
+  {
+   "way": 1323364272,
+   "since": "2026-12-17T14:12:45Z",
+   "text": "Reshape this one: سەهۆڵەکە",
+   "more": "Not sure: the last 15 m or so of the arm along the side street look like trees and a tarpaulin, not a building. Shorten it if nothing stands there."
+  },
+  {
+   "way": 777726644,
+   "since": "2026-12-17T14:12:45Z",
+   "text": "Reshape this one: تەلاری شان",
+   "more": "It takes in the whole plot, back to the rear street. Cut it down to the tower at the front; the houses behind it are separate buildings. The name is wrong too: the sign on this tower reads تەلاری شان. Mihrako is the hotel three buildings east, way 1323364288."
+  },
+  {
+   "way": 1323364284,
+   "since": "2026-12-17T14:12:45Z",
+   "text": "Reshape this one: 3-storey building with the 3M PPF banner (L13)",
+   "more": "One shape for two buildings. Cut it at the gap about halfway back; the rear half is another building."
+  },
+  {
+   "way": 1323364285,
+   "since": "2026-12-17T14:12:45Z",
+   "text": "Reshape this one: تەلاری فەسماد (L14)",
+   "more": "Not sure: it takes in the whole plot. The satellite picture shows the front building, a long hall and a separate blue roof at the back. Split it if they aren't one building."
+  },
+  {
+   "way": 1323364288,
+   "since": "2026-12-17T14:12:45Z",
+   "text": "Reshape this one: MIHRAKO (L15)",
+   "more": "Not sure: the first 14 m or so at the street look like open ground on the satellite picture, and it takes in several roofs behind. Check where the hotel's front wall is."
+  },
+  {
+   "way": 1165389820,
+   "since": "2026-12-17T14:12:45Z",
+   "text": "Reshape this one: the mosque (L2)",
+   "more": "Not sure: it covers only the western half of the mosque's walled plot. Our outline L2 draws the eastern half, up to side street 103-30. Decide which part is the mosque before you upload L2."
+  }
+ ]
 }
