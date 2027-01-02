@@ -1,4 +1,12 @@
 {
  "title": "Ring Road near Aram Interchange",
- "last": []
+ "last": [],
+ "first": [
+  {
+   "way": 783445444,
+   "since": "2026-12-14T04:36:51Z",
+   "text": "Reshape this one: Sahand Company",
+   "more": "It's a small box on the paving in front. The showroom is the long two-storey building behind it, on the corner of the side street. Draw it at full size and keep the tags."
+  }
+ ]
 }

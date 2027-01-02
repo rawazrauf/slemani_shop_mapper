@@ -1,4 +1,24 @@
 {
  "title": "Ring Road at NIL Mobilya",
- "last": []
+ "last": [],
+ "first": [
+  {
+   "way": 912472076,
+   "since": "2026-12-07T07:06:58Z",
+   "text": "Reshape this one: دیکۆراتی شەماڵ",
+   "more": "One slanting shape lies across several buildings. Cut it down to the Shamal Decor building at the west end. RAK IT and MAX SPORT, east of it, are buildings of their own, for you to draw."
+  },
+  {
+   "way": 871137648,
+   "since": "2026-12-07T07:06:58Z",
+   "text": "Reshape this one: New Generation Movement HeadQuarter",
+   "more": "The tower fits, but the black glass extension on its east side is outside the outline: two building parts (ways 1322351491 and 1322351492) lie beside it. Extend the outline around them, and add a building part with 7 levels for the tower, or 3D hides the tower."
+  },
+  {
+   "way": 912494684,
+   "since": "2026-12-07T07:06:58Z",
+   "text": "Reshape this one: Xnjila & Zhikala Toy Store",
+   "more": "It lies several metres too close to the road, and it's too short at the back. Move the front wall back and take in the whole roof, up to the side street. I can't give the exact metres, because the two satellite pictures lean differently."
+  }
+ ]
 }
