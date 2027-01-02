@@ -1,0 +1,417 @@
+{
+ "read_by": "Gemini",
+ "lean": [
+  1.22,
+  -0.28
+ ],
+ "lean_note": "Measured on east side wall strips of LONDON (5 fl, ~5 m), Tofiq Halwachi (6 fl, ~9 m), and Khanzad Hotel (7 fl, ~9 m) along Salim Street (~1.25 m/floor ESE).",
+ "blocks": [
+  {
+   "side": "left",
+   "buildings": [
+    2
+   ],
+   "front": [
+    [
+     26,
+     31
+    ],
+    [
+     45,
+     31
+    ]
+   ],
+   "back": [
+    [
+     26,
+     62
+    ],
+    [
+     45,
+     62
+    ]
+   ],
+   "walls": [
+    26,
+    45
+   ],
+   "note": "Mosque compound (مزگەوتی حاجی جەمال فەرەج ئەفەندی) up to side street 103-30."
+  },
+  {
+   "side": "left",
+   "buildings": [
+    4
+   ],
+   "front": [
+    [
+     53,
+     45
+    ],
+    [
+     70,
+     45
+    ]
+   ],
+   "back": [
+    [
+     53,
+     61
+    ],
+    [
+     70,
+     61
+    ]
+   ],
+   "walls": [
+    53,
+    70
+   ],
+   "note": "کۆمپانیای سەگرمە (2 floors) set back behind front yard wall after side street 103-30."
+  },
+  {
+   "side": "left",
+   "buildings": [
+    16,
+    17
+   ],
+   "front": [
+    [
+     388,
+     38
+    ],
+    [
+     408,
+     37
+    ]
+   ],
+   "back": [
+    [
+     388,
+     54
+    ],
+    [
+     408,
+     57
+    ]
+   ],
+   "walls": [
+    388,
+    398,
+    408
+   ],
+   "note": "SEGA (16, 2 fl) and LONDON (17, 5 fl); LONDON east wall read at roof edge s=408 (bright white strip 408-413 is its east side wall)."
+  },
+  {
+   "side": "left",
+   "buildings": [
+    19,
+    20
+   ],
+   "front": [
+    [
+     431,
+     35
+    ],
+    [
+     466,
+     35
+    ]
+   ],
+   "back": [
+    [
+     431,
+     62
+    ],
+    [
+     453,
+     62
+    ]
+   ],
+   "backs": {
+    "20": 52
+   },
+   "walls": [
+    431,
+    453,
+    466
+   ],
+   "note": "Lonavala/Hayati retail strip (19, checkered roof) and Mali Agha cafe (20, white roof)."
+  },
+  {
+   "side": "left",
+   "buildings": [
+    22
+   ],
+   "front": [
+    [
+     528,
+     32
+    ],
+    [
+     550,
+     32
+    ]
+   ],
+   "back": [
+    [
+     528,
+     52
+    ],
+    [
+     550,
+     52
+    ]
+   ],
+   "walls": [
+    528,
+    550
+   ],
+   "note": "SCCI (5 fl); east wall read at roof edge s=550 before side wall strip."
+  },
+  {
+   "side": "left",
+   "buildings": [
+    24
+   ],
+   "front": [
+    [
+     571,
+     34
+    ],
+    [
+     588,
+     34
+    ]
+   ],
+   "back": [
+    [
+     571,
+     55
+    ],
+    [
+     588,
+     55
+    ]
+   ],
+   "walls": [
+    571,
+    588
+   ],
+   "note": "Khanzad Hotel (7 fl); east wall read at roof edge s=588 before bright white side wall strip 588-597."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    14
+   ],
+   "front": [
+    [
+     433,
+     15
+    ],
+    [
+     447,
+     15
+    ]
+   ],
+   "back": [
+    [
+     433,
+     35
+    ],
+    [
+     447,
+     35
+    ]
+   ],
+   "walls": [
+    433,
+    447
+   ],
+   "note": "Black Zone Barber / Town 17 Hotel (3 fl)."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    19
+   ],
+   "front": [
+    [
+     521,
+     14
+    ],
+    [
+     533,
+     14
+    ]
+   ],
+   "back": [
+    [
+     521,
+     34
+    ],
+    [
+     533,
+     34
+    ]
+   ],
+   "walls": [
+    521,
+    533
+   ],
+   "note": "Mandela bistro (2 fl) immediately east of Tofiq Halwachi."
+  },
+  {
+   "side": "right",
+   "buildings": [
+    23
+   ],
+   "front": [
+    [
+     576,
+     16
+    ],
+    [
+     592,
+     16
+    ]
+   ],
+   "back": [
+    [
+     576,
+     38
+    ],
+    [
+     592,
+     38
+    ]
+   ],
+   "walls": [
+    576,
+    592
+   ],
+   "note": "Bastani Gamesh / Zewe billiards corner building (2 fl) just west of side street at s=593."
+  }
+ ],
+ "own": [
+  {
+   "side": "left",
+   "building": 5,
+   "points": [
+    [
+     70,
+     36
+    ],
+    [
+     88,
+     35
+    ],
+    [
+     95,
+     55
+    ],
+    [
+     70,
+     62
+    ]
+   ],
+   "note": "Castello / Saholaka (2 fl) corner building with angled east facade along Wafayee 21."
+  }
+ ],
+ "later": [],
+ "guess": {
+  "left": [],
+  "right": [
+   16
+  ]
+ },
+ "street": "Salim Street",
+ "between": [
+  {
+   "side": "left",
+   "buildings": [
+    2
+   ],
+   "text": "before side street 103-30"
+  },
+  {
+   "side": "left",
+   "buildings": [
+    4,
+    5
+   ],
+   "text": "between side street 103-30 and Wafayee 21"
+  },
+  {
+   "side": "left",
+   "buildings": [
+    16,
+    17
+   ],
+   "text": "between an unnamed side street and side street 101-68"
+  },
+  {
+   "side": "left",
+   "buildings": [
+    19,
+    20
+   ],
+   "text": "between an unnamed side street and side street 101-68"
+  },
+  {
+   "side": "left",
+   "buildings": [
+    22
+   ],
+   "text": "between side street 101-68 and an unnamed side street"
+  },
+  {
+   "side": "left",
+   "buildings": [
+    24
+   ],
+   "text": "after an unnamed side street"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    14
+   ],
+   "text": "between an unnamed side street and side street 404-6"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    16
+   ],
+   "text": "between an unnamed side street and side street 404-6"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    19
+   ],
+   "text": "after side street 404-6"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    23
+   ],
+   "text": "after side street 404-6"
+  }
+ ],
+ "words": {
+  "left": "north side",
+  "right": "south side",
+  "from": "west"
+ },
+ "remarks": {
+  "L12": "OSM way 777726644 is currently misnamed 'Mihrako Hotel & Spa'; the actual Mihrako Hotel is L15 (OSM way 1323364288).",
+  "R16": "5-story blue-glass building is newer than the Mapbox satellite imagery; outline guessed from its plot boundaries."
+ },
+ "open": [
+  "OSM way 777726644 (L12, تەلاری شان) is misnamed 'Mihrako Hotel & Spa' in OSM; actual Mihrako is L15 (way 1323364288).",
+  "OSM way 912436526 ('oslo' at right 340-365 m) sits along a blank concrete perimeter wall; OSLO is actually on the ground floor of Talary Zarya (R12, way 893395150)."
+ ]
+}

@@ -1,0 +1,1286 @@
+[
+  {
+    "side": "left",
+    "order": 1,
+    "what": "building",
+    "from_m": 0,
+    "to_m": 26,
+    "name": "",
+    "kind": "commercial",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#d5cbb8",
+    "osm_way": 1165389820,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_01"
+    ],
+    "sure": true,
+    "note": "2-story commercial building gutted/under renovation in 2026 (former shops #1-#3 gone)."
+  },
+  {
+    "side": "left",
+    "order": 2,
+    "what": "building",
+    "from_m": 26,
+    "to_m": 45,
+    "name": "مزگەوتی حاجی جەمال فەرەج ئەفەندی",
+    "kind": "yes",
+    "floors": 1,
+    "floors_sure": true,
+    "colour": "#e5e3dc",
+    "osm_way": null,
+    "shops": [
+      4
+    ],
+    "extra": [],
+    "photos": [
+      "left_01"
+    ],
+    "sure": true,
+    "note": "Mosque compound with white perimeter wall and arched gateway."
+  },
+  {
+    "side": "left",
+    "order": 3,
+    "what": "gap",
+    "from_m": 45,
+    "to_m": 58,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_01",
+      "left_02"
+    ],
+    "sure": true,
+    "note": "Side street 103-30 (way 318717927)."
+  },
+  {
+    "side": "left",
+    "order": 4,
+    "what": "building",
+    "from_m": 58,
+    "to_m": 74,
+    "name": "",
+    "kind": "office",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#c8bfa8",
+    "osm_way": null,
+    "shops": [
+      6,
+      9
+    ],
+    "extra": [
+      {
+        "name": "گەمۆ",
+        "tag": "",
+        "floor": "",
+        "sure": true
+      }
+    ],
+    "photos": [
+      "left_02"
+    ],
+    "sure": true,
+    "note": "2-story cream/stone office building (کۆمپانیای سەگرمە) behind front wall; MOJO KURD (#9) and گەمۆ sit on the adjacent corner facade on side street 103-30."
+  },
+  {
+    "side": "left",
+    "order": 5,
+    "what": "building",
+    "from_m": 74,
+    "to_m": 112,
+    "name": "",
+    "kind": "commercial",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#dfd8c8",
+    "osm_way": null,
+    "shops": [
+      8,
+      16
+    ],
+    "extra": [
+      {
+        "name": "نانی بەیانیان",
+        "tag": "amenity=restaurant",
+        "floor": "0",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "left_02"
+    ],
+    "sure": true,
+    "note": "Curved 2-story corner building with Castello REST&BAR upstairs and Saholaka kebab restaurant on ground floor."
+  },
+  {
+    "side": "left",
+    "order": 6,
+    "what": "gap",
+    "from_m": 112,
+    "to_m": 135,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_02",
+      "left_03"
+    ],
+    "sure": true,
+    "note": "Wide side street Wafayee 21 (ways 318717914, 414861837)."
+  },
+  {
+    "side": "left",
+    "order": 7,
+    "what": "gap",
+    "from_m": 135,
+    "to_m": 155,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_03"
+    ],
+    "sure": true,
+    "note": "Walled yard and open parking apron with small white booth before Suli Grand."
+  },
+  {
+    "side": "left",
+    "order": 8,
+    "what": "building",
+    "from_m": 155,
+    "to_m": 210,
+    "name": "SULI GRAND",
+    "kind": "commercial",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#9e7b56",
+    "osm_way": 1307070825,
+    "shops": [
+      20,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "extra": [
+      {
+        "name": "SMOKE",
+        "tag": "shop=e-cigarette",
+        "floor": "0",
+        "sure": false
+      },
+      {
+        "name": "Men's Fashion",
+        "tag": "shop=clothes",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "Pellini VIP Boutique",
+        "tag": "shop=clothes",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "Fast Food",
+        "tag": "amenity=fast_food",
+        "floor": "0",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "left_03",
+      "left_04"
+    ],
+    "sure": true,
+    "note": "Large curved 2-story commercial/dining complex with brown wood upper fascia."
+  },
+  {
+    "side": "left",
+    "order": 9,
+    "what": "gap",
+    "from_m": 210,
+    "to_m": 220,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_04"
+    ],
+    "sure": true,
+    "note": "Side street Badirkhan 19 (way 1017530078)."
+  },
+  {
+    "side": "left",
+    "order": 10,
+    "what": "building",
+    "from_m": 220,
+    "to_m": 292,
+    "name": "سەهۆڵەکە",
+    "kind": "retail",
+    "floors": 1,
+    "floors_sure": true,
+    "colour": "#d9ccb4",
+    "osm_way": 1323364272,
+    "shops": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      33,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "extra": [
+      {
+        "name": "مارکێتی",
+        "tag": "shop=convenience",
+        "floor": "0",
+        "sure": false
+      },
+      {
+        "name": "SLEMANY TRAVEL",
+        "tag": "shop=travel_agency",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "ڕۆژگوڵ تراڤڵ",
+        "tag": "shop=travel_agency",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "خاوێن",
+        "tag": "",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "تاجی سلێمانی",
+        "tag": "amenity=fast_food",
+        "floor": "0",
+        "sure": true
+      }
+    ],
+    "photos": [
+      "left_04",
+      "left_05"
+    ],
+    "sure": true,
+    "note": "Continuous 1-story retail/food strip topped by large 3M PPF rooftop billboard; matches OSM way 1323364272 (218-292 m)."
+  },
+  {
+    "side": "left",
+    "order": 11,
+    "what": "gap",
+    "from_m": 292,
+    "to_m": 322,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_05",
+      "left_06"
+    ],
+    "sure": true,
+    "note": "Side street (way 1192571967) and fenced parking lot / garage (گەراج) with white-and-blue guard cabin."
+  },
+  {
+    "side": "left",
+    "order": 12,
+    "what": "building",
+    "from_m": 322,
+    "to_m": 338,
+    "name": "تەلاری شان",
+    "kind": "commercial",
+    "floors": 6,
+    "floors_sure": true,
+    "colour": "#5b676d",
+    "osm_way": 777726644,
+    "shops": [
+      43,
+      44
+    ],
+    "extra": [
+      {
+        "name": "",
+        "tag": "leisure=amusement_arcade",
+        "floor": "0",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "left_06"
+    ],
+    "sure": true,
+    "note": "6-story dark-grey glass and cream-striped tower; OSM way 777726644 (313-334 m) is misnamed 'Mihrako Hotel & Spa' (actual Mihrako is at 370-391 m)."
+  },
+  {
+    "side": "left",
+    "order": 13,
+    "what": "building",
+    "from_m": 338,
+    "to_m": 354,
+    "name": "",
+    "kind": "commercial",
+    "floors": 3,
+    "floors_sure": true,
+    "colour": "#d8cfb8",
+    "osm_way": 1323364284,
+    "shops": [
+      45
+    ],
+    "extra": [
+      {
+        "name": "پاشا فۆن",
+        "tag": "shop=mobile_phone",
+        "floor": "0",
+        "sure": true
+      }
+    ],
+    "photos": [
+      "left_06"
+    ],
+    "sure": true,
+    "note": "3-story cream arched-window commercial building behind large 3M PPF banner."
+  },
+  {
+    "side": "left",
+    "order": 14,
+    "what": "building",
+    "from_m": 354,
+    "to_m": 370,
+    "name": "تەلاری فەسماد",
+    "kind": "commercial",
+    "floors": 3,
+    "floors_sure": true,
+    "colour": "#a8b2ba",
+    "osm_way": 1323364285,
+    "shops": [
+      47
+    ],
+    "extra": [],
+    "photos": [
+      "left_06",
+      "left_07"
+    ],
+    "sure": true,
+    "note": "3-story grey-blue aluminum-clad commercial building (FASMAD BUILDING on roof)."
+  },
+  {
+    "side": "left",
+    "order": 15,
+    "what": "building",
+    "from_m": 370,
+    "to_m": 391,
+    "name": "MIHRAKO",
+    "kind": "hotel",
+    "floors": 5,
+    "floors_sure": true,
+    "colour": "#6d8a84",
+    "osm_way": 1323364288,
+    "shops": [
+      48,
+      49
+    ],
+    "extra": [],
+    "photos": [
+      "left_07"
+    ],
+    "sure": true,
+    "note": "5-story curved green-glass and brown-brick hotel (MIHRAKO **** Rest & Café / Wok House); OSM way 1323364288 (368-389 m)."
+  },
+  {
+    "side": "left",
+    "order": 16,
+    "what": "building",
+    "from_m": 391,
+    "to_m": 401,
+    "name": "",
+    "kind": "commercial",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#9ea4a8",
+    "osm_way": null,
+    "shops": [
+      50
+    ],
+    "extra": [],
+    "photos": [
+      "left_07"
+    ],
+    "sure": true,
+    "note": "2-story grey building housing SEGA PlayStation center."
+  },
+  {
+    "side": "left",
+    "order": 17,
+    "what": "building",
+    "from_m": 401,
+    "to_m": 422,
+    "name": "LONDON",
+    "kind": "commercial",
+    "floors": 5,
+    "floors_sure": true,
+    "colour": "#c9bfa8",
+    "osm_way": null,
+    "shops": [
+      52,
+      53
+    ],
+    "extra": [],
+    "photos": [
+      "left_07",
+      "left_08"
+    ],
+    "sure": true,
+    "note": "5-story beige stone-clad tower with Big Ben clock facade (LONDON / ELEGANCE MEN) and عباس sweets kiosk in front."
+  },
+  {
+    "side": "left",
+    "order": 18,
+    "what": "gap",
+    "from_m": 422,
+    "to_m": 432,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_08"
+    ],
+    "sure": true,
+    "note": "Short fenced yard with white arched gates between LONDON and Lonavala mini market."
+  },
+  {
+    "side": "left",
+    "order": 19,
+    "what": "building",
+    "from_m": 432,
+    "to_m": 456,
+    "name": "",
+    "kind": "retail",
+    "floors": 1,
+    "floors_sure": true,
+    "colour": "#4a4640",
+    "osm_way": null,
+    "shops": [
+      56,
+      57
+    ],
+    "extra": [
+      {
+        "name": "VIOLET",
+        "tag": "amenity=cafe",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "شەربەتی هەناری",
+        "tag": "amenity=cafe",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "کەبابخانەی جارانی شار",
+        "tag": "amenity=restaurant",
+        "floor": "0",
+        "sure": true
+      }
+    ],
+    "photos": [
+      "left_08"
+    ],
+    "sure": true,
+    "note": "1-story dark-fronted row of shops (Lonavala VIP, Violet, Jarani Shar, Hayati)."
+  },
+  {
+    "side": "left",
+    "order": 20,
+    "what": "building",
+    "from_m": 456,
+    "to_m": 478,
+    "name": "",
+    "kind": "commercial",
+    "floors": 1,
+    "floors_sure": true,
+    "colour": "#e6e2da",
+    "osm_way": null,
+    "shops": [
+      60
+    ],
+    "extra": [],
+    "photos": [
+      "left_08"
+    ],
+    "sure": true,
+    "note": "White 1-story corner cafe building (کافتریای ماڵی ئاغا)."
+  },
+  {
+    "side": "left",
+    "order": 21,
+    "what": "gap",
+    "from_m": 478,
+    "to_m": 530,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [
+      {
+        "name": "SAN COFFEE",
+        "tag": "amenity=cafe",
+        "floor": "0",
+        "sure": true
+      }
+    ],
+    "photos": [
+      "left_09"
+    ],
+    "sure": true,
+    "note": "Open paved plaza with wooden SAN COFFEE kiosk (~490 m), domed kiosk (~510 m), and side street 101-68 (way 414948740)."
+  },
+  {
+    "side": "left",
+    "order": 22,
+    "what": "building",
+    "from_m": 530,
+    "to_m": 568,
+    "name": "SULAIMANY CHAMBER OF COMMERCE & INDUSTRY",
+    "kind": "office",
+    "floors": 5,
+    "floors_sure": true,
+    "colour": "#c4b078",
+    "osm_way": null,
+    "shops": [
+      64,
+      65
+    ],
+    "extra": [],
+    "photos": [
+      "left_09",
+      "left_10"
+    ],
+    "sure": true,
+    "note": "5-story gold-stone and red-framed glass office building (SCCI)."
+  },
+  {
+    "side": "left",
+    "order": 23,
+    "what": "gap",
+    "from_m": 568,
+    "to_m": 578,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_10"
+    ],
+    "sure": true,
+    "note": "Fenced side street / alley (way 1442255743) between SCCI and Khanzad Hotel."
+  },
+  {
+    "side": "left",
+    "order": 24,
+    "what": "building",
+    "from_m": 578,
+    "to_m": 608,
+    "name": "هۆتێل خانزاد",
+    "kind": "hotel",
+    "floors": 7,
+    "floors_sure": true,
+    "colour": "#d8d4cc",
+    "osm_way": null,
+    "shops": [
+      70
+    ],
+    "extra": [],
+    "photos": [
+      "left_10"
+    ],
+    "sure": true,
+    "note": "7-story light-grey hotel tower (KHANZAD HOTEL) at the end of the section."
+  },
+  {
+    "side": "right",
+    "order": 1,
+    "what": "building",
+    "from_m": 0,
+    "to_m": 20,
+    "name": "Erbil Bank for Investment and Finance",
+    "kind": "commercial",
+    "floors": 9,
+    "floors_sure": true,
+    "colour": "#9e988e",
+    "osm_way": 776930677,
+    "shops": [
+      72
+    ],
+    "extra": [],
+    "photos": [
+      "right_01"
+    ],
+    "sure": true,
+    "note": "9-story beige/brown office and bank tower on corner."
+  },
+  {
+    "side": "right",
+    "order": 2,
+    "what": "building",
+    "from_m": 20,
+    "to_m": 34,
+    "name": "Talary Brwa",
+    "kind": "commercial",
+    "floors": 6,
+    "floors_sure": true,
+    "colour": "#8c8c8e",
+    "osm_way": 1542822456,
+    "shops": [
+      75,
+      76
+    ],
+    "extra": [
+      {
+        "name": "بانکی موسل",
+        "tag": "amenity=bank",
+        "floor": "0",
+        "sure": true
+      }
+    ],
+    "photos": [
+      "right_01"
+    ],
+    "sure": true,
+    "note": "6-story grey commercial building with red window trim; Mosul Bank on ground floor, Royal Design and Golden King real estate on floor 1."
+  },
+  {
+    "side": "right",
+    "order": 3,
+    "what": "building",
+    "from_m": 34,
+    "to_m": 50,
+    "name": "",
+    "kind": "house",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#d4b89e",
+    "osm_way": 777748802,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_01"
+    ],
+    "sure": true,
+    "note": "2-story peach/tan residential house behind trees and black gate."
+  },
+  {
+    "side": "right",
+    "order": 4,
+    "what": "gap",
+    "from_m": 50,
+    "to_m": 64,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_01",
+      "right_02"
+    ],
+    "sure": true,
+    "note": "Side street 406-2 (way 415025550)."
+  },
+  {
+    "side": "right",
+    "order": 5,
+    "what": "building",
+    "from_m": 64,
+    "to_m": 130,
+    "name": "",
+    "kind": "commercial",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#b8b4aa",
+    "osm_way": 1525063865,
+    "shops": [
+      81,
+      82,
+      83,
+      86,
+      88,
+      89
+    ],
+    "extra": [
+      {
+        "name": "ئاسیا فۆن",
+        "tag": "shop=mobile_phone",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "DINAM Advertising",
+        "tag": "office=advertising_agency",
+        "floor": "1",
+        "sure": true
+      },
+      {
+        "name": "",
+        "tag": "shop=alcohol",
+        "floor": "0",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "right_02",
+      "right_03"
+    ],
+    "sure": true,
+    "note": "2-story commercial strip (exchanges, pharmacy, Zanko Brand optician, Shari Salim real estate on corner); matches OSM way 1525063865."
+  },
+  {
+    "side": "right",
+    "order": 6,
+    "what": "gap",
+    "from_m": 130,
+    "to_m": 196,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [
+      94
+    ],
+    "extra": [],
+    "photos": [
+      "right_03",
+      "right_04"
+    ],
+    "sure": true,
+    "note": "Open terraced edge with VIM Foundation billboards, side streets (ways 318808300, 859879666), and SLEMANI KIOSK (#94)."
+  },
+  {
+    "side": "right",
+    "order": 7,
+    "what": "building",
+    "from_m": 196,
+    "to_m": 248,
+    "name": "سالم مۆڵ",
+    "kind": "commercial",
+    "floors": 4,
+    "floors_sure": true,
+    "colour": "#7c8c96",
+    "osm_way": 893395151,
+    "shops": [
+      92,
+      93,
+      96,
+      102
+    ],
+    "extra": [
+      {
+        "name": "القيصر",
+        "tag": "shop=clothes",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "MUNCHEN SPORT",
+        "tag": "shop=sports",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "HERMOSE",
+        "tag": "shop=clothes",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "TAZA",
+        "tag": "shop=clothes",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "Fardo Travel",
+        "tag": "shop=travel_agency",
+        "floor": "0",
+        "sure": true
+      }
+    ],
+    "photos": [
+      "right_04",
+      "right_05"
+    ],
+    "sure": true,
+    "note": "4-story blue-grey glass shopping center (Salim Mall); #92 (Post Directorate) and #93 (Darin Game) sit on the adjacent lower/side facade at its east end."
+  },
+  {
+    "side": "right",
+    "order": 8,
+    "what": "gap",
+    "from_m": 248,
+    "to_m": 256,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_05"
+    ],
+    "sure": true,
+    "note": "Side street 404-12 (way 318791544)."
+  },
+  {
+    "side": "right",
+    "order": 9,
+    "what": "building",
+    "from_m": 256,
+    "to_m": 282,
+    "name": "تەلاری سەید قادر",
+    "kind": "hotel",
+    "floors": 4,
+    "floors_sure": true,
+    "colour": "#d9dad4",
+    "osm_way": 1542824755,
+    "shops": [
+      103,
+      104,
+      107
+    ],
+    "extra": [
+      {
+        "name": "مەیلی تڕاڤڵ",
+        "tag": "shop=travel_agency",
+        "floor": "0",
+        "sure": true
+      }
+    ],
+    "photos": [
+      "right_05"
+    ],
+    "sure": true,
+    "note": "4-story white-and-orange corner building (Talary Sayid Qadir / Dilshad Hotel), with LEGEND on main-road ground floor and Ice/Mayli Travel on side-street face."
+  },
+  {
+    "side": "right",
+    "order": 10,
+    "what": "building",
+    "from_m": 282,
+    "to_m": 318,
+    "name": "تەلاری کارۆخ",
+    "kind": "commercial",
+    "floors": 4,
+    "floors_sure": true,
+    "colour": "#8c9288",
+    "osm_way": 1542824756,
+    "shops": [
+      41,
+      109,
+      112,
+      113,
+      114,
+      115
+    ],
+    "extra": [
+      {
+        "name": "دەرمانخانەی کارۆخ",
+        "tag": "amenity=pharmacy",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "دکتۆر سەروەر باراوی",
+        "tag": "amenity=doctors",
+        "floor": "",
+        "sure": true
+      },
+      {
+        "name": "کۆمپانیای ئەندازە",
+        "tag": "office=company",
+        "floor": "",
+        "sure": true
+      }
+    ],
+    "photos": [
+      "right_05",
+      "right_06"
+    ],
+    "sure": true,
+    "note": "4-story grey stone and green-glass commercial building (Talary Karokh); #41 (FastPay/FIB) was photographed from across the road."
+  },
+  {
+    "side": "right",
+    "order": 11,
+    "what": "gap",
+    "from_m": 318,
+    "to_m": 375,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_06",
+      "right_07"
+    ],
+    "sure": true,
+    "note": "Side street 404-10 (way 301465022) and long concrete perimeter wall with movie posters up to Talary Zarya."
+  },
+  {
+    "side": "right",
+    "order": 12,
+    "what": "building",
+    "from_m": 375,
+    "to_m": 412,
+    "name": "TALARY ZARYA",
+    "kind": "commercial",
+    "floors": 6,
+    "floors_sure": true,
+    "colour": "#6a6e70",
+    "osm_way": 893395150,
+    "shops": [
+      116,
+      117,
+      118
+    ],
+    "extra": [
+      {
+        "name": "OSLO",
+        "tag": "shop=clothes",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "مۆتێل ڕۆدۆس",
+        "tag": "tourism=motel",
+        "floor": "0",
+        "sure": true
+      }
+    ],
+    "photos": [
+      "right_07"
+    ],
+    "sure": true,
+    "note": "6-story dark-glass and stone commercial building (Talary Zarya)."
+  },
+  {
+    "side": "right",
+    "order": 13,
+    "what": "gap",
+    "from_m": 412,
+    "to_m": 422,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_07",
+      "right_08"
+    ],
+    "sure": true,
+    "note": "Narrow lot with large green generator between Talary Zarya and the barber building."
+  },
+  {
+    "side": "right",
+    "order": 14,
+    "what": "building",
+    "from_m": 422,
+    "to_m": 444,
+    "name": "",
+    "kind": "commercial",
+    "floors": 3,
+    "floors_sure": true,
+    "colour": "#d6cfc2",
+    "osm_way": null,
+    "shops": [
+      122,
+      123
+    ],
+    "extra": [
+      {
+        "name": "TOWN 17 HOTEL",
+        "tag": "tourism=hotel",
+        "floor": "1",
+        "sure": true
+      }
+    ],
+    "photos": [
+      "right_08"
+    ],
+    "sure": true,
+    "note": "3-story cream plaster building with Black Zone Barber and Xalifa on ground floor and Town 17 Hotel upstairs."
+  },
+  {
+    "side": "right",
+    "order": 15,
+    "what": "gap",
+    "from_m": 444,
+    "to_m": 456,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_08"
+    ],
+    "sure": true,
+    "note": "Walled lot with graffiti mural."
+  },
+  {
+    "side": "right",
+    "order": 16,
+    "what": "building",
+    "from_m": 456,
+    "to_m": 475,
+    "name": "",
+    "kind": "commercial",
+    "floors": 5,
+    "floors_sure": true,
+    "colour": "#5d7d94",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_08"
+    ],
+    "sure": true,
+    "note": "5-story angular blue-glass and white commercial building, no shop signs visible."
+  },
+  {
+    "side": "right",
+    "order": 17,
+    "what": "gap",
+    "from_m": 475,
+    "to_m": 498,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_08",
+      "right_09"
+    ],
+    "sure": true,
+    "note": "Walled residential compound and side street 404-6 (way 318791561)."
+  },
+  {
+    "side": "right",
+    "order": 18,
+    "what": "building",
+    "from_m": 498,
+    "to_m": 524,
+    "name": "تۆفیق حەلواچی",
+    "kind": "hotel",
+    "floors": 6,
+    "floors_sure": true,
+    "colour": "#d5d8dc",
+    "osm_way": 1542827967,
+    "shops": [
+      124
+    ],
+    "extra": [],
+    "photos": [
+      "right_09"
+    ],
+    "sure": true,
+    "note": "6-story white and blue-glass hotel (Tofiq Halwachi / Halwachy Hotel)."
+  },
+  {
+    "side": "right",
+    "order": 19,
+    "what": "building",
+    "from_m": 524,
+    "to_m": 538,
+    "name": "MANDELA",
+    "kind": "commercial",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#dcd5c8",
+    "osm_way": null,
+    "shops": [
+      127
+    ],
+    "extra": [],
+    "photos": [
+      "right_09"
+    ],
+    "sure": true,
+    "note": "2-story ornate cream-and-blue bistro/cafe building (Mandela)."
+  },
+  {
+    "side": "right",
+    "order": 20,
+    "what": "gap",
+    "from_m": 538,
+    "to_m": 545,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_09"
+    ],
+    "sure": true,
+    "note": "Narrow walled driveway with brown gate between Mandela and Hotel Dilan."
+  },
+  {
+    "side": "right",
+    "order": 21,
+    "what": "building",
+    "from_m": 545,
+    "to_m": 575,
+    "name": "HOTEL DILAN",
+    "kind": "hotel",
+    "floors": 6,
+    "floors_sure": true,
+    "colour": "#5d7382",
+    "osm_way": 1542829227,
+    "shops": [
+      128
+    ],
+    "extra": [
+      {
+        "name": "Lanetwork",
+        "tag": "shop=electronics",
+        "floor": "0",
+        "sure": true
+      }
+    ],
+    "photos": [
+      "right_10"
+    ],
+    "sure": true,
+    "note": "6-story blue-glass and orange-accented hotel tower (Hotel Dilan) with Lanetwork/dahua electronics shop."
+  },
+  {
+    "side": "right",
+    "order": 22,
+    "what": "gap",
+    "from_m": 575,
+    "to_m": 586,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_10"
+    ],
+    "sure": true,
+    "note": "Garden wall and side street between Hotel Dilan and the Bastani Gamesh corner building."
+  },
+  {
+    "side": "right",
+    "order": 23,
+    "what": "building",
+    "from_m": 586,
+    "to_m": 603,
+    "name": "",
+    "kind": "commercial",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#e4e2dc",
+    "osm_way": null,
+    "shops": [],
+    "extra": [
+      {
+        "name": "بستنی گامێش",
+        "tag": "amenity=ice_cream",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "بلیاردی زێوێ",
+        "tag": "leisure=amusement_arcade",
+        "floor": "1",
+        "sure": true
+      }
+    ],
+    "photos": [
+      "right_10"
+    ],
+    "sure": true,
+    "note": "2-story white corner commercial building (Bastani Gamesh ice cream on ground floor, Zewe billiards upstairs) at the end of the section."
+  }
+]

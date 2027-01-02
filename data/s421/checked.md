@@ -1,0 +1,12 @@
+# s421, checked 2 Jan 2027
+- Outlines laid over Mapbox: on roofs, except R16 (guessed, over a courtyard): taken out, the mapper draws it.
+- front_report: L5 stops short of its east end, R14 and OSM's Talary Karokh differ in length: outlines kept, the mapper can reshape.
+- check_drives named l1, l3, l5: repaired by the preparer with "lane"; both street pictures have no black under a building.
+- check_buildings LOOK lines (narrower than the list, gaps, unused OSM buildings): the mapper judges on the page.
+- The mosque is an area in OpenStreetMap (way 1165389820): no point (L01 taken out).
+- L40 MIHRAKO: OSM has the hotel as an area about 40 m west: question on the card, marked not sure.
+- R38 OSLO (way 912436526) and the shops in Salim Mall (way 893395151): questions on the cards.
+- R49, R50 lie beside an unnamed-type hotel point (6624587585): different places, upper floor and ground floor.
+- L08, L14, L17 share "سولی گراند": shawarma, restaurant and cafe, three places.
+- R48 last seen 2025-08-09: kept, marked not sure.
+- Names: sign cut-outs compared by eye. Phones and shops read from the street pictures: to be checked while the mapper draws.
