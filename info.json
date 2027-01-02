@@ -1,0 +1,802 @@
+[
+ {
+  "id": "924677600686686",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1787155988700,
+  "camera_type": "perspective",
+  "sequence": "LzYy8HxVcJKnsaOCpZ4Qi3",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.45437819,
+    35.58080719
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.453878912673,
+    35.580971957584
+   ]
+  },
+  "computed_compass_angle": 21.658237512239,
+  "compass_angle": 285.7395152647,
+  "computed_rotation": [
+   1.5161520467559,
+   -0.30724803474499,
+   0.28251761521145
+  ],
+  "camera_parameters": [
+   0.34545241233888,
+   -0.099753744412508,
+   0.0085746262233
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "4728519660715891",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1792083573800,
+  "camera_type": "perspective",
+  "sequence": "epcFxU8VmzDNo3QH41CtMR",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.45419498,
+    35.58065566
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.454165801325,
+    35.580637995446
+   ]
+  },
+  "computed_compass_angle": 16.567005709783,
+  "compass_angle": 103.73554474473,
+  "computed_rotation": [
+   1.4743429799759,
+   -0.22448120948778,
+   0.2231062733596
+  ],
+  "camera_parameters": [
+   0.35691651355979,
+   -0.10709870301293,
+   0.0093449989643248
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "715177987643799",
+  "make": "Apple",
+  "model": "iPhone",
+  "width": 4032,
+  "height": 3024,
+  "captured_at": 1762000273093,
+  "camera_type": "perspective",
+  "sequence": "6wGTOlcWMubCQNsDYB37xn",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.455434872337,
+    35.580485861034
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.455416289807,
+    35.580470511905
+   ]
+  },
+  "computed_compass_angle": 19.236866969187,
+  "compass_angle": 20.241513004697,
+  "computed_rotation": [
+   1.3702078702322,
+   -0.21659760269956,
+   0.29894967541137
+  ],
+  "camera_parameters": [
+   0.42963950290918,
+   -0.0037612342593245,
+   0.0012137128106536
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "2632165427196490",
+  "make": "Apple",
+  "model": "iPhone 12 Pro Max",
+  "width": 4032,
+  "height": 3024,
+  "captured_at": 1793689449047,
+  "camera_type": "perspective",
+  "sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.450711912196,
+    35.580755196668
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.450709526405,
+    35.580760346636
+   ]
+  },
+  "computed_compass_angle": 163.02350156186,
+  "compass_angle": 86.21898651123,
+  "computed_rotation": [
+   0.30881004953552,
+   -2.0336233418632,
+   2.0911978775658
+  ],
+  "camera_parameters": [
+   0.8605971920773,
+   -0.00027625297024964,
+   -0.00018121959701731
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "1859036098466802",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1794229522000,
+  "camera_type": "perspective",
+  "sequence": "30GzLpfAM4Uwl9R1vTBkQe",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.4510317,
+    35.5809317
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.451065774271,
+    35.580963821184
+   ]
+  },
+  "computed_compass_angle": 96.293675452376,
+  "compass_angle": 87.92882380508,
+  "computed_rotation": [
+   0.99884833317358,
+   -1.1936658844637,
+   1.3112781003779
+  ],
+  "camera_parameters": [
+   0.41118037139259,
+   -0.11926621147712,
+   0.010414263002682
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "931594709885635",
+  "make": "Apple",
+  "model": "iPhone 12 Pro Max",
+  "width": 4032,
+  "height": 3024,
+  "captured_at": 1793689460044,
+  "camera_type": "perspective",
+  "sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.451994319037,
+    35.580737151941
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.452004450461,
+    35.580784662987
+   ]
+  },
+  "computed_compass_angle": 193.56899380751,
+  "compass_angle": 93.305229187012,
+  "computed_rotation": [
+   0.18852765627474,
+   1.2948241825113,
+   -2.6727068628915
+  ],
+  "camera_parameters": [
+   0.82628223462852,
+   0.0050322892651159,
+   0.0025342500625377
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "1153719677583127",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1794229525600,
+  "camera_type": "perspective",
+  "sequence": "30GzLpfAM4Uwl9R1vTBkQe",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.45168968,
+    35.5809287
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.451722932461,
+    35.580945389094
+   ]
+  },
+  "computed_compass_angle": 101.03166585936,
+  "compass_angle": 91.869939387161,
+  "computed_rotation": [
+   0.9562389392324,
+   -1.2416378471123,
+   1.3793437447359
+  ],
+  "camera_parameters": [
+   0.41118037139259,
+   -0.11926621147712,
+   0.010414263002682
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "2505851563169275",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1782315819635,
+  "camera_type": "perspective",
+  "sequence": "x7rNXzEC3fAmDP0Hoy1Y6J",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.452104106667,
+    35.580931403333
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.452139158443,
+    35.580923060543
+   ]
+  },
+  "computed_compass_angle": 102.28193079802,
+  "compass_angle": 93.573808955012,
+  "computed_rotation": [
+   1.1649307696262,
+   -1.4687041809056,
+   1.2871279280792
+  ],
+  "camera_parameters": [
+   0.44996967119222,
+   -0.14650899795874,
+   0.015279314663103
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "1435723665349663",
+  "make": "Apple",
+  "model": "iPhone 12 Pro Max",
+  "width": 4032,
+  "height": 3024,
+  "captured_at": 1793689465060,
+  "camera_type": "perspective",
+  "sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.452576077483,
+    35.580686027018
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.452562176628,
+    35.580806792192
+   ]
+  },
+  "computed_compass_angle": 186.56024773867,
+  "compass_angle": 95.31950378418,
+  "computed_rotation": [
+   0.088175259792235,
+   1.6206664671716,
+   -2.5702820693627
+  ],
+  "camera_parameters": [
+   0.87285375452937,
+   0.0012088319262521,
+   -0.0005239328306788
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "29381990771489683",
+  "make": "Apple",
+  "model": "iPhone 12 Pro Max",
+  "width": 4032,
+  "height": 3024,
+  "captured_at": 1793689468042,
+  "camera_type": "perspective",
+  "sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.452935427095,
+    35.580645489246
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.452878278365,
+    35.580809674356
+   ]
+  },
+  "computed_compass_angle": 183.36151501794,
+  "compass_angle": 97.367637634277,
+  "computed_rotation": [
+   0.0059182720472505,
+   1.7211663569204,
+   -2.5183885367575
+  ],
+  "camera_parameters": [
+   0.85233434966779,
+   0.00066130605882232,
+   -0.0004404911108266
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "3325108751211611",
+  "make": "Apple",
+  "model": "iPhone 12 Pro Max",
+  "width": 4032,
+  "height": 3024,
+  "captured_at": 1793689479044,
+  "camera_type": "perspective",
+  "sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.454199209765,
+    35.580467078418
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.454237015594,
+    35.580639666262
+   ]
+  },
+  "computed_compass_angle": 206.16912734142,
+  "compass_angle": 102.44681549072,
+  "computed_rotation": [
+   0.38984164345235,
+   1.7051899847671,
+   -2.1588520184876
+  ],
+  "camera_parameters": [
+   0.85340755833911,
+   -0.0036481745089876,
+   -0.00075328940506805
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "2183832285549288",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1792083282300,
+  "camera_type": "perspective",
+  "sequence": "6sukieawH95vyFDznjxIqL",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.45455099,
+    35.5807827
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.45449181434,
+    35.580713124946
+   ]
+  },
+  "computed_compass_angle": 182.52316975989,
+  "compass_angle": 284.26818531737,
+  "computed_rotation": [
+   0.082273894406438,
+   2.2385008436339,
+   -2.188138440405
+  ],
+  "camera_parameters": [
+   0.44015164537343,
+   -0.15380354167437,
+   0.026395762763907
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "4357993241128824",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1787047324633,
+  "camera_type": "perspective",
+  "sequence": "TrR9lZCwzMYnIyOgBu3Kfd",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.4543465,
+    35.580434033333
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.454446333523,
+    35.580548175885
+   ]
+  },
+  "computed_compass_angle": 200.12588166268,
+  "compass_angle": 103.18117219735,
+  "computed_rotation": [
+   0.34627888461616,
+   1.9285249030166,
+   -2.1182895957625
+  ],
+  "camera_parameters": [
+   0.35639920486816,
+   -0.10577298607948,
+   0.0093501267038654
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "1324436405838638",
+  "make": "Apple",
+  "model": "iPhone",
+  "width": 4032,
+  "height": 3024,
+  "captured_at": 1762000160086,
+  "camera_type": "perspective",
+  "sequence": "6wGTOlcWMubCQNsDYB37xn",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.454722348395,
+    35.580536571827
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.454920128567,
+    35.580572770118
+   ]
+  },
+  "computed_compass_angle": 197.04456429083,
+  "compass_angle": 194.88151334451,
+  "computed_rotation": [
+   0.22422411448721,
+   1.7534262652571,
+   -2.2637470151105
+  ],
+  "camera_parameters": [
+   0.46978813554969,
+   -0.0047281942043745,
+   0.0018662262747251
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "29470753679185786",
+  "make": "Apple",
+  "model": "iPhone 12 Pro Max",
+  "width": 4032,
+  "height": 3024,
+  "captured_at": 1793689486050,
+  "camera_type": "perspective",
+  "sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.454890087245,
+    35.580314579737
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.454857752322,
+    35.580373904197
+   ]
+  },
+  "computed_compass_angle": 208.9757516643,
+  "compass_angle": 105.46730041504,
+  "computed_rotation": [
+   0.42659218488855,
+   1.7136734027719,
+   -2.0920418169463
+  ],
+  "camera_parameters": [
+   0.84510418367909,
+   -0.00070062326141784,
+   0.0016133363965667
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "1640782444205069",
+  "make": "Apple",
+  "model": "iPhone 12 Pro Max",
+  "width": 4032,
+  "height": 3024,
+  "captured_at": 1793689488048,
+  "camera_type": "perspective",
+  "sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.455081681168,
+    35.580267233435
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.45502026733,
+    35.580299548273
+   ]
+  },
+  "computed_compass_angle": 209.58621676007,
+  "compass_angle": 105.46730041504,
+  "computed_rotation": [
+   0.44090370144175,
+   1.7230641522562,
+   -2.0760508635658
+  ],
+  "camera_parameters": [
+   0.84510418367909,
+   -0.00070062326141784,
+   0.0016133363965667
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "1171755941941525",
+  "make": "Apple",
+  "model": "iPhone 12 Pro Max",
+  "width": 4032,
+  "height": 3024,
+  "captured_at": 1793689490044,
+  "camera_type": "perspective",
+  "sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.455255358716,
+    35.580209327671
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.455281275869,
+    35.580295567262
+   ]
+  },
+  "computed_compass_angle": 196.91932420941,
+  "compass_angle": 108.52561187744,
+  "computed_rotation": [
+   0.27041186880955,
+   1.7294193411497,
+   -2.3331498539166
+  ],
+  "camera_parameters": [
+   0.83119386539833,
+   -0.0061424470243131,
+   -0.0027866120734198
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "2840130393017076",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1786719679733,
+  "camera_type": "perspective",
+  "sequence": "W0aN6OAJhStsHUoGV1zd4R",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.4552893,
+    35.580255873333
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.455341030395,
+    35.580217437904
+   ]
+  },
+  "computed_compass_angle": 113.21900314121,
+  "compass_angle": 111.20590073913,
+  "computed_rotation": [
+   0.87092485818248,
+   -1.3646778097166,
+   1.5716538805528
+  ],
+  "camera_parameters": [
+   0.66737504802684,
+   -0.34387388737306,
+   0.090544283474915
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "1542452257902776",
+  "make": "none",
+  "model": "none",
+  "width": 3840,
+  "height": 2160,
+  "captured_at": 1792083261933,
+  "camera_type": "perspective",
+  "sequence": "6sukieawH95vyFDznjxIqL",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.455821033333,
+    35.580474
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.455783162999,
+    35.580440802198
+   ]
+  },
+  "computed_compass_angle": 207.9539834843,
+  "compass_angle": 285.84102229447,
+  "computed_rotation": [
+   0.49754129809396,
+   1.9649139892586,
+   -1.9410193096751
+  ],
+  "camera_parameters": [
+   0.44015164537343,
+   -0.15380354167437,
+   0.026395762763907
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ },
+ {
+  "id": "2229925994534915",
+  "make": "Apple",
+  "model": "iPhone 12 Pro Max",
+  "width": 4032,
+  "height": 3024,
+  "captured_at": 1793689498043,
+  "camera_type": "perspective",
+  "sequence": "MoVmlTfUEXh5jSqr9Rk0We",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.456125466879,
+    35.579925111338
+   ]
+  },
+  "computed_geometry": {
+   "type": "Point",
+   "coordinates": [
+    45.45622315988,
+    35.580048355301
+   ]
+  },
+  "computed_compass_angle": 178.24036221828,
+  "compass_angle": 110.57731628418,
+  "computed_rotation": [
+   0.049727641985072,
+   -1.7962607562195,
+   2.5708652732734
+  ],
+  "camera_parameters": [
+   0.86233398344763,
+   0.0014147599378049,
+   0.0010054838089275
+  ],
+  "creator": {
+   "username": "rawaz85",
+   "id": "1706645850736221"
+  }
+ }
+]
