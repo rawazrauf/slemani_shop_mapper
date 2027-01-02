@@ -9,7 +9,13 @@ import collections, contextlib, csv, datetime as dt, glob, gzip, io, json, math,
 from xml.sax.saxutils import quoteattr as qa
 ID, step, *rest = sys.argv[1:]; NO = ID[1:]; SITE = f"shop_mapper/sections/{ID}"; DATA = f"data/{ID}"
 sys.argv = ["x", ID]; G = {}
-with contextlib.redirect_stdout(io.StringIO()): exec(open("check_section.py").read(), G)
+PICK = json.load(open(DATA + "/release.json")) if os.path.exists(DATA + "/release.json") else None      # a section with no prepared buildings (136): the outlines and places are named by hand, from what OSM has along the road
+if PICK:
+    X = json.load(open(f"data/around_{ID}.json")); n = {e["id"]: e for e in X if e["type"] == "node"}; w = {e["id"]: e for e in X if e["type"] == "way"}
+    first = lambda i: n[w[i]["nodes"][0]]
+    G = dict(N=n, W=w, OUT=set(), use={i: f"B{k}" for k, i in enumerate(PICK["buildings"], 1)}, seen=set(PICK["places"]), F=PICK["buildings"], S=PICK["places"], lon0=first(PICK["buildings"][0])["lon"], lat0=first(PICK["buildings"][0])["lat"])
+else:
+    with contextlib.redirect_stdout(io.StringIO()): exec(open("check_section.py").read(), G)
 N, W, use, seen = G["N"], G["W"], G["use"], G["seen"]; pid = lambda T: re.findall(r"\d{12,18}", T.get("mapillary", ""))
 num = lambda w: (use[w["id"]][0], int(re.sub(r"\D", "", use[w["id"]]))); ways = sorted((W[w] for w in use), key=num); shops = sorted((N[i] for i in seen), key=lambda e: e["lon"])
 NOT = sorted(G["OUT"] - set(use.values()))      # left out by the mapper: said in the text, not missing
@@ -104,6 +110,12 @@ Older entries of other mappers nearby aren't included.
 - **Map data:** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
 - **Photos and all pictures made from them:** rawaz85 on [Mapillary](https://www.mapillary.com), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Signs were cut out, enlarged and joined.
 """
+if PICK:      # say what is true here: the entries are OSM's along the road, of several origins, and not all have every tag
+    i, j = body.index("- **", body.index("OpenStreetMap itself")), body.index("- **" + str(len(I)) + " street photos**")
+    body = body[:i] + f"- **{B} buildings** and 3D parts along the road, {nl} of them with number of floors\n- **{S} shops** and other places, {nn} of them named\n" + body[j:]
+    i, j = body.index("An AI prepared"), body.index("## Who did it")
+    body = body[:i] + "An AI read the shop signs from the photos. Rawaz checked them, added to them from local knowledge, drew buildings and cleared out old entries in OpenStreetMap. Not everything here comes from the photos.\n\n" + body[j:]
+    body = body.replace("Older entries of other mappers nearby aren't included.", "Places on the side streets aren't included.")
 open(O + "/notes.md", "w").write(body)
 for d in (D, P):
     open(d + "/README.md", "w").write(f"# Section {NO}: {title}, Slemani (Sulaymaniyah)\n\n" + body); q = shutil.make_archive(d, "zip", O, os.path.basename(d)); assert zipfile.ZipFile(q).testzip() is None; print(os.path.basename(q), round(os.path.getsize(q) / 1e6, 2), "MB")
