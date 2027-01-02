@@ -16,7 +16,7 @@ Every shop street goes through four pairs of hands. Choose the part that suits y
 
 Last updated 2 January 2027.
 
-**In OpenStreetMap so far: 263 buildings and about 500 shops,** on Jamal Erfan Street and five sections of the Ring Road.
+**In OpenStreetMap so far: 265 buildings and about 520 shops,** on Jamal Erfan Street and six sections of the Ring Road.
 
 | Section | Status | Size | Photos (Mapillary) | Preparation | OSM mapping |
 |---|---|---|---|---|---|
@@ -31,7 +31,7 @@ Last updated 2 January 2027.
 | **[435](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=435)**, 30 Daban Street | 🗺️ Ready to map | 4 buildings, 19 shops | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [shadzby](https://github.com/shadzby), checked by Claude | not started |
 | **[752](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=752)**, Ring Road near Aram Interchange | 🗺️ Ready to map | 4 buildings, 7 shops | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [Rawaz](https://github.com/rawazrauf), with Gemini, checked by Claude | not started |
 | **[770](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=770)**, Ring Road at BANNA | 🗺️ Ready to map | 24 buildings, 26 shops | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [Rawaz](https://github.com/rawazrauf), with Gemini, checked by Claude | not started |
-| **[136](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=136)**, Ring Road at ICFT | 🗺️ Ready to map | 11 shops | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [Rawaz](https://github.com/rawazrauf), with Gemini, checked by Claude | not started |
+| **[136](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=136)**, Ring Road at ICFT | ✅ Done | 20 shops and places ([data and photos](https://github.com/rawazrauf/slemani_shop_mapper/releases/tag/section-136)) | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [Rawaz](https://github.com/rawazrauf), with Gemini and Claude | [Rawaz](https://www.openstreetmap.org/user/Rawaz) |
 | **[421](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=421)**, Salim Street at Suli Grand | 🗺️ Ready to map | 12 buildings, 105 shops | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [Rawaz](https://github.com/rawazrauf), with Gemini, checked by Claude | not started |
 | **[684](https://rawazrauf.github.io/slemani_shop_mapper/claim.html?s=684)**, Ring Road at side street 217-60 | 🗺️ Ready to map | 9 buildings, 34 shops | [rawaz85](https://www.mapillary.com/app/user/rawaz85) | [shadzby](https://github.com/shadzby), checked by Claude | not started |
 
