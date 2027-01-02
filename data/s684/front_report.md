@@ -41,3 +41,8 @@ Left weak places: 35–49 black upper image border, 49–66 red foreground struc
 
 ## Review status
 These strips are useful visual references, but the dimensional fit does NOT reach the playbook target of 90% of fronts within 1.5 m. Some fronts are doubled, stretched, hidden or shown in the wrong box; all mismatched yellow boxes are identified above. Mapper must review against the original photos and satellite map, particularly the correct lane of r1 and the 150–180 m join, 328–390 m right, and the fuel site on the left. No outline changes, invented photo content, exact lane guesses, or OSM upload. The automated test checks the presence/geometry of files and reports missing image regions, not visual alignment.
+
+## Made again by Claude, 2 Jan 2027 (counts over everything above for the right side)
+Depth: r1/0 0 and r2/0 -7, because the script's own guesses jumped about. Then the row reads RAK IT, MAX SPORT, flooring shop, Vaillant, as on the satellite pictures.
+Pins, all walls read on the same roofs in Mapbox and Bing and brought to the ground: 92 (west end of Shamal Decor in OSM), 144 and 155 (both walls of the flooring shop), 169 (east wall of Vaillant), 195 (east wall of the blue glass tower), 234 (east wall of Linear Lighting), 357 and 377 (both walls of the NIL tower), 390 and 400 (both walls of Dialux), 438 (east wall of the toy store), 448 (west wall of the white block), 492 (end of the section).
+The side street between 377 and 390 m is stretched; no building stands there.
