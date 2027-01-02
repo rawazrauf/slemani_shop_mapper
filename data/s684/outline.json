@@ -1,0 +1,432 @@
+{
+ "read_by": "",
+ "lean": [
+  -1.87,
+  0.4
+ ],
+ "lean_note": "Measured by Claude on the east wall of the NIL tower in Bing and the same roofs in Mapbox; checked on Vaillant, Dialux, the white block. The walls lie WEST of the roofs here (the preparer's 0.5 m east was the default).",
+ "blocks": [],
+ "own": [
+  {
+   "side": "left",
+   "building": 3,
+   "points": [
+    [
+     327.5,
+     68.5
+    ],
+    [
+     341.8,
+     66.5
+    ],
+    [
+     339.5,
+     38.8
+    ],
+    [
+     322.8,
+     40.4
+    ]
+   ],
+   "note": "Redrawn by Claude, 2 Jan 2027: same roof found in Mapbox and Bing, brought down to the ground with the lean measured in both."
+  },
+  {
+   "side": "left",
+   "building": 6,
+   "points": [
+    [
+     351.0,
+     71.2
+    ],
+    [
+     362.6,
+     71.4
+    ],
+    [
+     361.1,
+     39.4
+    ],
+    [
+     349.2,
+     39.2
+    ]
+   ],
+   "note": "Redrawn by Claude, 2 Jan 2027: same roof found in Mapbox and Bing, brought down to the ground with the lean measured in both."
+  },
+  {
+   "side": "right",
+   "building": 2,
+   "points": [
+    [
+     19.0,
+     38.0
+    ],
+    [
+     28.0,
+     47.0
+    ],
+    [
+     23.0,
+     53.0
+    ],
+    [
+     14.0,
+     44.0
+    ]
+   ],
+   "note": "Redrawn by Claude, 2 Jan 2027: same roof found in Mapbox and Bing, brought down to the ground with the lean measured in both."
+  },
+  {
+   "side": "right",
+   "building": 8,
+   "points": [
+    [
+     167.6,
+     23.3
+    ],
+    [
+     180.2,
+     25.6
+    ],
+    [
+     179.3,
+     41.5
+    ],
+    [
+     162.0,
+     34.0
+    ]
+   ],
+   "note": "Redrawn by Claude, 2 Jan 2027: same roof found in Mapbox and Bing, brought down to the ground with the lean measured in both."
+  },
+  {
+   "side": "right",
+   "building": 13,
+   "points": [
+    [
+     224.0,
+     24.8
+    ],
+    [
+     240.2,
+     26.7
+    ],
+    [
+     234.0,
+     45.0
+    ],
+    [
+     217.3,
+     38.3
+    ]
+   ],
+   "note": "Redrawn by Claude, 2 Jan 2027: same roof found in Mapbox and Bing, brought down to the ground with the lean measured in both."
+  },
+  {
+   "side": "right",
+   "building": 18,
+   "points": [
+    [
+     372.2,
+     25.5
+    ],
+    [
+     382.6,
+     23.1
+    ],
+    [
+     391.5,
+     22.2
+    ],
+    [
+     396.5,
+     40.0
+    ],
+    [
+     376.0,
+     44.2
+    ]
+   ],
+   "note": "Redrawn by Claude, 2 Jan 2027: same roof found in Mapbox and Bing, brought down to the ground with the lean measured in both."
+  },
+  {
+   "side": "right",
+   "building": 20,
+   "points": [
+    [
+     398.1,
+     26.7
+    ],
+    [
+     399.8,
+     24.7
+    ],
+    [
+     402.5,
+     23.5
+    ],
+    [
+     407.9,
+     23.8
+    ],
+    [
+     414.0,
+     42.0
+    ],
+    [
+     404.0,
+     43.5
+    ]
+   ],
+   "note": "Redrawn by Claude, 2 Jan 2027: same roof found in Mapbox and Bing, brought down to the ground with the lean measured in both."
+  },
+  {
+   "side": "right",
+   "building": 21,
+   "points": [
+    [
+     407.9,
+     23.8
+    ],
+    [
+     409.3,
+     23.6
+    ],
+    [
+     415.2,
+     23.4
+    ],
+    [
+     422.0,
+     40.2
+    ],
+    [
+     414.0,
+     42.0
+    ]
+   ],
+   "note": "Redrawn by Claude, 2 Jan 2027: same roof found in Mapbox and Bing, brought down to the ground with the lean measured in both."
+  },
+  {
+   "side": "right",
+   "building": 24,
+   "points": [
+    [
+     455.4,
+     22.8
+    ],
+    [
+     470.1,
+     22.5
+    ],
+    [
+     482.1,
+     23.8
+    ],
+    [
+     492.4,
+     23.8
+    ],
+    [
+     500.8,
+     25.3
+    ],
+    [
+     498.6,
+     29.7
+    ],
+    [
+     469.4,
+     40.9
+    ],
+    [
+     462.7,
+     39.2
+    ]
+   ],
+   "note": "Redrawn by Claude, 2 Jan 2027: same roof found in Mapbox and Bing, brought down to the ground with the lean measured in both."
+  }
+ ],
+ "later": [
+  {
+   "side": "right",
+   "building": 5,
+   "why": "RAK IT front lies within existing way 912472076 named Shamal Decor, whose footprint covers both. Confirm whether to split or keep existing outline."
+  },
+  {
+   "side": "right",
+   "building": 9,
+   "why": "Low restaurant roof not distinguishable from the shadow and adjacent roofs in Mapbox; no defensible outline."
+  },
+  {
+   "side": "right",
+   "building": 11,
+   "why": "Cafe roof concealed by tall shadows/uncertain in old imagery; mapper to locate."
+  },
+  {
+   "side": "right",
+   "building": 27,
+   "why": "The end tower has a very long shadow and the roof extends beyond the grid. Full boundary cannot be confidently read from the supplied extent."
+  },
+  {
+   "side": "left",
+   "building": 4,
+   "why": "Service building behind the fuel station; can't be told from the photos which roof it is."
+  },
+  {
+   "side": "right",
+   "building": 1,
+   "why": "High Smart: the two satellite pictures don't agree on its roof."
+  },
+  {
+   "side": "right",
+   "building": 6,
+   "why": "MAX SPORT: overlaps the older Shamal Decor outline (way 912472076), which has to be split or moved first."
+  },
+  {
+   "side": "right",
+   "building": 7,
+   "why": "Flooring shop between MAX SPORT and Vaillant: edges hidden in shadow."
+  },
+  {
+   "side": "right",
+   "building": 10,
+   "why": "Blue glass tower: still a building site in the satellite pictures."
+  },
+  {
+   "side": "right",
+   "building": 16,
+   "why": "Concept Interiors: wall to Akam not visible from above."
+  },
+  {
+   "side": "right",
+   "building": 17,
+   "why": "Akam Lighting: wall to Concept Interiors not visible from above."
+  },
+  {
+   "side": "right",
+   "building": 25,
+   "why": "Same white building as 24 (Quin Home, sweets): already inside that outline, nothing to draw."
+  }
+ ],
+ "guess": {
+  "left": [
+   3
+  ],
+  "right": [
+   2,
+   8,
+   13,
+   18,
+   20,
+   21,
+   24
+  ]
+ },
+ "street": "Malik Mahmud Ring Road",
+ "between": [
+  {
+   "side": "left",
+   "buildings": [
+    3,
+    4
+   ],
+   "text": "between an unnamed side street and an unnamed side street"
+  },
+  {
+   "side": "left",
+   "buildings": [
+    6
+   ],
+   "text": "between an unnamed side street and an unnamed side street"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    1,
+    2
+   ],
+   "text": "between side street 219-18 and side street 219-20"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "text": "between side street 219-43 and Sirwan"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    13
+   ],
+   "text": "between side street 219-43 and Sirwan"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    16,
+    17,
+    18
+   ],
+   "text": "between side street 217-52 and side street 217-54"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    20,
+    21
+   ],
+   "text": "between side street 217-54 and side street 217-53"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    24,
+    25
+   ],
+   "text": "after side street 217-59"
+  },
+  {
+   "side": "right",
+   "buildings": [
+    27
+   ],
+   "text": "after side street 217-59"
+  }
+ ],
+ "words": {
+  "left": "north side",
+  "right": "south side",
+  "from": "west"
+ },
+ "remarks": {
+  "L3": "Canopy identification uncertain in old imagery.",
+  "L4": "Possible fuel service roof; exact role and depth uncertain.",
+  "R1": "Roof match tentative; start plot angled.",
+  "R2": "Low roof next to main building; confirm actual division.",
+  "R20": "Curved roof identifiable; division against R21 approximate.",
+  "R21": "Possible overlap with existing toy-store outline; check whether to split or adjust that way.",
+  "R24": "Roof boundary against R25 estimated; verify with frontage.",
+  "R25": "Roof boundary against R24 estimated; verify with frontage."
+ },
+ "open": [
+  "Existing OSM footprints for the villas and HQ omitted from newly drawn outlines; rear villa pairs need mapper verification. Northern parks confirmed in imagery.",
+  "Street 219-23 way 246236848 appears displaced into the roof edge at the start; inspect its alignment before uploading. The asphalt in Mapbox is east of the mapped line at this point.",
+  "Central commercial roofs are oblique to the road; uncertain sign-to-roof pairing for R6–R11, especially the low shops in shadow. Do not interpret guesses as checked.",
+  "Villa pairs confirmed as two rows of pitched roofs in Mapbox. Existing OSM ways retained, no new outlines for them.",
+  "The OSM toy store outline 912494684 appears to run across shadow, between the curved roof and the next pale roof. Confirm and adjust existing footprint, not blindly duplicate.",
+  "Satellite shows 217-54 asphalt east of the tall roof edge near R18; the older street centerline intersects the roof. Inspect street alignment before upload."
+ ],
+ "wrong_osm": [
+  246236848,
+  912494684,
+  320966293
+ ]
+}

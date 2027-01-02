@@ -1,0 +1,1002 @@
+[
+  {
+    "side": "left",
+    "order": 1,
+    "what": "gap",
+    "from_m": 0,
+    "to_m": 294,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_01",
+      "left_02",
+      "left_03",
+      "left_04",
+      "left_05"
+    ],
+    "sure": true,
+    "note": "Wooded slope, stone retaining wall and intermittent roadside parking; no discrete road-facing building seen."
+  },
+  {
+    "side": "left",
+    "order": 2,
+    "what": "gap",
+    "from_m": 294,
+    "to_m": 304,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_05",
+      "left_06"
+    ],
+    "sure": true,
+    "note": "German Village entrance and access street; pedimented gateway, not an enclosed building."
+  },
+  {
+    "side": "left",
+    "order": 3,
+    "what": "building",
+    "from_m": 304,
+    "to_m": 318,
+    "name": "",
+    "kind": "roof",
+    "floors": 1,
+    "floors_sure": true,
+    "colour": "#e3d9bf",
+    "osm_way": null,
+    "shops": [],
+    "extra": [
+      {
+        "name": "",
+        "tag": "amenity=fuel",
+        "floor": "0",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "left_05",
+      "left_06"
+    ],
+    "sure": false,
+    "note": "Fuel station canopy; black/red fuel sign unreadable. Exact boundary estimated."
+  },
+  {
+    "side": "left",
+    "order": 4,
+    "what": "building",
+    "from_m": 318,
+    "to_m": 332,
+    "name": "",
+    "kind": "retail",
+    "floors": 1,
+    "floors_sure": false,
+    "colour": "#e5c8a5",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_05",
+      "left_06"
+    ],
+    "sure": false,
+    "note": "Separate low fuel-station service/shop building behind the forecourt, red fascia; connection to canopy uncertain."
+  },
+  {
+    "side": "left",
+    "order": 5,
+    "what": "gap",
+    "from_m": 332,
+    "to_m": 343,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_06"
+    ],
+    "sure": true,
+    "note": "Forecourt / vehicle access between fuel station and showroom."
+  },
+  {
+    "side": "left",
+    "order": 6,
+    "what": "building",
+    "from_m": 343,
+    "to_m": 366,
+    "name": "",
+    "kind": "retail",
+    "floors": 2,
+    "floors_sure": false,
+    "colour": "#d7d9d5",
+    "osm_way": null,
+    "shops": [
+      7
+    ],
+    "extra": [],
+    "photos": [
+      "left_05",
+      "left_06",
+      "left_07"
+    ],
+    "sure": false,
+    "note": "Glass electronics showroom, Samsung/LG brand signs, October scaffold; upper strip may be signage rather than a usable floor."
+  },
+  {
+    "side": "left",
+    "order": 7,
+    "what": "building",
+    "from_m": 366,
+    "to_m": 389,
+    "name": "",
+    "kind": "office",
+    "floors": 7,
+    "floors_sure": false,
+    "colour": "#b6a28e",
+    "osm_way": 871137648,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_06",
+      "left_07"
+    ],
+    "sure": false,
+    "note": "Tall dark-framed red and beige building, with low glass extension; OSM calls it New Generation Movement HeadQuarter; exact upper floor count and extension affiliation to verify."
+  },
+  {
+    "side": "left",
+    "order": 8,
+    "what": "gap",
+    "from_m": 389,
+    "to_m": 441,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_07",
+      "left_08"
+    ],
+    "sure": true,
+    "note": "Double monumental German Village gateway under renovation, driveways and planted/walled setback; no enclosed shop observed."
+  },
+  {
+    "side": "left",
+    "order": 9,
+    "what": "building",
+    "from_m": 441,
+    "to_m": 452,
+    "name": "",
+    "kind": "house",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#e2d3b8",
+    "osm_way": 871138990,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_08"
+    ],
+    "sure": false,
+    "note": "First mapped road-facing villa; rear paired OSM house 871137683 cannot be separately confirmed from the road."
+  },
+  {
+    "side": "left",
+    "order": 10,
+    "what": "building",
+    "from_m": 452,
+    "to_m": 463,
+    "name": "",
+    "kind": "house",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#e3d3b8",
+    "osm_way": 871138992,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_08"
+    ],
+    "sure": false,
+    "note": "Second road-facing villa; rear paired way 871137682 not separately confirmed."
+  },
+  {
+    "side": "left",
+    "order": 11,
+    "what": "building",
+    "from_m": 463,
+    "to_m": 473,
+    "name": "",
+    "kind": "house",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#e0cfb7",
+    "osm_way": 871138991,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_08",
+      "left_09"
+    ],
+    "sure": false,
+    "note": "Third road-facing villa; rear paired way 871137681 not separately confirmed."
+  },
+  {
+    "side": "left",
+    "order": 12,
+    "what": "gap",
+    "from_m": 473,
+    "to_m": 476,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_08",
+      "left_09"
+    ],
+    "sure": true,
+    "note": "Narrow break between groups of villas, exact width uncertain."
+  },
+  {
+    "side": "left",
+    "order": 13,
+    "what": "building",
+    "from_m": 476,
+    "to_m": 487,
+    "name": "",
+    "kind": "house",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#e4cfaf",
+    "osm_way": 871138994,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "left_08",
+      "left_09"
+    ],
+    "sure": false,
+    "note": "Fourth villa; rear paired way 871137680 not separately confirmed."
+  },
+  {
+    "side": "left",
+    "order": 14,
+    "what": "building",
+    "from_m": 487,
+    "to_m": 498,
+    "name": "",
+    "kind": "house",
+    "floors": 2,
+    "floors_sure": true,
+    "colour": "#e6d1b6",
+    "osm_way": 871138993,
+    "shops": [
+      18
+    ],
+    "extra": [],
+    "photos": [
+      "left_08",
+      "left_09"
+    ],
+    "sure": false,
+    "note": "Fifth villa; rear paired way 871137679 not separately confirmed. Older German Nursery sign 18 placed provisionally; neither location nor continued business confirmed in newest photographs; the block goes on."
+  },
+  {
+    "side": "right",
+    "order": 1,
+    "what": "building",
+    "from_m": 0,
+    "to_m": 20,
+    "name": "",
+    "kind": "commercial",
+    "floors": 3,
+    "floors_sure": false,
+    "colour": "#b1aaa0",
+    "osm_way": null,
+    "shops": [
+      19
+    ],
+    "extra": [],
+    "photos": [
+      "right_01"
+    ],
+    "sure": false,
+    "note": "High Smart glass-front building; ground and two upper facade bands, top band could be sign only."
+  },
+  {
+    "side": "right",
+    "order": 2,
+    "what": "building",
+    "from_m": 20,
+    "to_m": 35,
+    "name": "",
+    "kind": "yes",
+    "floors": 1,
+    "floors_sure": false,
+    "colour": "#b4aa92",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_01"
+    ],
+    "sure": false,
+    "note": "Small separate flat-roofed structure next to High Smart; obscured by trees."
+  },
+  {
+    "side": "right",
+    "order": 3,
+    "what": "gap",
+    "from_m": 35,
+    "to_m": 92,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_01",
+      "right_02"
+    ],
+    "sure": true,
+    "note": "Landscaped area, vacant land, side streets and parking; no other discrete frontage visible."
+  },
+  {
+    "side": "right",
+    "order": 4,
+    "what": "building",
+    "from_m": 92,
+    "to_m": 116,
+    "name": "",
+    "kind": "retail",
+    "floors": 2,
+    "floors_sure": false,
+    "colour": "#e6eaf0",
+    "osm_way": 912472076,
+    "shops": [
+      22,
+      23
+    ],
+    "extra": [],
+    "photos": [
+      "right_02",
+      "right_03"
+    ],
+    "sure": false,
+    "note": "Shamal Decor large white sign covers most upper facade; number 23 is an unreadable directional sign, association tentative. OSM outline spans adjoining frontage too."
+  },
+  {
+    "side": "right",
+    "order": 5,
+    "what": "building",
+    "from_m": 116,
+    "to_m": 139,
+    "name": "",
+    "kind": "commercial",
+    "floors": 3,
+    "floors_sure": false,
+    "colour": "#c6c3b9",
+    "osm_way": null,
+    "shops": [
+      24
+    ],
+    "extra": [],
+    "photos": [
+      "right_02",
+      "right_03"
+    ],
+    "sure": false,
+    "note": "RAK IT electrical showroom, na-de and PHILIPS product branding, distinct glass frontage. OSM Shamal outline may include this unit."
+  },
+  {
+    "side": "right",
+    "order": 6,
+    "what": "building",
+    "from_m": 139,
+    "to_m": 151,
+    "name": "",
+    "kind": "retail",
+    "floors": 3,
+    "floors_sure": false,
+    "colour": "#cfc1a0",
+    "osm_way": null,
+    "shops": [],
+    "extra": [
+      {
+        "name": "MAX SPORT",
+        "tag": "shop=sports",
+        "floor": "0",
+        "sure": true
+      }
+    ],
+    "photos": [
+      "right_03"
+    ],
+    "sure": false,
+    "note": "Large sportswear sign conceals upper front; height and boundary approximate."
+  },
+  {
+    "side": "right",
+    "order": 7,
+    "what": "building",
+    "from_m": 151,
+    "to_m": 162,
+    "name": "",
+    "kind": "retail",
+    "floors": 2,
+    "floors_sure": false,
+    "colour": "#bfb5a4",
+    "osm_way": null,
+    "shops": [
+      28
+    ],
+    "extra": [],
+    "photos": [
+      "right_03"
+    ],
+    "sure": false,
+    "note": "Separate low yellow-blue decor front, opening rows partly obscured by sign."
+  },
+  {
+    "side": "right",
+    "order": 8,
+    "what": "building",
+    "from_m": 162,
+    "to_m": 180,
+    "name": "",
+    "kind": "construction",
+    "floors": 6,
+    "floors_sure": false,
+    "colour": "#a65f50",
+    "osm_way": null,
+    "shops": [
+      27
+    ],
+    "extra": [],
+    "photos": [
+      "right_03",
+      "right_04"
+    ],
+    "sure": false,
+    "note": "Red unfinished concrete tower with Vaillant at ground, five upper opening rows; upper count uncertain."
+  },
+  {
+    "side": "right",
+    "order": 9,
+    "what": "building",
+    "from_m": 180,
+    "to_m": 190,
+    "name": "",
+    "kind": "retail",
+    "floors": 1,
+    "floors_sure": false,
+    "colour": "#9c9b82",
+    "osm_way": null,
+    "shops": [
+      31,
+      32
+    ],
+    "extra": [],
+    "photos": [
+      "right_03",
+      "right_04"
+    ],
+    "sure": false,
+    "note": "Low fish restaurant and green round sign, relation of the round sign uncertain."
+  },
+  {
+    "side": "right",
+    "order": 10,
+    "what": "building",
+    "from_m": 190,
+    "to_m": 207,
+    "name": "",
+    "kind": "commercial",
+    "floors": 5,
+    "floors_sure": false,
+    "colour": "#78919c",
+    "osm_way": null,
+    "shops": [
+      35
+    ],
+    "extra": [
+      {
+        "name": "",
+        "tag": "shop=beverages",
+        "floor": "1",
+        "sure": false
+      },
+      {
+        "name": "",
+        "tag": "",
+        "floor": "0",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "right_04"
+    ],
+    "sure": false,
+    "note": "Blue glass tower with large upper beverage graphic and green LED sign; distinct shop names unreadable, count includes shop level."
+  },
+  {
+    "side": "right",
+    "order": 11,
+    "what": "building",
+    "from_m": 207,
+    "to_m": 218,
+    "name": "",
+    "kind": "commercial",
+    "floors": 1,
+    "floors_sure": false,
+    "colour": "#a69d8b",
+    "osm_way": null,
+    "shops": [],
+    "extra": [
+      {
+        "name": "",
+        "tag": "amenity=cafe",
+        "floor": "0",
+        "sure": false
+      },
+      {
+        "name": "",
+        "tag": "",
+        "floor": "0",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "right_04"
+    ],
+    "sure": false,
+    "note": "Low adjacent cafe and blue/yellow sign, frontage partly blocked; names unreadable."
+  },
+  {
+    "side": "right",
+    "order": 12,
+    "what": "gap",
+    "from_m": 218,
+    "to_m": 222,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_04"
+    ],
+    "sure": true,
+    "note": "Narrow access / recess between fronts; approximate."
+  },
+  {
+    "side": "right",
+    "order": 13,
+    "what": "building",
+    "from_m": 222,
+    "to_m": 242,
+    "name": "",
+    "kind": "commercial",
+    "floors": 3,
+    "floors_sure": false,
+    "colour": "#819096",
+    "osm_way": null,
+    "shops": [
+      38,
+      39
+    ],
+    "extra": [
+      {
+        "name": "Auto Bar",
+        "tag": "",
+        "floor": "0",
+        "sure": false
+      },
+      {
+        "name": "SulKim",
+        "tag": "",
+        "floor": "",
+        "sure": false
+      },
+      {
+        "name": "",
+        "tag": "",
+        "floor": "",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "right_04",
+      "right_05"
+    ],
+    "sure": false,
+    "note": "Linear Lighting dark fascia and neighbouring blue signs; real estate unit at ground, red vertical sign unreadable. Upper bands and exact split to verify."
+  },
+  {
+    "side": "right",
+    "order": 14,
+    "what": "gap",
+    "from_m": 242,
+    "to_m": 249,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_04",
+      "right_05"
+    ],
+    "sure": true,
+    "note": "Corner parking and side street approach."
+  },
+  {
+    "side": "right",
+    "order": 15,
+    "what": "gap",
+    "from_m": 249,
+    "to_m": 332,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_05",
+      "right_06"
+    ],
+    "sure": true,
+    "note": "Side street, fenced garden, utility kiosk, open plot and parking."
+  },
+  {
+    "side": "right",
+    "order": 16,
+    "what": "building",
+    "from_m": 332,
+    "to_m": 350,
+    "name": "",
+    "kind": "commercial",
+    "floors": 3,
+    "floors_sure": true,
+    "colour": "#866b57",
+    "osm_way": null,
+    "shops": [
+      43
+    ],
+    "extra": [],
+    "photos": [
+      "right_06"
+    ],
+    "sure": true,
+    "note": "Concept Interiors brown-framed glazed front, three rows."
+  },
+  {
+    "side": "right",
+    "order": 17,
+    "what": "building",
+    "from_m": 350,
+    "to_m": 366,
+    "name": "",
+    "kind": "retail",
+    "floors": 3,
+    "floors_sure": false,
+    "colour": "#ced0ca",
+    "osm_way": null,
+    "shops": [
+      48
+    ],
+    "extra": [],
+    "photos": [
+      "right_06",
+      "right_07"
+    ],
+    "sure": false,
+    "note": "Akam Lighting pale front alongside Concept; cladding conceals upper level, height differs at parapet."
+  },
+  {
+    "side": "right",
+    "order": 18,
+    "what": "building",
+    "from_m": 366,
+    "to_m": 389,
+    "name": "",
+    "kind": "commercial",
+    "floors": 8,
+    "floors_sure": false,
+    "colour": "#a8a597",
+    "osm_way": null,
+    "shops": [
+      50,
+      52
+    ],
+    "extra": [
+      {
+        "name": "",
+        "tag": "",
+        "floor": "",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "right_06",
+      "right_07"
+    ],
+    "sure": false,
+    "note": "NIL MOBILYA at base of tall tower, multiple office signs at adjacent entrance and upper floors unreadable. Older balcony sign 52 unconfirmed. Eight rows estimated; side street lies beyond tower in photos despite OSM metre offset."
+  },
+  {
+    "side": "right",
+    "order": 19,
+    "what": "gap",
+    "from_m": 389,
+    "to_m": 398,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_07"
+    ],
+    "sure": true,
+    "note": "Side street descending between NIL tower and curved glass showroom."
+  },
+  {
+    "side": "right",
+    "order": 20,
+    "what": "building",
+    "from_m": 398,
+    "to_m": 410,
+    "name": "",
+    "kind": "commercial",
+    "floors": 4,
+    "floors_sure": false,
+    "colour": "#978d7c",
+    "osm_way": null,
+    "shops": [
+      55
+    ],
+    "extra": [
+      {
+        "name": "دکتۆر سۆران",
+        "tag": "healthcare=doctor",
+        "floor": "",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "right_07",
+      "right_08"
+    ],
+    "sure": false,
+    "note": "DIALUX curved glass corner front, nearby doctor sign only partial and attribution uncertain."
+  },
+  {
+    "side": "right",
+    "order": 21,
+    "what": "building",
+    "from_m": 410,
+    "to_m": 420,
+    "name": "",
+    "kind": "commercial",
+    "floors": 4,
+    "floors_sure": false,
+    "colour": "#c5c5b9",
+    "osm_way": null,
+    "shops": [
+      53,
+      58
+    ],
+    "extra": [],
+    "photos": [
+      "right_07",
+      "right_08"
+    ],
+    "sure": false,
+    "note": "Narrow multi-level facade between curved showroom and toy store, pharmacy and older trade sign provisionally assigned; latest fascia blank at trade sign location."
+  },
+  {
+    "side": "right",
+    "order": 22,
+    "what": "building",
+    "from_m": 420,
+    "to_m": 445,
+    "name": "",
+    "kind": "commercial",
+    "floors": 5,
+    "floors_sure": true,
+    "colour": "#a9b1b2",
+    "osm_way": 912494684,
+    "shops": [
+      57
+    ],
+    "extra": [],
+    "photos": [
+      "right_07",
+      "right_08"
+    ],
+    "sure": false,
+    "note": "Rounded grey/blue toy-store tower with three upper rows and two lower shop bands; way extends earlier than visual frontage."
+  },
+  {
+    "side": "right",
+    "order": 23,
+    "what": "gap",
+    "from_m": 445,
+    "to_m": 455,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_08"
+    ],
+    "sure": true,
+    "note": "Side street between toy-store building and white commercial block."
+  },
+  {
+    "side": "right",
+    "order": 24,
+    "what": "building",
+    "from_m": 455,
+    "to_m": 476,
+    "name": "",
+    "kind": "commercial",
+    "floors": 4,
+    "floors_sure": false,
+    "colour": "#deddd4",
+    "osm_way": null,
+    "shops": [
+      61,
+      63,
+      68
+    ],
+    "extra": [
+      {
+        "name": "عطا عثمان حسين",
+        "tag": "office=lawyer",
+        "floor": "",
+        "sure": false
+      },
+      {
+        "name": "",
+        "tag": "shop=convenience",
+        "floor": "0",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "right_08",
+      "right_09"
+    ],
+    "sure": false,
+    "note": "White corner block with SAM, real estate office and ZUHRE; upper lawyer name and adjacent market from signs, shop assignment uncertain. ZUHRE metre may be displaced; compare fascia."
+  },
+  {
+    "side": "right",
+    "order": 25,
+    "what": "building",
+    "from_m": 476,
+    "to_m": 490,
+    "name": "",
+    "kind": "commercial",
+    "floors": 4,
+    "floors_sure": false,
+    "colour": "#d5d1c7",
+    "osm_way": null,
+    "shops": [
+      66,
+      65
+    ],
+    "extra": [
+      {
+        "name": "",
+        "tag": "shop=convenience",
+        "floor": "0",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "right_08",
+      "right_09"
+    ],
+    "sure": false,
+    "note": "Adjoining white front with Quin Home and sweets; #HOME ester & erik branding belongs to Quin, red market sign name unreadable. Joint with previous block uncertain."
+  },
+  {
+    "side": "right",
+    "order": 26,
+    "what": "gap",
+    "from_m": 490,
+    "to_m": 500,
+    "name": "",
+    "kind": "",
+    "floors": null,
+    "floors_sure": false,
+    "colour": "",
+    "osm_way": null,
+    "shops": [],
+    "extra": [],
+    "photos": [
+      "right_09"
+    ],
+    "sure": true,
+    "note": "End of visible low block and approach to tall building; exact gap width uncertain."
+  },
+  {
+    "side": "right",
+    "order": 27,
+    "what": "building",
+    "from_m": 500,
+    "to_m": 522,
+    "name": "",
+    "kind": "commercial",
+    "floors": 12,
+    "floors_sure": false,
+    "colour": "#d7d1c0",
+    "osm_way": null,
+    "shops": [],
+    "extra": [
+      {
+        "name": "ESTELLE",
+        "tag": "",
+        "floor": "0",
+        "sure": true
+      },
+      {
+        "name": "",
+        "tag": "",
+        "floor": "0",
+        "sure": false
+      }
+    ],
+    "photos": [
+      "right_09"
+    ],
+    "sure": false,
+    "note": "Tall cream building with blue glass lower facade; Estelle and adjacent dark shop shown in closer image beyond end; full height cropped, estimated, and the block goes on."
+  }
+]

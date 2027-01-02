@@ -1,0 +1,14 @@
+# s684, checked 2 Jan 2027
+- Outlines: all 17 of the preparer stood in the wrong place, because the default lean (0.5 m east) is wrong here. Lean measured on the NIL tower in Bing and the same roofs in Mapbox: -1.87 m east, 0.4 m north per floor. 9 redrawn (L3, L6, R2, R8, R13, R18, R20, R21, R24), each on the same roof in both pictures.
+- L3: the fuel station is the large roof in front, not the small one behind it. R24 and R25 are one white building, now one outline.
+- Left for the mapper: L4, R1, R5, R6, R7, R9, R10, R11, R16, R17, R27; reasons in outline.json under "later".
+- R6 (MAX SPORT) overlaps OpenStreetMap's way 912472076 (Shamal Decor), which reaches about 5 m too far east.
+- L3 and R2 touch a street line of OpenStreetMap by 1 to 2 m: the mapper looks.
+- front_report: right street picture made again (depth and wall pins); MAX SPORT, which was missing in it, is there now. Vaillant still shows twice, narrow, in its own box. Left side fits without pins.
+- Shop points moved into their buildings; those in undrawn buildings are approximate.
+- Names: sign cut-outs compared by eye. L01, R11 and R18 read by Claude, marked not sure; R07 reads about "dikorati sewng", left empty. R34 named as on its long sign.
+- Left out by the preparer as gone: Ako Ahmad Saadi (cut-outs 56, 58); not confirmed.
+- R38 and R39 stand beyond the section's end, across the side street: kept, marked not sure.
+- L03 and R24 last seen 2025-11-01: kept, marked not sure.
+- shops_report and unclear.md: unreadable names stay empty with a question on the card. Phones not checked.
+- stuck.md: only the preparer's download problems, nothing open.
