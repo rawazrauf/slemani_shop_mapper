@@ -12,3 +12,4 @@
 - L03 and R24 last seen 2025-11-01: kept, marked not sure.
 - shops_report and unclear.md: unreadable names stay empty with a question on the card. Phones not checked.
 - stuck.md: only the preparer's download problems, nothing open.
+- Shapes of buildings OSM has (2 Jan 2027, evening): 8 compared on Mapbox and Bing, 5 fit, 3 on the mapper's list (reshape in outline.json).

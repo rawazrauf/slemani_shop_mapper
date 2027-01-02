@@ -770,5 +770,61 @@
  ],
  "wrong_osm": [
   783472240
+ ],
+ "reshape": [
+  {
+   "way": 616769717,
+   "buildings": [
+    "L2"
+   ],
+   "name": "Goizha City Building",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 616766396,
+   "buildings": [
+    "L3"
+   ],
+   "name": "Goizha City Building",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 1339486651,
+   "buildings": [
+    "L14"
+   ],
+   "name": "نەخۆشخانەی هەرێم",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 1167479067,
+   "buildings": [
+    "L15"
+   ],
+   "name": "بەڕێوەبەرایەتی تۆمارکردنی خانووبەرەی دووەمی سلێمانی",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 1339486653,
+   "buildings": [
+    "L16"
+   ],
+   "name": "",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 1162777985,
+   "buildings": [
+    "R6"
+   ],
+   "name": "مزگەوتی حاجی محمد حاجی کریم پێنجوێنی",
+   "fits": true,
+   "why": ""
+  }
  ]
 }

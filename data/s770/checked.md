@@ -10,3 +10,4 @@ Prepared by Rawaz with Gemini, looked through and repaired by Claude on 1 Jan 20
 - Shop names against the signs: قاڵب, وایزی, کوشنچی غەریب, شوێنکاری, کۆمپانیای بەرزی ئاویەر corrected.
 - Missed by Gemini: the estate office نوسینگەی گۆران فاضل behind Kaziwa Mart, added as not sure.
 - Taken out: Pristine (name of the building), the mosque and the directorate (in OSM as areas), a far view of the hospital sign.
+- Shapes of buildings OSM has (2 Jan 2027, evening): 6 compared on Mapbox and Bing, 6 fit, 0 on the mapper's list (reshape in outline.json).

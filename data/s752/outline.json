@@ -142,5 +142,16 @@
  "open": [
   "L1 (14-storey construction tower) is not built yet in Mapbox imagery and is left in later for the mapper.",
   "Draw yourself: the corner building with حنين and سازیار, and the charity building. Their outlines didn’t match the satellite picture."
+ ],
+ "reshape": [
+  {
+   "way": 783445444,
+   "buildings": [
+    "R11"
+   ],
+   "name": "Sahand Company",
+   "fits": false,
+   "why": "It's a small box on the paving in front. The showroom is the long two-storey building behind it, on the corner of the side street. Draw it at full size and keep the tags."
+  }
  ]
 }

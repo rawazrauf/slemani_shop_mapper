@@ -428,5 +428,79 @@
   246236848,
   912494684,
   320966293
+ ],
+ "reshape": [
+  {
+   "way": 871137648,
+   "buildings": [
+    "L7"
+   ],
+   "name": "",
+   "fits": false,
+   "why": "The tower fits, but the black glass extension on its east side is outside the outline: two building parts (ways 1322351491 and 1322351492) lie beside it. Extend the outline around them, and add a building part with 7 levels for the tower, or 3D hides the tower."
+  },
+  {
+   "way": 871138990,
+   "buildings": [
+    "L9"
+   ],
+   "name": "",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 871138992,
+   "buildings": [
+    "L10"
+   ],
+   "name": "",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 871138991,
+   "buildings": [
+    "L11"
+   ],
+   "name": "",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 871138994,
+   "buildings": [
+    "L13"
+   ],
+   "name": "",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 871138993,
+   "buildings": [
+    "L14"
+   ],
+   "name": "",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 912472076,
+   "buildings": [
+    "R4"
+   ],
+   "name": "",
+   "fits": false,
+   "why": "One slanting shape lies across several buildings. Cut it down to the Shamal Decor building at the west end. RAK IT and MAX SPORT, east of it, are buildings of their own, for you to draw."
+  },
+  {
+   "way": 912494684,
+   "buildings": [
+    "R22"
+   ],
+   "name": "",
+   "fits": false,
+   "why": "It lies several metres too close to the road, and it's too short at the back. Move the front wall back and take in the whole roof, up to the side street. I can't give the exact metres, because the two satellite pictures lean differently."
+  }
  ]
 }

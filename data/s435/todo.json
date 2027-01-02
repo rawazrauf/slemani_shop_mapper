@@ -1,4 +1,18 @@
 {
  "title": "30 Daban Street at SHA Petrol Station",
- "last": []
+ "last": [],
+ "first": [
+  {
+   "way": 1558623624,
+   "since": "2026-12-14T04:50:41Z",
+   "text": "Draw the shop podium under the two MJ HOME towers",
+   "more": "Both towers fit. Missing is the dark two-storey podium that joins them, with CAFÉ BRÍO and blackOrange in it. It's newer than the satellite pictures, so take its edges from the street photos. This item may not go away by itself: then press \"Done or not needed\"."
+  },
+  {
+   "way": 1579865618,
+   "since": "2026-12-14T04:50:41Z",
+   "text": "Towers 3 and 4: the podium is missing too",
+   "more": "Both towers fit. A two-storey concrete podium joins them, still unfinished in the photos of July 2026. Draw it now or leave it until it's finished. This item may not go away by itself: then press \"Done or not needed\"."
+  }
+ ]
 }

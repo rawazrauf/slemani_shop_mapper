@@ -202,5 +202,79 @@
   "East-side roof is continuous; check whether separate facades correspond to distinct structural buildings.",
   "Tall tower ground correction is an estimate, not a surveyed footprint.",
   "Fourth angled tower L12 already mapped as 1579865617: no new outline. Building list corrected during satellite identification."
+ ],
+ "reshape": [
+  {
+   "way": 1558623624,
+   "buildings": [
+    "L8"
+   ],
+   "name": "MJ HOME",
+   "fits": false,
+   "why": "Both towers fit. Missing is the dark two-storey podium that joins them, with CAFÉ BRÍO and blackOrange in it. It's newer than the satellite pictures, so take its edges from the street photos. This item may not go away by itself: then press \"Done or not needed\"."
+  },
+  {
+   "way": 1558623623,
+   "buildings": [
+    "L9"
+   ],
+   "name": "MJ HOME",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 1579865618,
+   "buildings": [
+    "L11"
+   ],
+   "name": "",
+   "fits": false,
+   "why": "Both towers fit. A two-storey concrete podium joins them, still unfinished in the photos of July 2026. Draw it now or leave it until it's finished. This item may not go away by itself: then press \"Done or not needed\"."
+  },
+  {
+   "way": 1579865617,
+   "buildings": [
+    "L12"
+   ],
+   "name": "",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 854859364,
+   "buildings": [
+    "R7"
+   ],
+   "name": "",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 854847166,
+   "buildings": [
+    "R9"
+   ],
+   "name": "",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 854853061,
+   "buildings": [
+    "R11"
+   ],
+   "name": "",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 854853062,
+   "buildings": [
+    "R12"
+   ],
+   "name": "",
+   "fits": true,
+   "why": ""
+  }
  ]
 }
