@@ -318,7 +318,13 @@
    "note": "Castello / Saholaka (2 fl) corner building with angled east facade along Wafayee 21."
   }
  ],
- "later": [],
+ "later": [
+  {
+   "side": "right",
+   "building": 16,
+   "why": "5-storey blue-glass building, newer than the satellite picture; the guessed outline fell over a courtyard. The mapper draws it."
+  }
+ ],
  "guess": {
   "left": [],
   "right": [
