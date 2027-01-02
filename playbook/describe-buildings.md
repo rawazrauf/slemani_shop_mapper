@@ -21,7 +21,7 @@ Where it says `198`, use the number of your section. You don't draw anything: yo
 - `kind`: `commercial`, `retail`, `hotel`, `apartments`, `residential`, `house`, `office`, `roof` (a canopy such as a petrol station), `construction` or `yes`.
 - `floors`: count every row of windows, the ground floor included. A structure on the roof doesn't count. Use the view along the road and compare two photos. `floors_sure` is true only if two photos agree.
 - `colour`: the main colour of the front as a hex value, taken in daylight, not in shade.
-- `osm_way`: the number from `in_osm` if this building is already there, else null.
+- `osm_way`: the number from `in_osm` if this building is already there, else null. Give it also if the shape there is rough; the next step judges the shapes. If one shape covers two buildings, give the number to the one it fits best, null to the other, and say so in `note`.
 - `shops`: the numbers from `read.json` that are in this building. Use only the main entries (`same_as` is null).
 - `extra`: shops you can read here that have no number: `{"name": "", "tag": "", "floor": "", "sure": false}`. The rules for names are in `playbook/read-signs.md`. Step 1 wrote the ones it saw into `note` in `read.json`, after `MISSED:`. Look for each of them and put it here.
 - For a gap leave `kind`, `colour` and `name` empty, `floors` null.

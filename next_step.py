@@ -35,7 +35,7 @@ def tail(r): return "\n".join("   | " + x for x in (r.stdout + r.stderr[-600:]).
 STEPS = [
     ("Read the shop signs", "playbook/read-signs.md", ["read.json"], ["check_reading.py", sid], "the file is complete", f"Look at every sheet in {SHEETS[0]} and write {D}read.json."),
     ("Describe the buildings", "playbook/describe-buildings.md", ["buildings_read.json"], ["check_buildings.py", sid], "the list is complete", f"Look at every sheet in {SHEETS[1]} and write {D}buildings_read.json: order, floors, colours, which shops are in which building."),
-    ("Draw the buildings", "playbook/draw-buildings.md", ["outline.json"], ["draw_outlines.py", sid], "the outlines are complete", f"{D}outline.json is begun. Read the missing numbers off the satellite picture, through the links in {D}satellite.md. You need a browser that shows you pictures."),
+    ("Draw the buildings", "playbook/draw-buildings.md", ["outline.json"], ["draw_outlines.py", sid], "the outlines are complete", f"{D}outline.json is begun. Read the missing numbers off the satellite picture, through the links in {D}satellite.md, and judge each shape that OSM has already (reshape). You need a browser that shows you pictures."),
     ("Make the picture of the street fronts", "playbook/front-picture.md", ["front/left.json", "front/right.json", "front_report.md"], ["check_front.py", sid], "RESULT: complete", f"python3 front_picture.py {sid}, then look at every picture in /tmp/f_{sid}/look/ and line it up."),
     ("Prepare the shops", "playbook/prepare-shops.md", ["shops_checked.json", "shops_report.md"], ["section_shops.py", "check", sid], "the list is complete", f"{D}shops_checked.json is drafted. Compare every shop with its photo, look for missed ones, write {D}shops_report.md."),
 ]

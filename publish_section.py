@@ -24,6 +24,15 @@ def problems():
 if bad := problems(): sys.exit("NOT PUBLISHED. Repair this first:\n  " + "\n  ".join(bad))
 os.makedirs(f"{S}/{sid}", exist_ok=True)
 shutil.copy(f"{D}/outlines.geojson", f"{S}/{sid}.geojson"); [shutil.copy(f, f"{S}/{sid}/") for f in glob.glob(f"{D}/front/*")]
+def reshape():
+    """Shapes in OSM that the preparer found too rough (reshape in outline.json) go on the mapper's list, under what to put right first. An item that's there already, for the same way, stays as it is."""
+    R = [r for r in json.load(open(f"{D}/outline.json", encoding="utf-8")).get("reshape", []) if r.get("fits") is False] if os.path.exists(f"{D}/outline.json") else []
+    if not R: return
+    T = json.load(open(f"{D}/todo.json", encoding="utf-8")) if os.path.exists(f"{D}/todo.json") else {}; have = {i.get("way") for k in ("first", "last") for i in T.get(k, [])}
+    since = max(e.get("timestamp", "") for e in json.load(open(f"data/around_{sid}.json")))      # the newest edit in our copy of OSM: whatever comes later may be the repair
+    new = [{"way": r["way"], "since": since, "text": f"Reshape this one: {r.get('name') or ' and '.join(r['buildings'])}", "more": r["why"]} for r in R if r["way"] not in have]
+    T["first"] = T.get("first", []) + new; json.dump(T, open(f"{D}/todo.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1); print(f"{len(new)} shapes of OSM to correct, added to todo.json")
+reshape()
 if os.path.exists(f"{D}/todo.json"): shutil.copy(f"{D}/todo.json", f"{S}/{sid}/")          # title, what has to be put right in OSM first, and last: the home page shows it until it's done
 json.dump(sorted(f[:-8] for f in os.listdir(S) if f.endswith(".geojson")), open(f"{S}/index.json", "w"))       # the home page's list of sections
 if os.path.exists(f"{D}/shops_checked.json"): subprocess.run([sys.executable, "shop_page.py", sid], check=True)

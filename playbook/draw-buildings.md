@@ -29,6 +29,7 @@ The grid starts 30 m before the section and ends 30 m after it: `L-20/40` is 20 
 | `own` | A building that stands alone or at an angle: its corners as `[s, c]`, in order around it |
 | `guess` | Per side, the numbers of buildings with a wall or depth you guessed. The mapper looks at those first |
 | `street`, `words`, `between` | The street's name in OSM, how its sides are called, and for each group of buildings which side streets it stands between, as OSM names them. The script writes the location note from it |
+| `reshape` | The buildings OSM has already. Say for each whether its shape there is good enough: see "Judge the shapes OSM has" |
 | `remarks`, `open` | What the mapper should know, in plain words: per building (`L6`), and for the whole section |
 | `wrong_osm` | Numbers of OSM outlines or streets that plainly lie in the wrong place (say why in `open`). They no longer count as an overlap; the mapper moves them first |
 | `later` | Buildings the mapper decides about, with the reason |
@@ -41,6 +42,19 @@ The grid starts 30 m before the section and ends 30 m after it: `L-20/40` is 20 
 4. Can't see a wall? Compare the widths in the photos, divide the space, and say in `note` which walls are guesses. Don't make up certainty.
 5. **Test every wall by asking what it cuts through.** A wall never runs through a white roof, a water tank or a row of solar panels. In the first trial (27 Dec 2026) four walls were the list's metres instead of readings, and one of them ran through the middle of a white roof.
 6. A satellite picture can be older than the photos. If something has been built or pulled down since, the photos win; say so in `note`.
+
+## Judge the shapes OSM has
+A building with an `osm_way` gets no outline from us, so a rough shape in OSM would simply stay. `outline_start.py` lists these buildings under `reshape`. For each one open its `look` link, which shows OSM's buildings on the satellite picture, compare with the street photos, and set `fits`:
+- `true`: one shape for one building, and its walls follow the building to about 2 m.
+- `false`: anything else. Say in `why`, in one or two plain sentences for the mapper, what is wrong and what to do. Typical cases:
+  - one shape covers two or more buildings ("It joins Hotel Azadi and Motel Hawler. Cut it down to the hotel, 74 to 92 m.");
+  - a part of the building is missing, such as a tower on a podium, or lies in the wrong place;
+  - it's a rough box, much too big or small, turned, or beside its building;
+  - the building was pulled down or rebuilt.
+
+**The whole shape may look shifted without being wrong.** OSM's outlines show the ground, the picture shows the roof, moved by `lean` for every floor. Take that off before you judge a tall building.
+Can't see it well enough? `false`, and begin `why` with "Not sure:". Never draw a second outline on top of OSM's shape, and never edit there. The mapper gets every `false` as "Reshape this one" on the home page. If a building next to it is new and has to be drawn where the rough shape lies, draw it, and put the way into `wrong_osm` too.
+An `outline.json` without `reshape` is from before 2 January 2027: leave it so.
 
 ## Check
 `python3 draw_outlines.py s198`

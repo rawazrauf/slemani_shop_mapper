@@ -45,6 +45,8 @@ elif step == 2:
 elif step == 3:
     O = load("outlines.geojson")["features"]
     print(f"## Section {no}: {len(O)} outlines drawn\n\nOpen the links \"outlines\" in the table of `{D}satellite_own.md`. They show the drawing on the satellite picture. (Assistant: `python3 grid.py {sid}` makes that file, after the drawing has been pushed to the person's copy. Paste its links here. Can't push? Show the person a picture of the outlines instead.)\n")
+    R = [r for r in load("outline.json").get("reshape", [])]
+    if R: print("### Buildings OpenStreetMap has already: does the shape there fit?\n"); table(["Building", "Name", "Fits", "What is wrong", "Look"], [[", ".join(r["buildings"]), r.get("name"), {True: "yes", False: "**NO**"}.get(r.get("fits"), "not judged"), r.get("why"), f"[open]({r['look']})" if r.get("look") else ""] for r in R])
     end("A computer or a tablet held sideways is best. Don't save anything in that editor.", "Does each outline lie on one roof? A strip beside a tall roof is its side wall, not roof.", "Do the walls between neighbours lie where the roofs change?", "Does any outline reach into a street?")
 elif step == 4:
     have = [s for s in ("left", "right") if os.path.exists(f"{D}front_{s}_check.jpg")]

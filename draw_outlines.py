@@ -64,6 +64,13 @@ for q in out:                                              # where a neighbour's
 
 have = {(q["side"], q["order"]) for q in out}; later = {(q["side"], q["building"]): q["why"] for q in O["later"]}; notes = [k for k in ({(q["side"], q["order"]) for q in out}) if not any(g["side"] == k[0] and k[1] in g["buildings"] for g in O.get("between", []))]
 if notes: todo.append(f"between: no place in words yet for {', '.join(f'{a} {b}' for a, b in sorted(notes))}")
+if "reshape" in O:                                         # buildings that OSM has: somebody has to say whether the shape there is good enough. Files from before 2 Jan 2027 don't have the list
+    judged = {r.get("way"): r for r in O["reshape"]}
+    for k, b in L.items():
+        if b["what"] != "building" or b["osm_way"] is None: continue
+        r = judged.get(b["osm_way"]); t = f"{k[0]} {k[1]} {b['name']}".strip()
+        if not r or r.get("fits") not in (True, False): todo.append(f"reshape: {t}: does the shape of OSM way {b['osm_way']} fit the building? fits is true or false")
+        elif r["fits"] is False and not str(r.get("why") or "").strip(): todo.append(f"reshape: {t}: say in why what is wrong with way {b['osm_way']}")
 named = {(b["side"], i) for b in O["blocks"] for i in b["buildings"]} | {(b["side"], b["building"]) for b in O["own"]}
 for k, b in L.items():
     if b["what"] == "building" and b["osm_way"] is None and k not in named and k not in later: bad.append(f"{k[0]} {k[1]} {b['name']}: in none of the lists")
@@ -95,7 +102,7 @@ save("outlines.geojson", "p")
 R = [{"type": "Feature", "properties": {}, "geometry": {"type": "LineString", "coordinates": [lonlat(*p) for p in q["r"].exterior.coords]}} for q in out]      # lines, not areas: iD would shade areas and hide the roof edges
 R += [{"type": "Feature", "properties": {"name": f"{q['side'][0].upper()}{q['order']}"}, "geometry": {"type": "Point", "coordinates": lonlat(q["r"].centroid.x, q["r"].centroid.y)}} for q in out]
 json.dump({"type": "FeatureCollection", "features": R}, open(D + "outlines_roofs.geojson", "w"))
-print(f"{len(out)} outlines drawn, {len(later)} left for the mapper")
+print(f"{len(out)} outlines drawn, {len(later)} left for the mapper, {sum(r.get('fits') is False for r in O.get('reshape', []))} shapes of OSM for the mapper to correct")
 for h, l in (("TO DO", todo), ("LOOK ", look), ("WRONG", bad)):
     for t in l: print(h, t)
 print("RESULT:", "not finished" if bad or todo else "the outlines are complete. Now a person compares them with the satellite picture.")

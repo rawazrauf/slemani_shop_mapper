@@ -28,7 +28,7 @@ def parts(f, t):
     if f == "outline.json":
         P = {f"{b['side']} {b['no']}": {"own outline": b} for b in J.get("own", []) if isinstance(b, dict) and "no" in b}
         for k, b in enumerate(J.get("blocks", [])): P[f"{b['side']} block {'-'.join(map(str, b['buildings'][:1] + b['buildings'][-1:]))}"] = b
-        return {**P, **{k: {k: J[k]} for k in ("lean", "guess", "wrong_osm", "open") if k in J}}
+        return {**P, **{k: {k: J[k]} for k in ("lean", "guess", "reshape", "wrong_osm", "open") if k in J}}
     if isinstance(J, dict): return {k: {k: v} for k, v in J.items()}
     return {str(r.get("id") or (f"#{r['no']}" if "no" in r else f"{r.get('side')} {r.get('order')}")): r for r in J}
 short = lambda v: (s if len(s := json.dumps(v, ensure_ascii=False)) < 70 else s[:67] + "...")
