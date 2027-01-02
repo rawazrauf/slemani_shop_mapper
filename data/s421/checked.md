@@ -10,3 +10,4 @@
 - L08, L14, L17 share "سولی گراند": shawarma, restaurant and cafe, three places.
 - R48 last seen 2025-08-09: kept, marked not sure.
 - Names: sign cut-outs compared by eye. Phones and shops read from the street pictures: to be checked while the mapper draws.
+- Shapes of buildings OSM has (2 Jan, evening): 17 compared on Mapbox and Bing. 10 fit, 6 on the mapper's list (reshape in outline.json; four of them not sure). L1 and R3 had been tied to the wrong way: both aren't in OSM.

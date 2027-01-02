@@ -323,6 +323,16 @@
    "side": "right",
    "building": 16,
    "why": "5-storey blue-glass building, newer than the satellite picture; the guessed outline fell over a courtyard. The mapper draws it."
+  },
+  {
+   "side": "left",
+   "building": 1,
+   "why": "2-storey gutted shop building (0 to 20 m). OSM doesn't have it: way 1165389820 is the mosque next door. No shops in it now."
+  },
+  {
+   "side": "right",
+   "building": 3,
+   "why": "2-storey house without a sign. OSM doesn't have it: way 777748802 is the restaurant behind it."
   }
  ],
  "guess": {
@@ -419,5 +429,151 @@
  "open": [
   "OSM way 777726644 (L12, تەلاری شان) is misnamed 'Mihrako Hotel & Spa' in OSM; actual Mihrako is L15 (way 1323364288).",
   "OSM way 912436526 ('oslo' at right 340-365 m) sits along a blank concrete perimeter wall; OSLO is actually on the ground floor of Talary Zarya (R12, way 893395150)."
+ ],
+ "reshape": [
+  {
+   "way": 1307070825,
+   "buildings": [
+    "L8"
+   ],
+   "name": "SULI GRAND",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 1323364272,
+   "buildings": [
+    "L10"
+   ],
+   "name": "سەهۆڵەکە",
+   "fits": false,
+   "why": "Not sure: the last 15 m or so of the arm along the side street look like trees and a tarpaulin, not a building. Shorten it if nothing stands there."
+  },
+  {
+   "way": 777726644,
+   "buildings": [
+    "L12"
+   ],
+   "name": "تەلاری شان",
+   "fits": false,
+   "why": "It takes in the whole plot, back to the rear street. Cut it down to the tower at the front; the houses behind it are separate buildings. The name is wrong too: the sign on this tower reads تەلاری شان. Mihrako is the hotel three buildings east, way 1323364288."
+  },
+  {
+   "way": 1323364284,
+   "buildings": [
+    "L13"
+   ],
+   "name": "3-storey building with the 3M PPF banner (L13)",
+   "fits": false,
+   "why": "One shape for two buildings. Cut it at the gap about halfway back; the rear half is another building."
+  },
+  {
+   "way": 1323364285,
+   "buildings": [
+    "L14"
+   ],
+   "name": "تەلاری فەسماد (L14)",
+   "fits": false,
+   "why": "Not sure: it takes in the whole plot. The satellite picture shows the front building, a long hall and a separate blue roof at the back. Split it if they aren't one building."
+  },
+  {
+   "way": 1323364288,
+   "buildings": [
+    "L15"
+   ],
+   "name": "MIHRAKO (L15)",
+   "fits": false,
+   "why": "Not sure: the first 14 m or so at the street look like open ground on the satellite picture, and it takes in several roofs behind. Check where the hotel's front wall is."
+  },
+  {
+   "way": 776930677,
+   "buildings": [
+    "R1"
+   ],
+   "name": "Erbil Bank for Investment and Finance",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 1542822456,
+   "buildings": [
+    "R2"
+   ],
+   "name": "Talary Brwa",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 1525063865,
+   "buildings": [
+    "R5"
+   ],
+   "name": "",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 893395151,
+   "buildings": [
+    "R7"
+   ],
+   "name": "سالم مۆڵ",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 1542824755,
+   "buildings": [
+    "R9"
+   ],
+   "name": "تەلاری سەید قادر",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 1542824756,
+   "buildings": [
+    "R10"
+   ],
+   "name": "تەلاری کارۆخ",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 893395150,
+   "buildings": [
+    "R12"
+   ],
+   "name": "TALARY ZARYA",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 1542827967,
+   "buildings": [
+    "R18"
+   ],
+   "name": "تۆفیق حەلواچی",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 1542829227,
+   "buildings": [
+    "R21"
+   ],
+   "name": "HOTEL DILAN",
+   "fits": true,
+   "why": ""
+  },
+  {
+   "way": 1165389820,
+   "buildings": [
+    "L2"
+   ],
+   "name": "the mosque (L2)",
+   "fits": false,
+   "why": "Not sure: it covers only the western half of the mosque's walled plot. Our outline L2 draws the eastern half, up to side street 103-30. Decide which part is the mosque before you upload L2."
+  }
  ]
 }

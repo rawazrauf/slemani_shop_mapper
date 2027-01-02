@@ -10,7 +10,7 @@
     "floors": 2,
     "floors_sure": true,
     "colour": "#d5cbb8",
-    "osm_way": 1165389820,
+    "osm_way": null,
     "shops": [],
     "extra": [],
     "photos": [
@@ -712,7 +712,7 @@
     "floors": 2,
     "floors_sure": true,
     "colour": "#d4b89e",
-    "osm_way": 777748802,
+    "osm_way": null,
     "shops": [],
     "extra": [],
     "photos": [
